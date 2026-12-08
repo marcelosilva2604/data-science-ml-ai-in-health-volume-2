@@ -11,7 +11,11 @@ All data are **synthetic**; no real patients appear. Each chapter is self-contai
 
 ## Chapters
 
-Chapters will be listed here as they are closed.
+| Chapter | Case | Notebook | Page |
+|---|---|---|---|
+| 1. Bayesian Inference: Prior, Likelihood, and Posterior | Pharmacy and therapeutics committee: a reduced-dose anticoagulant protocol for frail adults, 80 new patients and a register of 400 | `chapters/ch01/ch01_bayesian_inference_en.ipynb` | `docs/ch01_en.html` |
+
+More chapters will be listed here as they are closed.
 
 ## Layout
 
