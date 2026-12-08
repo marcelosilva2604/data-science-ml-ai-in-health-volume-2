@@ -1,0 +1,23 @@
+# Statistical Modeling and Causal Inference in Health, Volume 2: companion notebooks
+
+*Bayesian Methods, Regression, Survival, Meta-Analysis, Missing Data, and Causation.* Part of the work **Data Science and Artificial Intelligence in Health**.
+
+Companion notebooks to the book, one per chapter (English edition). They **do not reproduce the book**: definitions, derivations, and explanations stay in the book. Each notebook runs from the first cell to the last and has two parts:
+
+- **Part A. The case**: the chapter's single case, with the calculations and figures.
+- **Part B. Exercise solutions**: the code and numeric result for each chapter exercise (statements are in the book).
+
+All data are **synthetic**; no real patients appear. Each chapter is self-contained and reads only its own data.
+
+## Chapters
+
+Chapters will be listed here as they are closed.
+
+## Layout
+
+```
+chapters/chNN/   notebook, data/, generate_data.py (everything the chapter needs)
+docs/            HTML pages (index.html + one page per chapter), ready for GitHub Pages
+tools/           notebook and site builders
+tests/           checks of the numbers quoted in the text against the data
+```
