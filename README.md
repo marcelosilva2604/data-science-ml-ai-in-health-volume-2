@@ -14,6 +14,7 @@ All data are **synthetic**; no real patients appear. Each chapter is self-contai
 | Chapter | Case | Notebook | Page |
 |---|---|---|---|
 | 1. Bayesian Inference: Prior, Likelihood, and Posterior | Pharmacy and therapeutics committee: a reduced-dose anticoagulant protocol for frail adults, 80 new patients and a register of 400 | `chapters/ch01/ch01_bayesian_inference_en.ipynb` | `docs/ch01_en.html` |
+| 2. Bayesian Models and Computation | Rehabilitation unit: early mobilization versus usual care after hip fracture surgery, 120 patients, a grid and a Metropolis sampler | `chapters/ch02/ch02_bayesian_models_computation_en.ipynb` | `docs/ch02_en.html` |
 
 More chapters will be listed here as they are closed.
 
