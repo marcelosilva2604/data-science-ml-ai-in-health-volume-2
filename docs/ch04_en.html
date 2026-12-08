@@ -7803,7 +7803,7 @@ a.anchor-link {
 </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Chapter 4. Regression Diagnostics, Interaction, and Variable Selection</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=42264946">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=098eaf40">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7820,7 +7820,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0314698d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1aeedc66">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7830,7 +7830,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6b53c01e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c827c441">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7855,7 +7855,7 @@ a.anchor-link {
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Patients:"</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="s2">"; men:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"male"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"; diabetes:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"diabetes"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"; no alcohol:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">df</span><span class="p">[</span><span class="s2">"alcohol"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"TG: mean"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"tg"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">", standard deviation"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"tg"</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">", median"</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">"tg"</span><span class="p">]</span><span class="o">.</span><span class="n">median</span><span class="p">(),</span> <span class="s2">", range"</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">"tg"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="s2">"-"</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">"tg"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">())</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"TG &gt;= 200:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">df</span><span class="p">[</span><span class="s2">"tg"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">200</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"; &gt;= 500:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">df</span><span class="p">[</span><span class="s2">"tg"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">500</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"; skewness of TG and of log TG:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">skew</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"tg"</span><span class="p">]),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">skew</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"ltg"</span><span class="p">]),</span> <span class="mi">2</span><span class="p">))</span>
-<span class="n">df</span><span class="p">[</span><span class="s2">"bmi_band"</span><span class="p">]</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"bmi"</span><span class="p">],</span> <span class="p">[</span><span class="mi">0</span><span class="p">,</span> <span class="mi">25</span><span class="p">,</span> <span class="mi">30</span><span class="p">,</span> <span class="mi">100</span><span class="p">],</span> <span class="n">labels</span><span class="o">=</span><span class="p">[</span><span class="s2">"&lt;25"</span><span class="p">,</span> <span class="s2">"25-30"</span><span class="p">,</span> <span class="s2">"&gt;=30"</span><span class="p">])</span>
+<span class="n">df</span><span class="p">[</span><span class="s2">"bmi_band"</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"bmi"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">25</span><span class="p">,</span> <span class="s2">"&lt;25"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"bmi"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="mi">30</span><span class="p">,</span> <span class="s2">"25 to &lt;30"</span><span class="p">,</span> <span class="s2">"&gt;=30"</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -7877,7 +7877,7 @@ TG &gt;= 200: 64 ; &gt;= 500: 2 ; skewness of TG and of log TG: 2.4 0.59
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=826605b1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=579afb7a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7887,7 +7887,7 @@ TG &gt;= 200: 64 ; &gt;= 500: 2 ; skewness of TG and of log TG: 2.4 0.59
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6e6e91c3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=004146e5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7904,7 +7904,7 @@ TG &gt;= 200: 64 ; &gt;= 500: 2 ; skewness of TG and of log TG: 2.4 0.59
 <span class="n">infl</span> <span class="o">=</span> <span class="n">M0</span><span class="o">.</span><span class="n">get_influence</span><span class="p">()</span>
 <span class="n">standardized</span> <span class="o">=</span> <span class="n">infl</span><span class="o">.</span><span class="n">resid_studentized_internal</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Skewness:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">skew</span><span class="p">(</span><span class="n">M0</span><span class="o">.</span><span class="n">resid</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"; excess kurtosis:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">kurtosis</span><span class="p">(</span><span class="n">M0</span><span class="o">.</span><span class="n">resid</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"; |std. resid| &gt; 3:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="nb">abs</span><span class="p">(</span><span class="n">standardized</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"(expected"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="n">n</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">")"</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Residual standard deviation by BMI band:"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">M0</span><span class="o">.</span><span class="n">resid</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"bmi_band"</span><span class="p">],</span> <span class="n">observed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Residual standard deviation by BMI band:"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">M0</span><span class="o">.</span><span class="n">resid</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"bmi_band"</span><span class="p">])</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
 
 <span class="c1"># 3. Leverage: the mean is p / n</span>
 <span class="n">leverage</span> <span class="o">=</span> <span class="n">infl</span><span class="o">.</span><span class="n">hat_matrix_diag</span>
@@ -7924,15 +7924,55 @@ TG &gt;= 200: 64 ; &gt;= 500: 2 ; skewness of TG and of log TG: 2.4 0.59
 <pre>R2 = 0.378 ; residual standard error = 60.1
 {'Intercept': -143.05, 'age': 1.12, 'male': 20.02, 'bmi': 7.16, 'alcohol': 2.74, 'diabetes': 29.18}
 Skewness: 2.16 ; excess kurtosis: 10.2 ; |std. resid| &gt; 3: 7 (expected 1.1 )
-Residual standard deviation by BMI band: {'&lt;25': 38.1, '25-30': 41.3, '&gt;=30': 81.8}
+Residual standard deviation by BMI band: {'25 to &lt;30': 41.0, '&lt;25': 38.4, '&gt;=30': 81.4}
 Mean leverage = 0.01425 ; p / n = 0.01425 ; leverage &gt; 2p/n: 43
 </pre>
 </div>
 </div>
 </div>
 </div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f8ed0791">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=852c2578">
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. The diagnostic plots of the first model: residuals against fitted values and the normal quantile plot</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">11</span><span class="p">,</span> <span class="mf">3.2</span><span class="p">))</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">M0</span><span class="o">.</span><span class="n">fittedvalues</span><span class="p">,</span> <span class="n">standardized</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"fitted value"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">"standardized residual"</span><span class="p">)</span>
+<span class="n">q</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">probplot</span><span class="p">(</span><span class="n">standardized</span><span class="p">,</span> <span class="n">dist</span><span class="o">=</span><span class="s2">"norm"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">q</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">],</span> <span class="n">q</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">1</span><span class="p">],</span> <span class="n">s</span><span class="o">=</span><span class="mi">6</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">plot</span><span class="p">([</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="p">[</span><span class="o">-</span><span class="mi">3</span><span class="p">,</span> <span class="mi">3</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.8</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"normal quantile"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">leverage</span><span class="p">,</span> <span class="n">standardized</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">4</span> <span class="o">+</span> <span class="mi">600</span> <span class="o">*</span> <span class="n">infl</span><span class="o">.</span><span class="n">cooks_distance</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">color</span><span class="o">=</span><span class="s2">"lightgray"</span><span class="p">,</span> <span class="n">edgecolor</span><span class="o">=</span><span class="s2">"black"</span><span class="p">,</span> <span class="n">lw</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s2">"leverage"</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedImage jp-OutputArea-output" tabindex="0">
+<img alt="No description has been provided for this image" class="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAABEIAAAE2CAYAAABlSTcJAAAAOnRFWHRTb2Z0d2FyZQBNYXRwbG90bGliIHZlcnNpb24zLjExLjIsIGh0dHBzOi8vbWF0cGxvdGxpYi5vcmcvgI3uAAAAAAlwSFlzAAAPYQAAD2EBqD+naQAApchJREFUeJztnQn8VNP//0+2LMkSiigRESkqJVGiBVlSpEWRCCHKGskWKb5kJ8pSWaJESElRRItIRRTim0plL3vzfzzP93fmfz+3O/OZmc9sd+b1fDymTzNz586ZO3PPPed13u/Xu1wkEokYIYQQQgghhBBCiCJgs1w3QAghhBBCCCGEECJbSAgRQgghhBBCCCFE0SAhRAghhBBCCCGEEEWDhBAhhBBCCCGEEEIUDRJChBBCCCGEEEIIUTRICBFCCCGEEEIIIUTRICFECCGEEEIIIYQQRYOEECGEEEIIIYQQQhQNEkKEEEIIIYQQQghRNGxhQsaqVavMW2+9ZX788UdTrVo107p1a7PVVlvlullCCCGEEEJklR9++MFMmTLFrFmzxlStWtWOi7fddlt9C0IIUQrlIpFIxISEF1980XTt2tW0aNHC7L333ubtt98269evNzNmzDB77rlnrpsnhBBFw5w5c8zEiRPtIHyvvfYynTt3Vj8shBBZhIXBk08+2TRu3NgccMABZtasWWbFihV2fFyrVi19F0IIUShCSJ06dUyjRo3MY489Zu//8ccfZt999zU9evQwt9xyS66bJ4QQRcHDDz9s+vTpYy688ELbBzMYnzx5shWlDzvssFw3TwghioJjjjnG7LDDDuall16y9//99187Vm7WrJl56KGHct08IYTIa0KVGlO+fHmz3XbbRe9vueWWNi1mm222yWm7hBCimHjwwQdNz549zT333GPvX3LJJeaggw4yTz75pIQQIYTI0bh48803N1tvvbXGxUIIUWhCyCOPPGIH3+edd56pXr26Df1r0KCBHYTH4s8//7Q3x8aNG20od6VKlUy5cuWy1HIhhMgMBPX9+uuvZo899jCbbZYd/2tSEclHdxCd98svv9gUmUShL/7uu+/M9ttvr75YCBF6ctEXI0Z3797ddOvWzabCkBpTpUoV079//5iv0bhYCFHIJNMXh0oIIeSP2zfffGOjQTBO3XHHHe2AOha33367uemmm7LaTiGEyDbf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djX77befOfroo80jjzwSNyLkzz//tK/13oQQQqTOwoULzQknnGB69uxp/vvf/9r7Q4YMMd9++60OqxBClEK5SIjc7Y477ji74jh58uSU98Hge4cddjA///yzqVixYlrbJ4QQ2Sbbfdq6devMLrvsYrbbbjvzn//8xzRv3tzMnTvX9OrVy1x//fXm6quvjplOc9NNN23yuPpiIUQhkIvx5ZlnnmlTxT/88MOU96FxsRCikEimTwtNRAj56O+884456aSTzPr1683HH39s1qxZk+tmCSFEUbHjjjuarbbaypxyyinm/PPPN/vvv7/p3LmzDc1+4oknYr7u2muvtRcld9OKpRBClI0pU6bYcTFpMYyLidYTQghRYB4hiB5///23rVJAKDYrkl9++aUNyR41apTNiQyCcGxuDoVjCyFE6uDPRLncChUqlHh8++23N7///nvM15UvX97ehBBCpGeBkApeiMoI0ojUpI3Xq1fPjBkzJqZHiMbFQgiRZEQIg95Eb5lgyy23tH9ff/11GwK4YMEC89VXX5kvvvjC+oTE4vbbb7fhMe621157ZaR9QghRLPTp08captIPw7Jly8zIkSNtlIgQQojsiNLwyiuvmLffftv2x99884357bffzEUXXRTzdRoXCyFEkhEhRF3kEiJAqBKDWWqVKlXsY7vuuqs544wzzHPPPRc3HLtv374lIkIkhgghROrQ72LM16xZM1OuXDm7wkgVmcGDB+uwCiFEloSQPffc07Ro0cLUqFHDPsaCHybWQX5MDo2LhRAiSSHk1FNPNbkEk9SWLVua7777rsTjK1assCJJLBSOLYQQ6QeBmciQH3/80ZYvRxARQgiRPVq3bm3TYbxoXJwaVD174403zPz58+31jFoSlStXtoa0mIMLIQqP0HiEAAp306ZNzS233GKOPPJI88EHH5jRo0fbeulCCCGyvyIZT4gWQohsgk8RqSJErBEtgZHoNttsU7BfQv/+/a1nE9W6EEVIj3nwwQfN3XffneumhQrEpPvuu880adLEnHzyySWqpJFKxNyjTZs2OW2jECKPhJD33nvPvPDCCzYf8Z9//inx3EsvvWQyQd26dc3MmTNtycapU6eaatWq2b8YpgohhBBCiOIFEeSzzz6zq/n8dal8hco+++xj3n//fTN06FBz8803mz322MOOzU844YRcNy00ENWIeER6J9HnXoh2JCLkrbfesun5mm8IUVikJITgF9KrVy/Trl078+KLL5pzzz3XzJkzxyrRHTt2NJkEMeTJJ5/M6HsIIYQQQohwQSQIIgjwl/uFDhVjhg8fnutmhBbmFPgP+kUQL/iwIDBJCBGiSKvGeMEQj3QUZ6D62GOPmY8++shcccUVyhMXIoshwM8//7yNkOJvvNKlQgghRKFDOozzK+Iv94WI5wtCRAjRHqWx++67m4ULF+pgClHsESFLly61xqWurO2GDRtsJ0KOIsq0ECLzFFsIsBBCCBEPPEHA6xEiRCwQQai0kwgHH3ywmTdvnv0rhChiIYRSic58qmrVqmbx4sXWrIna5X///Xe62yiECKAYQ4CFEEKIWDA21YKASJRkqp0xzlJ1NCEKi5RSY7x06NDB1iy//vrrbYldFykihMgsCgEWQgghhEiNHXfc0fz8888JbfvJJ5+Yww8/XIdaiGKPCJk1a1b0/4MGDTJbb721fYzyUpS4FUJkHoUACyGEEEKkBgapVIZZv3692W677eJuu3r1anPAAQfoUAtR7EJI48aNo//faqutzC233JLONgkhEkAhwEIIIYQQqdO9e3c7jyG6fYstgqdFkydPNm3atNFhFqLAKHNqjBBCCCGEEEKEDcxS+/bta0aPHm3TX5z3GqxcudKMGTPGHHrooSUWgYUQRRwREksxdfzzzz+ptkcIIYQQQgghssIee+xhhgwZYt555x1bkQ9TVASRvffe2wwcONCUL19e34QQBUhKQsjEiRM3qcP9xRdfmMGDB5vLL788XW0TQgghhBBCiIyC+NGsWTN7E0IUBykJIbHy5OrWrWtuvvlmc9VVV5W1XUIIIYQQQgghhBD57RHSsGFDM2/evHTuUgghhBBCCCGEECI/hZDnnnvO7LzzzuncpRBCCCGEEEIIIURuU2MOPvjgTR778ccfbY3t4cOHp6NdQgghhBBCCCGEEPkhhPTs2XOTx3baaSfTpEkTs99++6WjXUIIIYQQQgghhBD5IYRcdtll6W+JEEIIIYQQQgghRJg8QoQQQgghhBBCCCEKIiJkiy0SDx75559/Um2PEEIIIYQQQgghRMZIWN2YNGlS9P+UyB00aJC56KKLbMlcmDNnjnnwwQfNddddl5mWCiGEEEIIIYQQQmRLCDnuuOOi/x84cKB59tlnzQknnBB9rH379uboo482t912m7n66qvL2i4hhBBCCCGEEEKI/PAIWbBggWnatOkmj/PYxx9/nI52CSGEEEIIIYQQQuSHEFKpUiXzzDPPbPI4j+2yyy7paJcQQgghhBBCCCFEfpTPxR+ke/fuZsKECdYjJBKJmLlz55rJkyebUaNGpb+VQgghhBBCCCGEELkSQrp06WIOPPBAM2zYMPPaa6/Zx2rXrm3FkHr16qWjXUIIIYQQQgghhBD5IYTAYYcdZp588sn0tkYIIYQQQgghhBAi3zxChBBCCCGEEEIIIQo6IqRChQr272+//Rb9fyzYRgghhBBCCCGEECK0QojXBFWGqEIIIYQQQgghhChoIeTUU08N/L8QQojiZcOGDebzzz+3pdP33HPPXDdHCCGEEEKIzHiE/Pe//zV33HFH9P6dd95pB8GNGjUyX3/9dSq7FEIIEULOO+88a55966235ropQgghhBBCZE4I6du3r9lvv/3s/7/99lszYMAAc9NNN5l99tnH9OvXL5VdCiGECBkjR4604nf9+vVz3RQhRBHw+++/m+eff9785z//sX+5L4QQQmRNCJk6dao57rjj7P8nTZpkjj/+eNO7d28zbNgw884776TUECGEEOFhyZIl5rrrrrOeUZtvvnmumyOEKAJeeeUV89lnn5lff/3V/uW+EEIIkTUhJBKJ2IsQTJ482bRo0cL+f8sttzT//vtvSg0RQggRDv7880/TsWNHM3jwYFOjRo1cN0cIUSSQms0YFPjLfSGEECKjZqlejjnmGHPOOeeYpk2bmldffdXcdddd9vGZM2eao446KqWGCCGECAekQNaqVct069YtKfGEm+OXX37JUOuEEIUKhsxEgiCClCtXTgbNQgghsiuEPPjgg+aKK64wb775pnn88cdNtWrV7OOjR482AwcOTL01Qggh8ppp06aZp556ykyYMMF89NFH0cox69ats/cPOeQQs9lmmwYb3n777dZLSgghUuWkk06yf4kEQRRx94XIFhMnTjTz5s2z/0eQIzX0jDPOsIsDQohwUS7iYgxDRv/+/c2QIUNMnz59ohEpicAq5A477GB+/vlnU7FixYy2UQghMk22+7Tx48dvImh88cUXZptttrETk1mzZtn/JxIRstdee6kvFkIUBLkeX2Ige9VVV5kuXbqYJ598MjTtDhMsBO+0006mTp060cc2btxovWqOPfZY07hx45y2TwhhkurTUooIcaxYscJ8+eWXWU+HIRJl3LhxtkqNPEmEECJ7tGvXzt68MPirV6+eefjhh2O+rnz58vYmhBAivcydO9fce++9doKucXFmICWLY+sVQYAIyFNOOcVGxTdq1MimbAkhCtgs9YcffjBt2rSxq39HH3109PG2bduaGTNmmEzy/fffmx49epinn37abLvtthl9LyHCikoMCiGEEIUPxQs6depkHn30UVOpUqVcN6dgeemll0rMefwgkOCVKIQocCEEf5CtttrKLF++vMTjl19+ubn11ltNpiCLB3O+Xr16mYYNG2bsfYQIOyoxKLLJ/vvvb9NchBBCZBfGxCxEtmrVSoc+w8QrFU8FtaVLl+o7ECJEpJQa89prr1mjoKpVq5Z4vEGDBhmNCBk6dKhZv369ueaaaxJ+jSoViGJEJQZFNsE8VQghRHYZMWKE+eSTT8zIkSMTfo3GxamBF4irVhTEqlWrzO67757i3oUQoYkIwXxk++23t//3dgg8vsUWZbIdiQnCC0IIKTHxFNmgSgUYpribVi1FMUDamjs3VWJQCCGEKCwwqb7yyivNmDFjkvJf0rg4NVq0aGE+/PDDmM/Pnz/ftGzZMsW9CyFCI4QcfvjhZuzYsfb/brKFUkpazJFHHmkyAZUIKM9Ys2ZNK7Zw+/jjj605FP+PZQ517bXXWoHG3b799tuMtE+IfIKSggcccIAVLPmrEoNCCCFE4cACIZ59hx56aHRc/NZbb1lhhP+vXr068HUaF6cGRqhff/21Wbly5SbP4Q1Sv379pBZqhRAhLZ/7/vvv21zEk08+2Xa4/fr1M5MnT7a5caTGHHbYYWlvKM30ix2k4jRr1syWz000EkVlwoQQhURY+7SwtlsIIfKhTwsaF7du3dpUqVLFls/VuDj9sOg7fPhwm36MMS1pRhs2bDDNmzc3xxxzTAbeUQiRd+VzKZWIGIIAgUvypEmTrPiBKHLQQQeZTEDkSVCnHutxIYQQQgghCpGg8S+PaVycOSiVizktgsjatWttShITLiFEOElJQbjnnnvMZZddZh5//PH0t0gIIYQQQggh8lQQ2W233XLdDCFELoSQq666ylx88cU5j8QgPzKWe7MQQgghhMh/fv/9d1v2nZQDzL6dr5X/sW222SbXTc1rSFMXQgiRGCkpGaTDzJkzxxxxxBEml8iUSAghhBAi3CB4fPbZZ9b3gr8O/2NnnHFGDlsZjkgFIYQQGRRCunbtajp27Gj69+9vateubbbaaqtNPESEEEIIIYQoLQqE/zvvfv7ymPu//zEhhBAiZ0JI37597d8LL7ww8PkUCtEIIYQQQogijALxQsozqTDgnvc+JoQQQuRMCPn111/T8uZCCCGEEKK4o0AA3zk8QLweIeD3DRFCGPPXX3/Zc2nFihWmVq1apmXLlkqNEiIbQkiFChVSeZkQQgghhChS4kWB7Lfffpt4gMgTRIhNefHFF82CBQusFcFRRx1lli1bZnr27Gm23XZbU61aNdO+fXuz77776tAJUQq5LfsihBBCCCGKAqI7EokCEUIEM3XqVPPDDz+Y008/PfrYAQccYG8IJESHjB8/3uy1117Wz1EIERvZSwsh8grCpZ9//nnzn//8x/7lvhBCiPCD4EH0hzcKBN85Ij9UGleI0pkxY0bMqp2nnnqqeffdd02bNm1sysySJUt0SIWIg4QQIQqEQhEQXOg0XkT85b4QQojwQ9QHK9fbb7+9/ZuPUSDr1q0za9asyXUzhNgExnVbbrllzCOz+eab2xu0aNHCjBs3rsTz//77rwpaCOFBqTFCFGDuNX/Dml/tDZ1WyUQhhCgciPrI1+sSq+f33HOPefLJJ82QIUPMxRdfnOsmFRw///yzufvuu6PX97p165rTTjst180KDQgZTuiIhYu4Iu3MHefnnnvOfPrpp9ZM1e2D416nTp2stFuI0AshEydOTHinbdu2TbU9okjd411+sEJjU6dQBAR+CyqZKIQQItNwrZw+fbqNpJwyZYr1VHjvvfdMvXr1dPAzAEITc4Stt9466nfBBP3AAw/U8U6A7bbbzmzYsCHu75lqMg5ED4753nvvXcJThO2Y161fv94argpRrCQshJx55pkl7nPyAOoibNy4MXqS/vbbb+ltpShICiWCIV8oFAEBQYyL95dffmnv839EM4lkQggh0gGTRVbJEUC++eYbc8EFF5hHHnnE7LHHHjrAGYTxiRNBoHnz5ub111+XEJIgjO0OOuggG72EKaofRL2GDRva/3///ff2WBMZghePfz+MtTgHJISIYiZhjxDEDXcbOnSoqV+/vpk1a5b5448/7I3/89idd96Z2RaLgqFQIhjyhTDkXicCggdhmwgg//zzj/niiy/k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vjNffvllicdo05FHHrnJvr7//nuzfPlyU7169ZjHIJ38/fffZsmSJdZMqkaNGvaYBX0+fsMcV86FVLdJN+vWrbPHaq+99jK77rpried++OEH2x4/hx9+uNlqq61KPPbTTz+ZpUuXmipVqpg999zTFBMcp6+//tqec5UrVzZhgnNuw4YN9hpBHxYmOM8///xze65wncvX48vv44ADDrDXwTDBseUY08dmuv9PJ7/++qvti3bffXfbH4UJxm0c95133tlev0Rh89tvv9lx+i677GL23nvvtL2GMSc3+nX/3KCQ4Lq7du1a279WqFAhra9hbPTpp5+aatWq2Vuh4eZVHIP9998/ra9h/sQc6cADDwzduCLrYJYqEmf+/PmYy0YaNWoUOfLII6O3BQsWlNhu9OjRke233z6y//7727/HHHNM5Keffsraof7jjz8it956a2TvvfeOVKxYMdK6devA7SZMmBDZaaedIjVr1ozsuOOOkcaNG0dWr16d9DbpPsZnnHFGZLfddrPH+vXXX99kmz59+tg2eb+Djh07ltjmzz//tI9ts802kQMPPDCy9dZbR4YOHZqxdn/xxReRdu3a2WN06KGHRipUqBA54YQTIuvWrSux3XvvvRepWrVqZK+99rKf8YADDogsWbIk6W3SyYgRIyI1atSwN44Vn+Ghhx4qsc3dd98d2XbbbUsc82bNmm2yr8suuyxSvnz5SO3ate1f7meSG2+80R6junXrRvbcc0973F555ZUS23DsOIZsxzFlG45xstukk08//dSel1WqVLG/F45t27ZtIz///HN0m/Hjx0c222yzEsec2/fff19iX/yu+X3z3fF753fP77/Q4Zw78cQT7Xd22GGHRbbbbrtImzZtIj/88EMk3xk1apTtU+mjOVfop4cNGxYJAx9//HHkzDPPjFSuXNn20f7zLR/gPDruuONsP8x1mL9PPfVUJAxw3jdt2tRe4zi+v//+eyQMfP3117bv4fpRr149+5s+9thjIytXrozkOz/++GPk/PPPj+y88862L6lUqVLkkEMOiSxcuDDXTRMZYuTIkfaaUatWLfuX6/Gvv/5aptdMnz7dzg/oGxmTcD2+5JJLIv/++29BfY98Zj6791hwbNL1mn/++Sdy1FFH2fHPwIEDI4UG10z6mn333df2l4cffnhk1apVZX4N/RjzEI5tgwYNItWqVbPzUREbCSEpCiFr1qyJOzjfcsstI48++mj0h8lJf84550SyBe3r37+/HZh06dIlUAj57rvv7ORryJAh9v769evtAICTKJltMjFBeOaZZyIrVqyIK4QwASptgswk85tvvrH3X3vttUi5cuUib7/9dkbaPWnSpMi4ceMiGzdutPfXrl1rJzidOnWKbrNhw4bIHnvsEbnooouinT1iCcc0mW3SzaBBg+xvxcHx51jNmjWrhBBy0EEHxd3PE088YX8vH330kb3/4Ycf2oHAk08+mZF2c2zuuOOOyG+//Wbvc+yvuuoq2wbEQAdCw0knnWS3h169etlj7J1gJLJNOuH3OHPmzOh9xEWEnH79+pWYEHFBiwcDL76rN954w95fvny5FQZuuummSKEzefLkyLRp06L3OecQ83r37h3JdwYPHhxZtmxZ9D59B/0d32e+M2bMGHvjN5uvQkjPnj3tddeJYsOHD49sscUWGRWU0wWLGFynxo4dGyohhHPxueeei076GPvUr1/f9qv5zmeffWYnDK7/R0hGVGVSKwqPRYsWRTbffPOoOMq1gwnmhRdeWKbXPPbYY5HZs2dH77NIiggbFpE7US644ILIfvvtF13oQ9Dg2CxevDgtrxkwYIBdEK1evXrBCSGIF/wmbrvttuiYv2HDhnH7yURfw6I7j/PbBMbGjMtFbCSEpCiEvP/++/b/QerxDTfcENl9992jE2K4//777YotP95sE0sI+c9//mNXbLwrx4gQdEzuJEpkm0yKOfGEkJYtW0bmzZtnhSc3ePGCEnrNNdeUeAyFtHv37pFsgRhDdIF3ssOkFYHJwWSYz8nvKdFtsgGK81133VVCCCFigtVgLlx//fXXJq85+uij7Uqxlw4dOgRGjmQKBAaOlVPKEWPcOev49ttv7TFGaEh0m2zQqlWrEsfPCSEcbwZUQROibt262SgtL1dccYUdQBQjJ598cuTUU0+NhBGEW0TJsMBENx+FEERQxFCuuw6uxwib1113XSQshE0ICeLOO++0kS1h5Oabb7bitCg8WDAhGs//W2WyGTS2SfU1gKB2+umnRwoFPiuf+Z577tlkzH311VeX+TUIqoxfuL4UohBy77332mPh7defffZZG/0SK9o+kddMnTrVXi+8QpwoHZmlpkiHDh1Mp06dbB7pJZdcYj0KHHiIHHbYYSVyesnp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ShZGf4UO6UyPP/64DZ0l4gvjXvpajH3zHdLnvFGDDs71fE9ToT8LWu339hf5ANGanD+sqlGdgP4/DKv79J/4Xfm566678vq8Hjt2bEyfHPqwfPdnwdx13Lhx9rwkzZNUt2yP20T2oF8ghYVxJFGEpBF4Pd2IZrjwwgvtNaZWrVoJvYY+hrGyH65Jzn+mUGCsjk8c8wzGg6TBUTjCa2LOc97PXdpr/HAO4o1GVEghwbyK/pwIugoVKti0aMYEDtLjqU56++2325ThRF7j5g4cb1L06W/xVcE/b9ttt836ZwwLEkKEEEIIIYQQQghRNMgjRAghhBBCCCGEEEWDhBAhhBBCCCGEEEIUDRJChBBCCCGEEEIIUTRICBFCCCGEEEIIIUTRICFECCGEEEIIIYQQRYOEECGEEEIIIYQQQhQNEkKEEEIIIYQQQghRNEgIEaFn48aNZubMmea5554zn376qVm4cKGZOnVq1t7/q6++Mq+88kpG3+OLL74wr732WkbfQwghwsizzz5rVq9ebQrpMxTCZxJC5CeMJxlXClHsSAgRoeekk04y5557rhk3bpzt2F944QUzcODA6POff/65mTRpUonXBD2WKm+//ba55JJLTCZ54403TN++fTP6HkIIEUY6depkPvnkExMGIpGIFTm+//77uJ8hTJ9JCBEuGE8yrhSi2Nki1w0Qoix88803Vtn+8ssvTY0aNexjf/31V4lteP6xxx4zbdq0ifuYEEIIkUn+/fdfK3JMmzbN7LbbbtHHO3bsaKpUqaKDL4QQQmQJCSEitCxbtsw8//zz9v8MKj/44IPoc0cddZT9u3z5cjN//nzz888/21U4YLDpf6x+/fpmv/32s/9HVGElbtdddzWHHXaY2XrrrTdJxXn33XfN+vXrTb169eK2kVW/t956y5x22mlmq622ij5OyDNt5nG2IbUHtttuO3PAAQdE2xKLjz76yLa/WbNm0cdo96JFi2yEjJfSPo8QQkyePNnstddetn/88MMPzeabb24aN268SX/xxx9/2P7v119/tf3f3nvvHbifXXbZxfbJO+64o90PkXotW7a0r6OfQgRo2LChfc1nn31mlixZYvu92rVrl9jfhAkTzO+//24222wzu99DDz00pT6MawH9ZvXq1c0hhxxixo8fb4444gizxx572L6c9Ma2bduaChUqRF8zduxYc+SRR9ptEmnLP//8E/2c7JM0TT5ngwYNotvwvsB1YdWqVaZixYrmhBNOMKeeeqrto+OxYcMG895771mxn8+w55576ocrhEgLf//9t3n//ffNTz/9tMk4lD6ffo8+0wtjV64V7vF4+4CXX37Z1KlTx46H586da6pWrWr7R/pDxsLlypWz1yCuLTvssMMmbWQb9s82devWtRHZ9Om1atVK6HMI4UdCiAgteHNMnz7d/v/VV181W265pf0/g08G38cee6z59ttvrQjA4Pull16yzx9++OGbPLbzzjubfffd11xwwQV2oNqoUSOzcuVK8+OPP9ptGHS6gShRJAzaEU8+/vhjc+CBB8Zs4zbbbGN69OhhB8sMdB0PPvigHWSfeeaZZsWKFdF2/Pbbb/bCcvrpp5vhw4fH3O+oUaPs5/QKIVxIbr311qgQgmBT2ucRQgjo37+/2X777W2UHX3a4sWLTfny5e2A0g1IFyxYYCftTN4ZwDIpv/zyy22/490PYsLXX39t+xn6KAa1REEcffTRVgSmr6XvPuOMM8y2225rRWEi+ujDbr/9dnPZZZdF9/f666/bAS2RFLQJIYb+ngFuotCXkr7IYP2XX36x1wcG9ogWiBxr1qyx7SO1smbNmtHXnXXWWdFtEmkL99kPggrpl/vvv799H64ZY8aMie4D6OfZhuPIMeV1U6ZMMZUrVw78DG+++abp3LmzHdTTfo59v379zPXXX68fsBCiTCBOn3zyyfYaUK1aNdvvn3jiiWbEiBFWnEC0uOuuu6ygzH2gH2zfvr1NRadvLW0fcNFFF9nrC30t1wXGqwgh9If0qaQOcu1wC50tWrQoEcnN2Piggw6yY2vGsywI0rc7ISSRNghRgogQIWbOnDkRfsY//vhj9LGBAwdGjjzyyOj9u+++O3LQQQeVeF3QY//5z3/sYz/99FP0sWuuuSZSv3796P1BgwZFqlevHlmzZo29v3LlykiVKlXsY7Ho2LFjpEOHDiUeq1mzpt1XECtWrIhUqlQpMmnSpOhj9913X6RWrVrR+/369Yu0bt26xOuGDx9eoh2JfB4hhAD6BfqPdevW2fsbNmyI7LXXXrYfgY0bN0YaNmwYOeOMMyL//vuvfWzatGmRcuXKRWbOnFliP5UrV46sWrUq+tivv/5q++nTTjst8s8//9jHxo4dax/r1KlTdH8jR46MVKhQIbpNEOeff36kbdu2JR5jP1OmTAncnnZsu+22dt+O3r1729e88sor9v5XX31l73/xxRclXlu+fPnoNom0xX3OU089NfL333/bxz755BP72Icffmjv8zj3OXbxPoP3PtebihUrRsaPHx99fsmSJZHtttsu8t5778VsnxBCBMF4knEl0N/uv//+kdtvvz36PNeBatWqRftN+tHNN988Mn369Og2r7/+emTLLbeMrF27NqF9QNWqVe17e8elQdx11112nOz4888/7fXo6quvjj720EMP2X5y6NChCX8OIfwoIkSI/2PkyJF2BZNVOcah3Fh5mzdvnl1FZBUUhfqcc86xYd9AeF63bt1sxZpYdO3a1arYbh+Ei6N2d+nSJbrNn3/+ad+HqA3C+gh5nj17tmndunVGP48QQjiI0CA6DlhxI5KM6DeXYjdnzhzzyCOP2BBpaN68uU0dof/jr3c/QZENPXv2tGHU4EKpzzvvvOj+eIyoOPpBb9oHq4fc6LeITnERdIlAygsRKvTTjquvvto88MADKX3xibSFz7TFFv8bXh188MH2esFxJJUmFTAC57iRekMkIdCfc4yIrPGHqwshRKIQtUZ0GpFvRMC58SKRe0TrnX322bY/P+6448zo0aOjkcj8n2i3SpUqmXfeeafUfTjoi4PSXv773//aqBAiPejvli5dav+/00472XEzEd5XXnlliX72mmuuSepzCOFHQogQ/wfheIRp04F6wcSOvHCEA8LG/TnxzqQ1FogZDMRffPFFK6Jw8WjatKnNawQEj1NOOcWKFIQ904a1a9duUlUgE59HCCEcTgRxkBpDugcQEg377LNPiW0YZLrnHLvvvnvgQWVA6913rMfcezLxp78iLQRRhj6SNJZk+kb6bEKkndgCCAhOqEiUZNoS7zim2pcT1u3vywktJ7VGCCHK0r/QH5J64gV/I2/qN4t3ffr0Mffff7/tDxGBH3/88aT2Eev6cMUVV5iHHnrI+kbhleSKHtC/co1ABGEcjejiQCzBqynZzyGEFwkhQvwfzrTuhhtuiHlM6IRRqL347/vBu4QVUgQQFz1yyy23RJ9H0cY01btCiVDyv+joYBjU4wHixT/QTuTzCCFEIrgouB9++KHEah73/Saf6crFxliPlTyiUdwAGINr5w2VCEF9NlEnDOQdTiTx9qk8790mHW1JFfpyBv3O3FsIIdLZv9DXMQb1Cg1+2rVrZ33nEBqcaTR+HMnsI+j6QBQI/iP4ezizbIyt6XPdOBhxGQNqBBJv4QFv355MG4Rw/P8lEiEKFFRkv0gQ9Bghfk8++aTt4L1gZuoVKLyh0HTSrgpAPFDSGUSzf8z2SJVxUDnA63iNqo0xVTxYBSS9xiuWsP9kP48QQiQCxp+srJGm4Vi3bp3td+gXMwF9IwKMd1Drj4ooDVJ2XOUsh/czuBRHBvWEYjtmzJhhzQDT2RZgxTLZCBGiCok+8bebfSBECSFEqlBlkehh0h69IAzT73nHzUQvs6jHDaNUVzUr0X0EwfMsGBJdGKtvpeIh/ebEiROjj5Hm7R3PlqUNonhRRIgoeHCkpsLMkCFDbIg01V6CHhs0aJDtSKkqQ6UXVOdZs2bZNJVJkybZfeHQT4fcoUMH06pVK9spsx/K3sajSZMmNqWGsEIcrL3h4FSTue2226yoQYc9bNiwUstDcgGiOkP37t1tviarkgzcuQg4Evk8QgiRCPRJQ4cOtXnZ9CGEJD/88MN2Bc/rv5FOEAAImeY9KcH7xhtvmKlTpya1D/p6IvLod6mygrcHA2XnVQL0jVTwuvTSS20qDWI1IrI3nSYdbfG2iX6e48hKJ5F78cBbhP6eqjG9e/e2xxxxh8kCUSL+VBwhhEgUxF3SXXr16mUX2BivIjAgvA4YMMCON72ed0QwIxLTB6ayDz8uHYZxNVEnLAT6ffcQ4em/Gcvit4SH1b333murw7gIk7K0QRQviggRoYYBIHnb3lA5zOkwdfLmURO1gWAxYcIE+zfoMcyg5s+fb8t7UZqWzpYyiN58QxRrDAMRTz788EOrjmOg6krWxoOOmME4g20vpMlQfpJSvHTejz32mN0Wcca7GstrvTnutIOLB6o4g/RnnnmmRDsS+TxCCAH0IS4s2YEJJ34YDgQPzJdJLcHbCPNTIkK8okLQfljto5926TXA6h6PeUVhBGUeY3Dr+lvEWx5H6KU9lJ9lGy/cJ6ojFk8//bS56qqrbH9I6DSlGv1iM+bSF198se1XMaxG5CCSz3lwJNKWoM8JXCe8XlKIFwjqXjHF/xn89xG2J0+ebAVz2s8xotxwqgasQojihfEk40oH/nWMJRk3YnzKohwlv/3iAQuACMsIIphle0lkH/6+EOjL6Fspi8uiHv0efSx9oNfLjrEyQgeGqJRhRwhG/HDXi2Q+hxCOcpSOid4TQgghhChwCPNGkEAcFkIIkd+QBuiNfsNbpE6dOlaU9y4cCpEMSo0RQgghhBBCCJGXEL1NOjpRKZikkhpDarlEEFEWJIQIIYQQoqggH12lZ4UQIhyQ9kIqDOmZ+ILceeedplOnTrlulgg5So0RQgghhBBCCCFE0SCzVCGEEEIIIYQQQhQNEkKEEEIIIYQQQghRNEgIEUIIIYQQQgghRNEgIUQIIYQQQgghhBBFg4QQIYQQQgghhBBCFA0SQoQQQgghhBBCCFE0SAgRQgghhBBCCCFE0SAhRAghhBBCCCGEEEWDhBAhhBBCCCGEEEKYYuH/ATXI/z6TXuUeAAAAAElFTkSuQmCC"/>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=929100b3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7942,12 +7982,12 @@ Mean leverage = 0.01425 ; p / n = 0.01425 ; leverage &gt; 2p/n: 43
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=20256111">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=505ec896">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [3]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Cook's distance: the five largest</span>
@@ -7991,7 +8031,7 @@ diabetes : 29.183 → 36.56
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=562f2b5f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=52a387c6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8001,12 +8041,12 @@ diabetes : 29.183 → 36.56
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3ef4d2dd">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7ce2fce9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [4]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Model for the log of triglycerides</span>
@@ -8014,7 +8054,7 @@ diabetes : 29.183 → 36.56
 <span class="n">infl1</span> <span class="o">=</span> <span class="n">M1</span><span class="o">.</span><span class="n">get_influence</span><span class="p">()</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"R2 ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">M1</span><span class="o">.</span><span class="n">rsquared</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"; residual standard error ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">M1</span><span class="o">.</span><span class="n">scale</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Skewness of the residuals:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">skew</span><span class="p">(</span><span class="n">M1</span><span class="o">.</span><span class="n">resid</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"; excess kurtosis:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">kurtosis</span><span class="p">(</span><span class="n">M1</span><span class="o">.</span><span class="n">resid</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"; |std. resid| &gt; 3:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="nb">abs</span><span class="p">(</span><span class="n">infl1</span><span class="o">.</span><span class="n">resid_studentized_internal</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="s2">"; largest Cook:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">infl1</span><span class="o">.</span><span class="n">cooks_distance</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"Residual standard deviation by band:"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">M1</span><span class="o">.</span><span class="n">resid</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"bmi_band"</span><span class="p">],</span> <span class="n">observed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Residual standard deviation by band:"</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">M1</span><span class="o">.</span><span class="n">resid</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"bmi_band"</span><span class="p">])</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
 
 <span class="c1"># 2. Coefficients as ratios of geometric means, with 95% intervals</span>
 <span class="n">ci</span> <span class="o">=</span> <span class="n">M1</span><span class="o">.</span><span class="n">conf_int</span><span class="p">()</span>
@@ -8041,7 +8081,7 @@ diabetes : 29.183 → 36.56
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>R2 = 0.405 ; residual standard error = 0.34
 Skewness of the residuals: 0.36 ; excess kurtosis: 0.43 ; |std. resid| &gt; 3: 2 ; largest Cook: 0.054
-Residual standard deviation by band: {'&lt;25': 0.293, '25-30': 0.295, '&gt;=30': 0.387}
+Residual standard deviation by band: {'25 to &lt;30': 0.293, '&lt;25': 0.296, '&gt;=30': 0.387}
 age : coefficient 0.0085 ; ratio 1.009 ( 1.005 to 1.012 )
 male : coefficient 0.1712 ; ratio 1.187 ( 1.108 to 1.271 )
 bmi : coefficient 0.038 ; ratio 1.039 ( 1.032 to 1.045 )
@@ -8055,7 +8095,7 @@ Geometric mean: 111.9 ; smearing factor: 1.0614 ; arithmetic mean: 118.8 ; exp(s
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=17631877">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a7153977">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8065,16 +8105,16 @@ Geometric mean: 111.9 ; smearing factor: 1.0614 ; arithmetic mean: 118.8 ; exp(s
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f374d91b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fafc01a4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [5]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Mean residual of the straight-line model by BMI band</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">M1</span><span class="o">.</span><span class="n">resid</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"bmi_band"</span><span class="p">],</span> <span class="n">observed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">M1</span><span class="o">.</span><span class="n">resid</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"bmi_band"</span><span class="p">])</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
 
 <span class="c1"># 2. Squared term of the centered BMI and its partial F test</span>
 <span class="n">M2</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"ltg ~ age + male + bmic + I(bmic**2) + alcohol + diabetes"</span><span class="p">,</span> <span class="n">df</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
@@ -8093,6 +8133,20 @@ Geometric mean: 111.9 ; smearing factor: 1.0614 ; arithmetic mean: 118.8 ; exp(s
 <span class="n">F_sp</span> <span class="o">=</span> <span class="p">((</span><span class="n">M1</span><span class="o">.</span><span class="n">ssr</span> <span class="o">-</span> <span class="n">M2s</span><span class="o">.</span><span class="n">ssr</span><span class="p">)</span> <span class="o">/</span> <span class="mi">3</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="n">M2s</span><span class="o">.</span><span class="n">ssr</span> <span class="o">/</span> <span class="n">M2s</span><span class="o">.</span><span class="n">df_resid</span><span class="p">)</span>
 <span class="n">slopes</span> <span class="o">=</span> <span class="p">[</span><span class="n">M2s</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"bmi"</span><span class="p">],</span> <span class="n">M2s</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"bmi"</span><span class="p">]</span> <span class="o">+</span> <span class="n">M2s</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"h25"</span><span class="p">],</span> <span class="n">M2s</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"bmi"</span><span class="p">]</span> <span class="o">+</span> <span class="n">M2s</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"h25"</span><span class="p">]</span> <span class="o">+</span> <span class="n">M2s</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"h30"</span><span class="p">],</span> <span class="n">M2s</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"bmi"</span><span class="p">]</span> <span class="o">+</span> <span class="n">M2s</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"h25"</span><span class="p">]</span> <span class="o">+</span> <span class="n">M2s</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"h30"</span><span class="p">]</span> <span class="o">+</span> <span class="n">M2s</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"h35"</span><span class="p">]]</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Slopes by segment:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">s</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">s</span> <span class="ow">in</span> <span class="n">slopes</span><span class="p">],</span> <span class="s2">"; F ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">F_sp</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"on 3 and"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">M2s</span><span class="o">.</span><span class="n">df_resid</span><span class="p">),</span> <span class="s2">"; adjusted R2:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">M2s</span><span class="o">.</span><span class="n">rsquared_adj</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+
+<span class="c1"># 5. Influence in the final model: the largest Cook's distance</span>
+<span class="n">formula</span> <span class="o">=</span> <span class="s2">"ltg ~ age + male + bmic + I(bmic**2) + alcohol + male:alcohol + diabetes"</span>
+<span class="n">Mf</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span> <span class="n">df</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="n">inf_f</span> <span class="o">=</span> <span class="n">Mf</span><span class="o">.</span><span class="n">get_influence</span><span class="p">()</span>
+<span class="n">cook_f</span> <span class="o">=</span> <span class="n">inf_f</span><span class="o">.</span><span class="n">cooks_distance</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">k</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">cook_f</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Largest Cook's distance:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">cook_f</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"; patient"</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">"patient_id"</span><span class="p">][</span><span class="n">k</span><span class="p">],</span> <span class="s2">": BMI"</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">"bmi"</span><span class="p">][</span><span class="n">k</span><span class="p">],</span> <span class="s2">", TG"</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s2">"tg"</span><span class="p">][</span><span class="n">k</span><span class="p">],</span> <span class="s2">", leverage"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">inf_f</span><span class="o">.</span><span class="n">hat_matrix_diag</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", standardized residual"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">inf_f</span><span class="o">.</span><span class="n">resid_studentized_internal</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"; next:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sort</span><span class="p">(</span><span class="n">cook_f</span><span class="p">)[</span><span class="o">-</span><span class="mi">2</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Fitted TG for this patient:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">Mf</span><span class="o">.</span><span class="n">fittedvalues</span><span class="p">[</span><span class="n">k</span><span class="p">]))))</span>
+<span class="n">Mw</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"patient_id"</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">421</span><span class="p">])</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"I(bmic ** 2)"</span><span class="p">,</span> <span class="s2">"diabetes"</span><span class="p">,</span> <span class="s2">"male:alcohol"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="s2">":"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">Mf</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="mi">5</span><span class="p">),</span> <span class="s2">"→ without patient 421:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">Mw</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">d40</span> <span class="o">=</span> <span class="mi">12</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"Ratio at BMI 40 against 28: with and without"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">Mf</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"bmic"</span><span class="p">]</span> <span class="o">*</span> <span class="n">d40</span> <span class="o">+</span> <span class="n">Mf</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"I(bmic ** 2)"</span><span class="p">]</span> <span class="o">*</span> <span class="n">d40</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">Mw</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"bmic"</span><span class="p">]</span> <span class="o">*</span> <span class="n">d40</span> <span class="o">+</span> <span class="n">Mw</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"I(bmic ** 2)"</span><span class="p">]</span> <span class="o">*</span> <span class="n">d40</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)),</span> <span class="mi">2</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8105,7 +8159,7 @@ Geometric mean: 111.9 ; smearing factor: 1.0614 ; arithmetic mean: 118.8 ; exp(s
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>{'&lt;25': 0.08, '25-30': -0.099, '&gt;=30': 0.032}
+<pre>{'25 to &lt;30': -0.093, '&lt;25': 0.082, '&gt;=30': 0.026}
 R2: 0.405 → 0.459 ; adjusted: 0.398 → 0.451 ; F = 41.1 on 1 and 414 ; square coefficient: 0.00276 [0.00192, 0.00361]
 BMI 22 : 0.904 (straight line: 0.796 )
 BMI 26 : 0.946 (straight line: 0.927 )
@@ -8113,13 +8167,19 @@ BMI 32 : 1.194 (straight line: 1.164 )
 BMI 36 : 1.558 (straight line: 1.355 )
 BMI 40 : 2.221 (straight line: 1.577 )
 Slopes by segment: [-0.019, 0.041, 0.064, 0.086] ; F = 16.8 on 3 and 412 ; adjusted R2: 0.459
+Largest Cook's distance: 1.156 ; patient 421 : BMI 49.0 , TG 330 , leverage 0.305 , standardized residual -4.59 ; next: 0.057
+Fitted TG for this patient: 1141
+I(bmic ** 2) : 0.00274 → without patient 421: 0.00391
+diabetes : 0.2066 → without patient 421: 0.2362
+male:alcohol : 0.01042 → without patient 421: 0.00917
+Ratio at BMI 40 against 28: with and without 2.2 2.64
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cfc18312">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c96822ab">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8129,12 +8189,12 @@ Slopes by segment: [-0.019, 0.041, 0.064, 0.086] ; F = 16.8 on 3 and 412 ; adjus
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f9a957cd">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7c737225">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [6]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Alcohol by sex</span>
@@ -8176,7 +8236,7 @@ Ratio men/women at no alcohol and at ten drinks: 1.114 1.236
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0433cd6d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9b72c359">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8186,16 +8246,16 @@ Ratio men/women at no alcohol and at ten drinks: 1.114 1.236
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fb71c150">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2b8bf429">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [7]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Spread of the residuals of the final model by BMI band</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">M3</span><span class="o">.</span><span class="n">resid</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"bmi_band"</span><span class="p">],</span> <span class="n">observed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">M3</span><span class="o">.</span><span class="n">resid</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"bmi_band"</span><span class="p">])</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
 
 <span class="c1"># 2. Standard errors: usual, HC0 and HC3</span>
 <span class="n">formula</span> <span class="o">=</span> <span class="s2">"ltg ~ age + male + bmic + I(bmic**2) + alcohol + male:alcohol + diabetes"</span>
@@ -8216,6 +8276,25 @@ Ratio men/women at no alcohol and at ten drinks: 1.114 1.236
     <span class="n">boot</span><span class="o">.</span><span class="n">append</span><span class="p">([</span><span class="n">b</span><span class="p">[</span><span class="s2">"I(bmic ** 2)"</span><span class="p">],</span> <span class="n">b</span><span class="p">[</span><span class="s2">"male:alcohol"</span><span class="p">]])</span>
 <span class="n">boot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">boot</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"Bootstrap standard deviation: square"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">boot</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="mi">5</span><span class="p">),</span> <span class="s2">"; interaction"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">boot</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="mi">5</span><span class="p">),</span> <span class="s2">"; percentile interval of the interaction:"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">percentile</span><span class="p">(</span><span class="n">boot</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">],</span> <span class="p">[</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">97.5</span><span class="p">])</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">))</span>
+
+<span class="c1"># 4. The same standard errors without patient 421, and the bootstrap by whether the resample contains him</span>
+<span class="n">without</span> <span class="o">=</span> <span class="n">df</span><span class="p">[</span><span class="n">df</span><span class="p">[</span><span class="s2">"patient_id"</span><span class="p">]</span> <span class="o">!=</span> <span class="mi">421</span><span class="p">]</span>
+<span class="k">for</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"nonrobust"</span><span class="p">,</span> <span class="s2">"HC0"</span><span class="p">,</span> <span class="s2">"HC3"</span><span class="p">]:</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span> <span class="n">without</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">cov_type</span><span class="o">=</span><span class="n">kind</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="s2">"without 421:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="s2">"I(bmic ** 2)"</span><span class="p">]),</span> <span class="mi">5</span><span class="p">))</span>
+<span class="n">m3w</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span> <span class="n">without</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">cov_type</span><span class="o">=</span><span class="s2">"HC3"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"HC3 interval of the square without 421:"</span><span class="p">,</span> <span class="n">m3w</span><span class="o">.</span><span class="n">conf_int</span><span class="p">()</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"I(bmic ** 2)"</span><span class="p">]</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">to_list</span><span class="p">())</span>
+<span class="n">rng</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">default_rng</span><span class="p">(</span><span class="mi">41</span><span class="p">)</span>
+<span class="n">with_421</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="n">without_421</span> <span class="o">=</span> <span class="p">[]</span>
+<span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1000</span><span class="p">):</span>
+    <span class="n">i</span> <span class="o">=</span> <span class="n">rng</span><span class="o">.</span><span class="n">integers</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">n</span><span class="p">)</span>
+    <span class="n">b</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="n">i</span><span class="p">])</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"I(bmic ** 2)"</span><span class="p">]</span>
+    <span class="k">if</span> <span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"patient_id"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()[</span><span class="n">i</span><span class="p">]</span> <span class="o">==</span> <span class="mi">421</span><span class="p">)</span><span class="o">.</span><span class="n">any</span><span class="p">():</span>
+        <span class="n">with_421</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">without_421</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">b</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"resamples with 421:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">with_421</span><span class="p">),</span> <span class="s2">"mean"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">with_421</span><span class="p">),</span> <span class="mi">5</span><span class="p">),</span> <span class="s2">"; without:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">without_421</span><span class="p">),</span> <span class="s2">"mean"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">without_421</span><span class="p">),</span> <span class="mi">5</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8228,7 +8307,7 @@ Ratio men/women at no alcohol and at ten drinks: 1.114 1.236
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>{'&lt;25': 0.275, '25-30': 0.294, '&gt;=30': 0.375}
+<pre>{'25 to &lt;30': 0.292, '&lt;25': 0.278, '&gt;=30': 0.374}
 nonrobust : {'bmic': 0.00323, 'I(bmic ** 2)': 0.00043, 'alcohol': 0.00504, 'male:alcohol': 0.006, 'male': 0.04398}
 HC0 : {'bmic': 0.0035, 'I(bmic ** 2)': 0.00092, 'alcohol': 0.00527, 'male:alcohol': 0.00607, 'male': 0.04365}
 HC3 : {'bmic': 0.00369, 'I(bmic ** 2)': 0.00125, 'alcohol': 0.00547, 'male:alcohol': 0.00637, 'male': 0.04522}
@@ -8241,13 +8320,24 @@ First model, SE of BMI: usual 0.582 ; HC3 0.978
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>Bootstrap standard deviation: square 0.00094 ; interaction 0.00634 ; percentile interval of the interaction: [-0.0018  0.0241]
+nonrobust without 421: 0.00049
+HC0 without 421: 0.00059
+HC3 without 421: 0.00062
+HC3 interval of the square without 421: [0.0027, 0.0051]
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>resamples with 421: 617 mean 0.00244 ; without: 383 mean 0.00395
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=86bcc233">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=609abb69">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8257,12 +8347,12 @@ First model, SE of BMI: usual 0.582 ; HC3 0.978
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=29c7dafc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a073a1a7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. The eleven candidates in one model</span>
@@ -8350,7 +8440,7 @@ P(at least one p &lt; 0.05) = 0.416 ; theory: 0.431 ; mean number below 0.05: 0.
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d4617774">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eebc62e4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8360,12 +8450,12 @@ P(at least one p &lt; 0.05) = 0.416 ; theory: 0.431 ; mean number below 0.05: 0.
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=06785239">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d5a53d74">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. The final model with HC3 standard errors: ratios and intervals (normal distribution)</span>
@@ -8406,7 +8496,7 @@ R2 = 0.463 ; n = 421 ; coefficients: 8
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2e9119a9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a432bb53">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8417,40 +8507,40 @@ R2 = 0.463 ; n = 421 ; coefficients: 8
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=16a2fa84">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=db56b02e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.11-Exercise-1.-First-model-and-residuals">4.11 Exercise 1. First model and residuals<a class="anchor-link" href="#4.11-Exercise-1.-First-model-and-residuals">¶</a></h3>
+<h3 id="4.12-Exercise-1.-First-model-and-residuals">4.12 Exercise 1. First model and residuals<a class="anchor-link" href="#4.12-Exercise-1.-First-model-and-residuals">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d51a35d9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=341aaf18">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The model has $R^2=0.378$ and residual standard error 60.1 mg/dL. The residuals have skewness 2.16 and excess kurtosis 10.2; 7 standardized residuals exceed 3 in absolute value (about 1.1 expected with normal errors). The residual standard deviation is 38.1 for BMI under 25 (122 patients), 41.3 for 25 to 30 (148), and 81.8 for 30 or more (151).</p>
+<p>The model has $R^2=0.378$ and residual standard error 60.1 mg/dL. The residuals have skewness 2.16 and excess kurtosis 10.2; 7 standardized residuals exceed 3 in absolute value (about 1.1 expected with normal errors). The residual standard deviation is 38.4 for BMI under 25 (119 patients), 41.0 for 25 to under 30 (148), and 81.4 for 30 or more (154).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7cc1baa6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a05493db">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. First model, residual summaries and spread by BMI band</span>
 <span class="n">M0</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"tg ~ age + male + bmi + alcohol + diabetes"</span><span class="p">,</span> <span class="n">df</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
 <span class="n">st</span> <span class="o">=</span> <span class="n">M0</span><span class="o">.</span><span class="n">get_influence</span><span class="p">()</span><span class="o">.</span><span class="n">resid_studentized_internal</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"R2 ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">M0</span><span class="o">.</span><span class="n">rsquared</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"; s ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">M0</span><span class="o">.</span><span class="n">scale</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"; skewness"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">skew</span><span class="p">(</span><span class="n">M0</span><span class="o">.</span><span class="n">resid</span><span class="p">),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">"; excess kurtosis"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">kurtosis</span><span class="p">(</span><span class="n">M0</span><span class="o">.</span><span class="n">resid</span><span class="p">),</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"; |std| &gt; 3:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="nb">abs</span><span class="p">(</span><span class="n">st</span><span class="p">)</span> <span class="o">&gt;</span> <span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
-<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">M0</span><span class="o">.</span><span class="n">resid</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"bmi_band"</span><span class="p">],</span> <span class="n">observed</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="n">df</span><span class="p">[</span><span class="s2">"bmi_band"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">(</span><span class="n">M0</span><span class="o">.</span><span class="n">resid</span><span class="p">)</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"bmi_band"</span><span class="p">])</span><span class="o">.</span><span class="n">std</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="n">df</span><span class="p">[</span><span class="s2">"bmi_band"</span><span class="p">]</span><span class="o">.</span><span class="n">value_counts</span><span class="p">()</span><span class="o">.</span><span class="n">sort_index</span><span class="p">()</span><span class="o">.</span><span class="n">to_dict</span><span class="p">())</span>
 </pre></div>
 </div>
 </div>
@@ -8464,47 +8554,47 @@ R2 = 0.463 ; n = 421 ; coefficients: 8
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>R2 = 0.378 ; s = 60.1 ; skewness 2.16 ; excess kurtosis 10.2 ; |std| &gt; 3: 7
-{'&lt;25': 38.1, '25-30': 41.3, '&gt;=30': 81.8} {'&lt;25': 122, '25-30': 148, '&gt;=30': 151}
+{'25 to &lt;30': 41.0, '&lt;25': 38.4, '&gt;=30': 81.4} {'25 to &lt;30': 148, '&lt;25': 119, '&gt;=30': 154}
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=99898610">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=db797435">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.11-Exercise-2.-Leverage">4.11 Exercise 2. Leverage<a class="anchor-link" href="#4.11-Exercise-2.-Leverage">¶</a></h3>
+<h3 id="4.12-Exercise-2.-Leverage">4.12 Exercise 2. Leverage<a class="anchor-link" href="#4.12-Exercise-2.-Leverage">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6e1d4576">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3c50f0f0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The mean leverage is $0.01425=p/n=6/421$. Forty-three patients have leverage above $2p/n=0.0285$; the largest are patients 43 (0.075), 349 (0.067), 421 (0.062), 379 (0.059), and 363 (0.053).</p>
+<p>The mean leverage is $0.01425=p/n=6/421$. Forty-three patients have leverage above $2p/n=0.0285$ (the notebook lists all of them); the largest are patients 43 (0.075), 349 (0.067), 421 (0.062), 379 (0.059), and 363 (0.053).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8203bdb8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2eacb057">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Mean leverage and the patients above 2p/n</span>
 <span class="n">M0</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"tg ~ age + male + bmi + alcohol + diabetes"</span><span class="p">,</span> <span class="n">df</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
 <span class="n">lev</span> <span class="o">=</span> <span class="n">M0</span><span class="o">.</span><span class="n">get_influence</span><span class="p">()</span><span class="o">.</span><span class="n">hat_matrix_diag</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"mean"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">lev</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">5</span><span class="p">),</span> <span class="s2">"; p/n ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">6</span> <span class="o">/</span> <span class="n">n</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="s2">"; above 2p/n:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">((</span><span class="n">lev</span> <span class="o">&gt;</span> <span class="mi">12</span> <span class="o">/</span> <span class="n">n</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
-<span class="nb">print</span><span class="p">([(</span><span class="nb">int</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"patient_id"</span><span class="p">][</span><span class="n">i</span><span class="p">]),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">lev</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="o">-</span><span class="n">lev</span><span class="p">)[:</span><span class="mi">5</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">([(</span><span class="nb">int</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"patient_id"</span><span class="p">][</span><span class="n">i</span><span class="p">]),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">lev</span><span class="p">[</span><span class="n">i</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">argsort</span><span class="p">(</span><span class="o">-</span><span class="n">lev</span><span class="p">)</span> <span class="k">if</span> <span class="n">lev</span><span class="p">[</span><span class="n">i</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mi">12</span> <span class="o">/</span> <span class="n">n</span><span class="p">])</span>
 </pre></div>
 </div>
 </div>
@@ -8518,25 +8608,25 @@ R2 = 0.463 ; n = 421 ; coefficients: 8
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>mean 0.01425 ; p/n = 0.01425 ; above 2p/n: 43
-[(43, 0.075), (349, 0.067), (421, 0.062), (379, 0.059), (363, 0.053)]
+[(43, 0.075), (349, 0.067), (421, 0.062), (379, 0.059), (363, 0.053), (397, 0.052), (79, 0.051), (264, 0.043), (238, 0.042), (246, 0.04), (336, 0.04), (67, 0.038), (129, 0.036), (223, 0.035), (103, 0.035), (340, 0.035), (260, 0.035), (277, 0.034), (297, 0.032), (59, 0.032), (300, 0.032), (147, 0.032), (204, 0.032), (190, 0.032), (262, 0.032), (214, 0.032), (288, 0.031), (2, 0.031), (60, 0.031), (394, 0.031), (306, 0.031), (170, 0.031), (96, 0.031), (315, 0.03), (76, 0.03), (200, 0.03), (206, 0.03), (70, 0.03), (207, 0.03), (145, 0.03), (327, 0.029), (350, 0.029), (78, 0.029)]
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1562335b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6b8341f1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.11-Exercise-3.-Cook's-distance-and-the-deletion-formula">4.11 Exercise 3. Cook's distance and the deletion formula<a class="anchor-link" href="#4.11-Exercise-3.-Cook's-distance-and-the-deletion-formula">¶</a></h3>
+<h3 id="4.12-Exercise-3.-Cook's-distance-and-the-deletion-formula">4.12 Exercise 3. Cook's distance and the deletion formula<a class="anchor-link" href="#4.12-Exercise-3.-Cook's-distance-and-the-deletion-formula">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=70cfba10">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f36149a3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8546,12 +8636,12 @@ R2 = 0.463 ; n = 421 ; coefficients: 8
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=69fd6bbc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=aec2a682">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Cook's distance and the formula b - b(i) = (X'X)^-1 x_i e_i / (1 - h_i) for patient 106</span>
@@ -8587,18 +8677,18 @@ D = 0.1932 against 0.1932
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3df3cf4b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=83f93ae0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.11-Exercise-4.-Without-the-five-most-influential-patients">4.11 Exercise 4. Without the five most influential patients<a class="anchor-link" href="#4.11-Exercise-4.-Without-the-five-most-influential-patients">¶</a></h3>
+<h3 id="4.12-Exercise-4.-Without-the-five-most-influential-patients">4.12 Exercise 4. Without the five most influential patients<a class="anchor-link" href="#4.12-Exercise-4.-Without-the-five-most-influential-patients">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2a68f52b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=677dcfad">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8608,12 +8698,12 @@ D = 0.1932 against 0.1932
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4e9b1668">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3f51a975">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Coefficients with and without patients 106, 351, 43, 413, 206</span>
@@ -8644,18 +8734,18 @@ diabetes : 29.18 → 36.56
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e12d6198">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=206a5dc1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.11-Exercise-5.-Ratios-of-the-log-model">4.11 Exercise 5. Ratios of the log model<a class="anchor-link" href="#4.11-Exercise-5.-Ratios-of-the-log-model">¶</a></h3>
+<h3 id="4.12-Exercise-5.-Ratios-of-the-log-model">4.12 Exercise 5. Ratios of the log model<a class="anchor-link" href="#4.12-Exercise-5.-Ratios-of-the-log-model">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d07315b9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=25a4f536">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8665,12 +8755,12 @@ diabetes : 29.18 → 36.56
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5b4c4522">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=88e66fb2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Ratios with 95% intervals and skewness of the residuals</span>
@@ -8698,33 +8788,33 @@ skewness of the residuals: 0.36
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=22776ead">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6d4b7315">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.11-Exercise-6.-Smearing">4.11 Exercise 6. Smearing<a class="anchor-link" href="#4.11-Exercise-6.-Smearing">¶</a></h3>
+<h3 id="4.12-Exercise-6.-Smearing">4.12 Exercise 6. Smearing<a class="anchor-link" href="#4.12-Exercise-6.-Smearing">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e1b720b5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6a24a7e6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The fitted geometric mean is 111.9 mg/dL. The smearing factor is 1.0614, which gives an arithmetic mean of 118.8, and $e^{s^2/2}=1.0596$ ($s=0.340$) is close to it.</p>
+<p>The fitted geometric mean is 111.9 mg/dL (\emph{this is not the arithmetic mean}). The smearing factor is 1.0614, which gives an arithmetic mean of 118.8, and $e^{s^2/2}=1.0596$ ($s=0.340$) is close to it. The estimate of the mean assumes that the same factor applies to every profile, an approximation here because the spread of the errors changes with body mass index.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=75bb1b05">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=92ca9d86">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Geometric mean, smearing factor and arithmetic mean</span>
@@ -8752,33 +8842,33 @@ skewness of the residuals: 0.36
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=807fcd85">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=361380d0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.11-Exercise-7.-The-squared-term">4.11 Exercise 7. The squared term<a class="anchor-link" href="#4.11-Exercise-7.-The-squared-term">¶</a></h3>
+<h3 id="4.12-Exercise-7.-The-squared-term">4.12 Exercise 7. The squared term<a class="anchor-link" href="#4.12-Exercise-7.-The-squared-term">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8b55fbcb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d277e6fe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The square of the centered body mass index has coefficient 0.00276 and partial $F=41.1$ on 1 and 414 degrees of freedom ($p&lt;0.001$). Relative to BMI 28, the ratios under the square (under the straight line) are 0.90 (0.80) at BMI 22, 1.19 (1.16) at 32, 1.56 (1.36) at 36, and 2.22 (1.58) at 40.</p>
+<p>The square of the centered body mass index has coefficient 0.00276 and partial $F=41.1$ on 1 and 414 degrees of freedom ($p&lt;0.001$). Relative to BMI 28, the ratios under the square (under the straight line) are 0.90 (0.80) at BMI 22, 1.19 (1.16) at 32, 1.56 (1.35) at 36, and 2.22 (1.58) at 40.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=88ff7d81">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c1dd56cb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Test of the square and the ratios relative to BMI 28</span>
@@ -8811,18 +8901,18 @@ skewness of the residuals: 0.36
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2d88ffdc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02dbfc9a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.11-Exercise-8.-The-linear-spline">4.11 Exercise 8. The linear spline<a class="anchor-link" href="#4.11-Exercise-8.-The-linear-spline">¶</a></h3>
+<h3 id="4.12-Exercise-8.-The-linear-spline">4.12 Exercise 8. The linear spline<a class="anchor-link" href="#4.12-Exercise-8.-The-linear-spline">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=26dfdb4b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=819667be">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8832,12 +8922,12 @@ skewness of the residuals: 0.36
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d8548d94">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=68f76aec">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Slopes in the four segments</span>
@@ -8866,18 +8956,18 @@ skewness of the residuals: 0.36
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7dbea001">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0bfeecb8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.11-Exercise-9.-The-interaction-by-sex">4.11 Exercise 9. The interaction by sex<a class="anchor-link" href="#4.11-Exercise-9.-The-interaction-by-sex">¶</a></h3>
+<h3 id="4.12-Exercise-9.-The-interaction-by-sex">4.12 Exercise 9. The interaction by sex<a class="anchor-link" href="#4.12-Exercise-9.-The-interaction-by-sex">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e517d743">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3eb5b5c8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8887,12 +8977,12 @@ skewness of the residuals: 0.36
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=07247049">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8584e71f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Interaction model and separate models</span>
@@ -8926,33 +9016,33 @@ separate model, male = 1 : 0.0186
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=441debbd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2cbc25a3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.11-Exercise-10.-Usual,-HC0-and-HC3-standard-errors">4.11 Exercise 10. Usual, HC0 and HC3 standard errors<a class="anchor-link" href="#4.11-Exercise-10.-Usual,-HC0-and-HC3-standard-errors">¶</a></h3>
+<h3 id="4.12-Exercise-10.-Usual,-HC0-and-HC3-standard-errors">4.12 Exercise 10. Usual, HC0 and HC3 standard errors<a class="anchor-link" href="#4.12-Exercise-10.-Usual,-HC0-and-HC3-standard-errors">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e221063d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7b93c8e7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>The usual, HC0, and HC3 standard errors are: squared term 0.00043, 0.00092, 0.00125; interaction 0.0060, 0.0061, 0.0064; alcohol 0.0050, 0.0053, 0.0055; body mass index 0.0032, 0.0035, 0.0037. The squared term is the most affected, because it depends on the patients with high BMI, where the variance is largest.</p>
+<p>The usual, HC0, and HC3 standard errors are: squared term 0.00043, 0.00092, 0.00125; interaction 0.0060, 0.0061, 0.0064; alcohol 0.0050, 0.0053, 0.0055; body mass index 0.0032, 0.0035, 0.0037. The squared term is the most affected, mostly because of patient 421 (high leverage and a large residual); without him the three standard errors of the square are 0.00049, 0.00059, and 0.00062. The variance that grows with BMI explains the smaller part.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=39fbea1c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b2ded485">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Standard errors of four coefficients under three estimators</span>
@@ -8981,18 +9071,18 @@ HC3 {'I(bmic ** 2)': 0.00125, 'male:alcohol': 0.00637, 'alcohol': 0.00547, 'bmic
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e79d342a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dee95a76">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.11-Exercise-11.-Bootstrap-of-the-square-and-the-interaction">4.11 Exercise 11. Bootstrap of the square and the interaction<a class="anchor-link" href="#4.11-Exercise-11.-Bootstrap-of-the-square-and-the-interaction">¶</a></h3>
+<h3 id="4.12-Exercise-11.-Bootstrap-of-the-square-and-the-interaction">4.12 Exercise 11. Bootstrap of the square and the interaction<a class="anchor-link" href="#4.12-Exercise-11.-Bootstrap-of-the-square-and-the-interaction">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e003c473">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8bd8b2b3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9002,12 +9092,12 @@ HC3 {'I(bmic ** 2)': 0.00125, 'male:alcohol': 0.00637, 'alcohol': 0.00547, 'bmic
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=61b63fa6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=61a807eb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. 1,000 resamples of the 421 patients</span>
@@ -9038,18 +9128,18 @@ HC3 {'I(bmic ** 2)': 0.00125, 'male:alcohol': 0.00637, 'alcohol': 0.00547, 'bmic
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2a51c519">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5884099e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.11-Exercise-12.-All-candidates-and-backward-elimination">4.11 Exercise 12. All candidates and backward elimination<a class="anchor-link" href="#4.11-Exercise-12.-All-candidates-and-backward-elimination">¶</a></h3>
+<h3 id="4.12-Exercise-12.-All-candidates-and-backward-elimination">4.12 Exercise 12. All candidates and backward elimination<a class="anchor-link" href="#4.12-Exercise-12.-All-candidates-and-backward-elimination">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c7769028">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f863f0d3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9059,12 +9149,12 @@ HC3 {'I(bmic ** 2)': 0.00125, 'male:alcohol': 0.00637, 'alcohol': 0.00547, 'bmic
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=75c052c6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=43c6b5a2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Full model and backward elimination</span>
@@ -9103,18 +9193,18 @@ HC3 {'I(bmic ** 2)': 0.00125, 'male:alcohol': 0.00637, 'alcohol': 0.00547, 'bmic
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=482ae199">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=59026ace">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.11-Exercise-13.-Stability-of-the-selection">4.11 Exercise 13. Stability of the selection<a class="anchor-link" href="#4.11-Exercise-13.-Stability-of-the-selection">¶</a></h3>
+<h3 id="4.12-Exercise-13.-Stability-of-the-selection">4.12 Exercise 13. Stability of the selection<a class="anchor-link" href="#4.12-Exercise-13.-Stability-of-the-selection">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a53ed292">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ce000d54">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9124,12 +9214,12 @@ HC3 {'I(bmic ** 2)': 0.00125, 'male:alcohol': 0.00637, 'alcohol': 0.00547, 'bmic
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8901e782">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4a4c1e9b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. 200 resamples, backward elimination in each</span>
@@ -9151,7 +9241,7 @@ HC3 {'I(bmic ** 2)': 0.00125, 'male:alcohol': 0.00637, 'alcohol': 0.00547, 'bmic
                 <span class="k">break</span>
     <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cur</span><span class="p">:</span>
         <span class="n">counts</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">=</span> <span class="n">counts</span><span class="p">[</span><span class="n">c</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
-<span class="nb">print</span><span class="p">({</span><span class="n">c</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">v</span> <span class="o">/</span> <span class="mi">200</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">counts</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
+<span class="nb">print</span><span class="p">({</span><span class="n">c</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">v</span> <span class="o">/</span> <span class="mi">200</span> <span class="o">+</span> <span class="mf">1e-9</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">counts</span><span class="o">.</span><span class="n">items</span><span class="p">()})</span>
 </pre></div>
 </div>
 </div>
@@ -9164,25 +9254,25 @@ HC3 {'I(bmic ** 2)': 0.00125, 'male:alcohol': 0.00637, 'alcohol': 0.00547, 'bmic
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>{'age': 1.0, 'male': 0.65, 'bmic': 1.0, 'I(bmic**2)': 1.0, 'alcohol': 0.38, 'male:alcohol': 0.64, 'diabetes': 0.95, 'sleep_hours': 0.64, 'coffee_cups': 0.05, 'education_years': 0.15, 'sbp': 0.12}
+<pre>{'age': 1.0, 'male': 0.65, 'bmic': 1.0, 'I(bmic**2)': 1.0, 'alcohol': 0.38, 'male:alcohol': 0.64, 'diabetes': 0.96, 'sleep_hours': 0.64, 'coffee_cups': 0.05, 'education_years': 0.15, 'sbp': 0.12}
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f65a028e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9639541e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="4.11-Exercise-14.-A-pure-noise-outcome">4.11 Exercise 14. A pure-noise outcome<a class="anchor-link" href="#4.11-Exercise-14.-A-pure-noise-outcome">¶</a></h3>
+<h3 id="4.12-Exercise-14.-A-pure-noise-outcome">4.12 Exercise 14. A pure-noise outcome<a class="anchor-link" href="#4.12-Exercise-14.-A-pure-noise-outcome">¶</a></h3>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f2824ac9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=93403a40">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9192,12 +9282,12 @@ HC3 {'I(bmic ** 2)': 0.00125, 'male:alcohol': 0.00637, 'alcohol': 0.00547, 'bmic
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fef29e95">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=87c4924c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Pure noise regressed on the eleven candidates, 1,000 times</span>
@@ -9232,14 +9322,76 @@ HC3 {'I(bmic ** 2)': 0.00125, 'male:alcohol': 0.00637, 'alcohol': 0.00547, 'bmic
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b2e06fb5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=195bf158">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="4.12-Exercise-15.-Influence-in-the-final-model">4.12 Exercise 15. Influence in the final model<a class="anchor-link" href="#4.12-Exercise-15.-Influence-in-the-final-model">¶</a></h3>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bd3f05a8">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<p>In the final model the largest Cook's distance is 1.16, for patient 421 (a man with BMI 49.0 and triglycerides 330 mg/dL; leverage 0.305, standardized residual $-4.59$); the next is 0.057 (patient 106). Without him the coefficient of the square goes from 0.00274 to 0.00391, the ratio at BMI 40 against 28 from 2.20 to 2.64, and the standard errors of the square (usual, HC0, HC3) from 0.00043, 0.00092, 0.00125 to 0.00049, 0.00059, 0.00062.</p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b367406e">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Cook's distance of the final model and the model without the most influential patient</span>
+<span class="n">formula</span> <span class="o">=</span> <span class="s2">"ltg ~ age + male + bmic + I(bmic**2) + alcohol + male:alcohol + diabetes"</span>
+<span class="n">Mf</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span> <span class="n">df</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="n">cook_f</span> <span class="o">=</span> <span class="n">Mf</span><span class="o">.</span><span class="n">get_influence</span><span class="p">()</span><span class="o">.</span><span class="n">cooks_distance</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+<span class="n">k</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">cook_f</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">df</span><span class="p">[</span><span class="s2">"patient_id"</span><span class="p">][</span><span class="n">k</span><span class="p">]),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">cook_f</span><span class="p">[</span><span class="n">k</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">Mw</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">k</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">Mf</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"I(bmic ** 2)"</span><span class="p">],</span> <span class="mi">5</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">Mw</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"I(bmic ** 2)"</span><span class="p">],</span> <span class="mi">5</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">Mf</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"bmic"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">12</span> <span class="o">+</span> <span class="n">Mf</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"I(bmic ** 2)"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">144</span><span class="p">)),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">Mw</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"bmic"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">12</span> <span class="o">+</span> <span class="n">Mw</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"I(bmic ** 2)"</span><span class="p">]</span> <span class="o">*</span> <span class="mi">144</span><span class="p">)),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">kind</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"nonrobust"</span><span class="p">,</span> <span class="s2">"HC0"</span><span class="p">,</span> <span class="s2">"HC3"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">kind</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span> <span class="n">df</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">cov_type</span><span class="o">=</span><span class="n">kind</span><span class="p">)</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="s2">"I(bmic ** 2)"</span><span class="p">]),</span> <span class="mi">5</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span> <span class="n">df</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">index</span><span class="o">=</span><span class="n">k</span><span class="p">))</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">cov_type</span><span class="o">=</span><span class="n">kind</span><span class="p">)</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="s2">"I(bmic ** 2)"</span><span class="p">]),</span> <span class="mi">5</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>421 1.156
+0.00274 0.00391 2.2 2.64
+nonrobust 0.00043 0.00049
+HC0 0.00092 0.00059
+HC3 0.00125 0.00062
+</pre>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e109b9db">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
 <hr/>
-<p><em>Synthetic data (seed 6, <code>generate_data.py</code>). Teaching values only; nothing here is a clinical assessment of any lipid program.⟧⟦</em></p>
+<p><em>Synthetic data (seed 6, <code>generate_data.py</code>). Teaching values only; nothing here is a clinical assessment of any lipid program.</em></p>
 </div>
 </div>
 </div>
