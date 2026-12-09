@@ -18,6 +18,7 @@ All data are **synthetic**; no real patients appear. Each chapter is self-contai
 | 3. Simple and Multiple Linear Regression | Bone health clinic: lumbar spine BMD in 360 postmenopausal women by age, body mass index, smoking, and activity | `chapters/ch03/ch03_linear_regression_en.ipynb` | `docs/ch03_en.html` |
 | 4. Regression Diagnostics, Interaction, and Variable Selection | Lipid clinic: serum triglycerides in 421 adults, residual diagnostics, the log scale, a squared term, an interaction, robust standard errors, and variable selection | `chapters/ch04/ch04_regression_diagnostics_en.ipynb` | `docs/ch04_en.html` |
 | 5. Logistic Regression | Hospital: 30-day readmission after a COPD exacerbation in 1,400 patients, maximum likelihood, odds ratios, non-collapsibility, calibration in a new year, separation, and case-control sampling | `chapters/ch05/ch05_logistic_regression_en.ipynb` | `docs/ch05_en.html` |
+| 6. Ordinal, Multinomial, and Count Regression | Stroke rehabilitation unit: Rankin score, discharge destination, and falls in 900 patients, proportional-odds, multinomial, Poisson, and negative binomial models | `chapters/ch06/ch06_ordinal_count_regression_en.ipynb` | `docs/ch06_en.html` |
 
 More chapters will be listed here as they are closed.
 
