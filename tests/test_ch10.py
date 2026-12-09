@@ -12,8 +12,8 @@ checks = {"trials": (len(d), 24), "children": (int(d.n_prob.sum() + d.n_ctrl.sum
 bad = {k: v for k, v in checks.items() if v[0] != v[1]}
 assert not bad, bad
 print("all", len(checks), "checks pass")
-expected = ["Trials: 24", "pooled log OR = -0.3251", "Q = 63.9", "tau2: DL 0.1463", "HKSJ: se = 0.1102", "prediction interval for the odds ratio: 0.315", "Egger: intercept = -0.351", "NNT = 17.6", "Peto: OR = 0.753"]
-expected_pt = ["Ensaios: 24", "log da RC agrupado = -0.3251", "Q = 63.9", "tau2: DL 0.1463", "HKSJ: se = 0.1102", "intervalo de predição para a razão de chances: 0.315", "Egger: intercepto = -0.351", "NNT = 17.6", "Peto: OR = 0.753"]
+expected = ["Trials: 24", "pooled log OR = -0.3251", "Q = 63.9", "tau2: DL 0.1463", "HKSJ: se = 0.1102", "prediction interval for the odds ratio: 0.315", "Egger: intercept = -0.351", "NNT = 17.6", "Peto: OR = 0.753", "missing trials: 2"]
+expected_pt = ["Ensaios: 24", "log da RC agrupado = -0.3251", "Q = 63.9", "tau2: DL 0.1463", "HKSJ: se = 0.1102", "intervalo de predição para a razão de chances: 0.315", "Egger: intercepto = -0.351", "NNT = 17.6", "Peto: OR = 0.753", "missing trials: 2"]
 for name, items in (("ch10_systematic_reviews_meta_analysis_en.ipynb", expected), ("ch10_revisoes_sistematicas_metanalise_pt.ipynb", expected_pt)):
     path = ROOT / "chapters/ch10" / name
     if not path.exists():
