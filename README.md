@@ -27,6 +27,7 @@ All data are **synthetic**; no real patients appear. Each chapter is self-contai
 | 12. Complex Surveys and Weighting | Child-vaccination survey: design and nonresponse weights, calibration, linearization, replicate weights, design effects, domains, weighted regression, repeated sampling | `chapters/ch12/ch12_complex_surveys_weighting_en.ipynb` | `docs/ch12_en.html` |
 | 13. Confounding and Causal Diagrams | Pneumonia cohort with known truth: counterfactual outcomes, causal diagrams, stratification, g-formula, mediators and colliders, effect modification, E-value | `chapters/ch13/ch13_confounding_causal_diagrams_en.ipynb` | `docs/ch13_en.html` |
 | 14. Propensity Scores and Difference-in-Differences | CHW diabetes program with known truth: propensity score, matching, weighting, doubly robust, overlap, difference-in-differences with event study | `chapters/ch14/ch14_propensity_scores_did_en.ipynb` | `docs/ch14_en.html` |
+| 15. Time Series, Surveillance, and Forecasting | Weekly ED visits for ILI: decomposition, negative binomial regression, forecasting and evaluation, interrupted time series, threshold, CUSUM and EWMA surveillance | `chapters/ch15/ch15_time_series_surveillance_forecasting_en.ipynb` | `docs/ch15_en.html` |
 
 More chapters will be listed here as they are closed.
 
