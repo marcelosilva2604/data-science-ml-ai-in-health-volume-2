@@ -107,7 +107,21 @@ def fit_mmrm(kind, tv=()):
     subjects = []
     for pid, g in v.sort_values(["patient_id", "j"]).groupby("patient_id"):
         subjects.append((g["j"].to_numpy(), design_rows(g, tv), g["fev1"].to_numpy()))
-    res = optimize.minimize(lambda th: -gls(subjects, sigma_matrix(th, kind))[2], start_values(kind), method="L-BFGS-B", options={"maxiter": 400})
+    f = lambda th: -gls(subjects, sigma_matrix(th, kind))[2]
+    t0 = start_values(kind)
+    if kind == "un":
+        tl = np.tril_indices(J)
+        bounds = [(0.0, 5.0) if i == j else (-40.0, 40.0) for i, j in zip(tl[0], tl[1])]
+    else:
+        bounds = [(-10.0, 10.0)] * len(t0)
+    res = optimize.minimize(f, t0, method="L-BFGS-B", bounds=bounds, options={"maxiter": 400})
+    for it in range(4):
+        # restart from the solution until the restricted log-likelihood stops changing (L-BFGS-B can stop early)
+        res2 = optimize.minimize(f, res.x, method="L-BFGS-B", bounds=bounds, options={"maxiter": 1000, "ftol": 1e-13, "gtol": 1e-7})
+        done = abs(res2.fun - res.fun) < 1e-3
+        res = res2
+        if done:
+            break
     S = sigma_matrix(res.x, kind)
     beta, A, ll = gls(subjects, S)
     return beta, np.linalg.inv(A), S, ll
@@ -191,7 +205,7 @@ print("⟦covariates (age, male, atopy) and standard errors:|covariáveis (idade
 ''')
 C["s6"] = R('''
 # 1. ⟦Growth-curve model with a random intercept and slope|Modelo de curva de crescimento com intercepto e inclinação aleatórios⟧
-mm = smf.mixedlm("fev1 ~ month * program + age9 + male + atopy", v, groups=v["patient_id"], re_formula="~month").fit(reml=True, method="lbfgs")
+mm = smf.mixedlm("fev1 ~ month * program + age9 + male + atopy", v, groups=v["patient_id"], re_formula="~month").fit(reml=True, method="powell")
 print("⟦fixed effects:|efeitos fixos:⟧", mm.fe_params.round(4).to_dict())
 print("⟦standard errors of the slope difference and of the baseline difference:|erros padrão da diferença de inclinação e da diferença basal:⟧", round(mm.bse["month:program"], 4), round(mm.bse["program"], 3))
 L = np.zeros(len(mm.fe_params))
@@ -257,9 +271,12 @@ print("⟦shift of the program dropouts at which the difference disappears; chil
 
 # 2. ⟦Results of the 60 repetitions of the trial (sim_ch17.py)|Resultados das 60 repetições do ensaio (sim_ch17.py)⟧
 import glob
-sim = pd.concat([pd.read_csv(f) for f in glob.glob("data/sim_*.csv")])
-print("⟦repetitions; mean, sd of the estimated effect at month 24 by method; by construction 5.22:|repetições; média, dp do efeito estimado no mês 24 por método; por construção 5,22:⟧", len(sim))
+sim_all = pd.concat([pd.read_csv(f) for f in glob.glob("data/sim_*.csv")]).reset_index(drop=True)
+sim = sim_all[(sim_all["mmrm_un"].abs() < 30) & (sim_all["mmrm_un_se"] < 5)]
+print("⟦repetitions; with a converged unstructured MMRM; mean, sd of the estimated effect at month 24 by method; by construction 5.22:|repetições; com a MMRM não estruturada convergida; média, dp do efeito estimado no mês 24 por método; por construção 5,22:⟧", len(sim_all), len(sim))
 print(sim[["complete_case", "locf", "gee_independence", "mixed_slope", "mmrm_un"]].agg(["mean", "std"]).round(2).to_string())
+cov = ((sim["mmrm_un"] - 1.96 * sim["mmrm_un_se"] <= 5.22) & (sim["mmrm_un"] + 1.96 * sim["mmrm_un_se"] >= 5.22)).mean()
+print("⟦mean standard error of the MMRM; share of its 95% intervals containing 5.22:|erro padrão médio da MMRM; proporção de seus intervalos de 95% que contêm 5,22:⟧", round(sim["mmrm_un_se"].mean(), 2), round(cov, 3))
 ''')
 C["s9"] = R('''
 # 1. ⟦MMRM with the exacerbation of the previous three months as a covariate that varies over time|MMRM com a exacerbação dos três meses anteriores como covariável que varia no tempo⟧
