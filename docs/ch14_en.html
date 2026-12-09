@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Chapter 14. Propensity Scores and Difference-in-Differences</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>Chapter 16. Propensity Scores and Difference-in-Differences</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7801,7 +7801,7 @@ a.anchor-link {
 .vol-bar .grow{flex:1}
 .jp-Notebook{max-width:980px;margin:0 auto}
 </style></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Chapter 14. Propensity Scores and Difference-in-Differences</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
+<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Chapter 16. Propensity Scores and Difference-in-Differences</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4930af25">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7809,7 +7809,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Chapter-14-%C2%B7-Propensity-Scores-and-Difference-in-Differences:-companion-notebook">Chapter 14 · Propensity Scores and Difference-in-Differences: companion notebook<a class="anchor-link" href="#Chapter-14-%C2%B7-Propensity-Scores-and-Difference-in-Differences:-companion-notebook">¶</a></h1><p><em>Data Science and Artificial Intelligence in Health, Volume 2</em></p>
+<h1 id="Chapter-16-%C2%B7-Propensity-Scores-and-Difference-in-Differences:-companion-notebook">Chapter 16 · Propensity Scores and Difference-in-Differences: companion notebook<a class="anchor-link" href="#Chapter-16-%C2%B7-Propensity-Scores-and-Difference-in-Differences:-companion-notebook">¶</a></h1><p><em>Data Science and Artificial Intelligence in Health, Volume 2</em></p>
 <blockquote>
 <p><strong>This notebook accompanies the book chapter; it does not reproduce it.</strong> Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are <strong>synthetic</strong>.</p>
 </blockquote>
@@ -7826,7 +7826,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.1-Introduction">14.1 Introduction<a class="anchor-link" href="#14.1-Introduction">¶</a></h3><p><em>The committee asks eight questions; the data are read below.</em></p>
+<h3 id="16.1-Introduction">16.1 Introduction<a class="anchor-link" href="#16.1-Introduction">¶</a></h3><p><em>The committee asks eight questions; the data are read below.</em></p>
 </div>
 </div>
 </div>
@@ -7906,7 +7906,7 @@ true average effect, in the enrolled, in the not enrolled: -0.5433 -0.5872 -0.48
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.2-The-crude-comparison-fails;-the-propensity-score">14.2 The crude comparison fails; the propensity score<a class="anchor-link" href="#14.2-The-crude-comparison-fails;-the-propensity-score">¶</a></h3><p><em>Why does the comparison of enrolled and not enrolled not give the effect?</em></p>
+<h3 id="16.2-The-crude-comparison-fails;-the-propensity-score">16.2 The crude comparison fails; the propensity score<a class="anchor-link" href="#16.2-The-crude-comparison-fails;-the-propensity-score">¶</a></h3><p><em>Why does the comparison of enrolled and not enrolled not give the effect?</em></p>
 </div>
 </div>
 </div>
@@ -7982,7 +7982,7 @@ differences by fifth; average: [-0.326 -0.527 -0.6   -0.555 -0.499] -0.502
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.3-Matching">14.3 Matching<a class="anchor-link" href="#14.3-Matching">¶</a></h3><p><em>Can the patients be made comparable by matching?</em></p>
+<h3 id="16.3-Matching">16.3 Matching<a class="anchor-link" href="#16.3-Matching">¶</a></h3><p><em>Can the patients be made comparable by matching?</em></p>
 </div>
 </div>
 </div>
@@ -8097,7 +8097,7 @@ with replacement: pairs, distinct controls, estimate, true in matched: 2658 1171
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.4-Weighting">14.4 Weighting<a class="anchor-link" href="#14.4-Weighting">¶</a></h3><p><em>Can they be made comparable by weighting?</em></p>
+<h3 id="16.4-Weighting">16.4 Weighting<a class="anchor-link" href="#16.4-Weighting">¶</a></h3><p><em>Can they be made comparable by weighting?</em></p>
 </div>
 </div>
 </div>
@@ -8194,7 +8194,7 @@ age only : average effect -0.204 , largest SMD 0.746
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.5-An-estimator-that-uses-both-models">14.5 An estimator that uses both models<a class="anchor-link" href="#14.5-An-estimator-that-uses-both-models">¶</a></h3><p><em>Is there an estimator less sensitive to a wrong model?</em></p>
+<h3 id="16.5-An-estimator-that-uses-both-models">16.5 An estimator that uses both models<a class="anchor-link" href="#16.5-An-estimator-that-uses-both-models">¶</a></h3><p><em>Is there an estimator less sensitive to a wrong model?</em></p>
 </div>
 </div>
 </div>
@@ -8262,7 +8262,7 @@ age only : average effect -0.204 , largest SMD 0.746
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.6-When-propensity-score-methods-fail">14.6 When propensity score methods fail<a class="anchor-link" href="#14.6-When-propensity-score-methods-fail">¶</a></h3><p><em>When does the analysis fail?</em></p>
+<h3 id="16.6-When-propensity-score-methods-fail">16.6 When propensity score methods fail<a class="anchor-link" href="#16.6-When-propensity-score-methods-fail">¶</a></h3><p><em>When does the analysis fail?</em></p>
 </div>
 </div>
 </div>
@@ -8346,7 +8346,7 @@ effect with the clinic in the score: -0.508 ; share enrolled by clinic, min, max
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.7-Difference-in-differences">14.7 Difference-in-differences<a class="anchor-link" href="#14.7-Difference-in-differences">¶</a></h3><p><em>What if the clinics, and not the patients, were exposed?</em></p>
+<h3 id="16.7-Difference-in-differences">16.7 Difference-in-differences<a class="anchor-link" href="#16.7-Difference-in-differences">¶</a></h3><p><em>What if the clinics, and not the patients, were exposed?</em></p>
 </div>
 </div>
 </div>
@@ -8437,9 +8437,9 @@ event study pre-period coefficients; joint p: [np.float64(0.108), np.float64(0.1
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_87101/1091196990.py:38: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+<pre>/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_99917/1091196990.py:38: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
   sl = smf.ols("mean_hba1c ~ treated_clinic * month + C(clinic)", pr).fit(cov_type="cluster", cov_kwds={"groups": pr["clinic"]})
-/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_87101/1091196990.py:38: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_99917/1091196990.py:38: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
   sl = smf.ols("mean_hba1c ~ treated_clinic * month + C(clinic)", pr).fit(cov_type="cluster", cov_kwds={"groups": pr["clinic"]})
 </pre>
 </div>
@@ -8453,7 +8453,7 @@ event study pre-period coefficients; joint p: [np.float64(0.108), np.float64(0.1
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.9-Reporting">14.9 Reporting<a class="anchor-link" href="#14.9-Reporting">¶</a></h3><p><em>What must the report state?</em></p>
+<h3 id="16.9-Reporting">16.9 Reporting<a class="anchor-link" href="#16.9-Reporting">¶</a></h3><p><em>What must the report state?</em></p>
 </div>
 </div>
 </div>
@@ -8514,7 +8514,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.10-Exercise-1.-Enrollment-and-covariate-balance">14.10 Exercise 1. Enrollment and covariate balance<a class="anchor-link" href="#14.10-Exercise-1.-Enrollment-and-covariate-balance">¶</a></h3>
+<h3 id="16.10-Exercise-1.-Enrollment-and-covariate-balance">16.10 Exercise 1. Enrollment and covariate balance<a class="anchor-link" href="#16.10-Exercise-1.-Enrollment-and-covariate-balance">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8537,7 +8537,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 <div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Enrolled and SMD of each covariate (cell of Section 14.2)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Enrolled and SMD of each covariate (cell of Section 16.2)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="p">{</span><span class="n">c</span><span class="p">:</span> <span class="nb">round</span><span class="p">(</span><span class="n">smd</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">ones</span><span class="p">),</span> <span class="mi">3</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cov</span><span class="p">})</span>
 </pre></div>
 </div>
@@ -8564,7 +8564,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.10-Exercise-2.-Crude-comparison">14.10 Exercise 2. Crude comparison<a class="anchor-link" href="#14.10-Exercise-2.-Crude-comparison">¶</a></h3>
+<h3 id="16.10-Exercise-2.-Crude-comparison">16.10 Exercise 2. Crude comparison<a class="anchor-link" href="#16.10-Exercise-2.-Crude-comparison">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8614,7 +8614,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.10-Exercise-3.-The-truth-by-construction">14.10 Exercise 3. The truth by construction<a class="anchor-link" href="#14.10-Exercise-3.-The-truth-by-construction">¶</a></h3>
+<h3 id="16.10-Exercise-3.-The-truth-by-construction">16.10 Exercise 3. The truth by construction<a class="anchor-link" href="#16.10-Exercise-3.-The-truth-by-construction">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8664,7 +8664,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.10-Exercise-4.-Regression-adjustment">14.10 Exercise 4. Regression adjustment<a class="anchor-link" href="#14.10-Exercise-4.-Regression-adjustment">¶</a></h3>
+<h3 id="16.10-Exercise-4.-Regression-adjustment">16.10 Exercise 4. Regression adjustment<a class="anchor-link" href="#16.10-Exercise-4.-Regression-adjustment">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8714,7 +8714,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.10-Exercise-5.-The-propensity-score">14.10 Exercise 5. The propensity score<a class="anchor-link" href="#14.10-Exercise-5.-The-propensity-score">¶</a></h3>
+<h3 id="16.10-Exercise-5.-The-propensity-score">16.10 Exercise 5. The propensity score<a class="anchor-link" href="#16.10-Exercise-5.-The-propensity-score">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8764,7 +8764,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.10-Exercise-6.-Stratification-on-the-score">14.10 Exercise 6. Stratification on the score<a class="anchor-link" href="#14.10-Exercise-6.-Stratification-on-the-score">¶</a></h3>
+<h3 id="16.10-Exercise-6.-Stratification-on-the-score">16.10 Exercise 6. Stratification on the score<a class="anchor-link" href="#16.10-Exercise-6.-Stratification-on-the-score">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8814,7 +8814,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.10-Exercise-7.-Matching">14.10 Exercise 7. Matching<a class="anchor-link" href="#14.10-Exercise-7.-Matching">¶</a></h3>
+<h3 id="16.10-Exercise-7.-Matching">16.10 Exercise 7. Matching<a class="anchor-link" href="#16.10-Exercise-7.-Matching">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8864,7 +8864,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.10-Exercise-8.-Bootstrap-of-the-matching-effect">14.10 Exercise 8. Bootstrap of the matching effect<a class="anchor-link" href="#14.10-Exercise-8.-Bootstrap-of-the-matching-effect">¶</a></h3>
+<h3 id="16.10-Exercise-8.-Bootstrap-of-the-matching-effect">16.10 Exercise 8. Bootstrap of the matching effect<a class="anchor-link" href="#16.10-Exercise-8.-Bootstrap-of-the-matching-effect">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8914,7 +8914,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.10-Exercise-9.-Weights-and-effective-sample-size">14.10 Exercise 9. Weights and effective sample size<a class="anchor-link" href="#14.10-Exercise-9.-Weights-and-effective-sample-size">¶</a></h3>
+<h3 id="16.10-Exercise-9.-Weights-and-effective-sample-size">16.10 Exercise 9. Weights and effective sample size<a class="anchor-link" href="#16.10-Exercise-9.-Weights-and-effective-sample-size">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8964,7 +8964,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.10-Exercise-10.-Balance-and-truncation">14.10 Exercise 10. Balance and truncation<a class="anchor-link" href="#14.10-Exercise-10.-Balance-and-truncation">¶</a></h3>
+<h3 id="16.10-Exercise-10.-Balance-and-truncation">16.10 Exercise 10. Balance and truncation<a class="anchor-link" href="#16.10-Exercise-10.-Balance-and-truncation">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9014,7 +9014,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.10-Exercise-11.-Effect-in-the-enrolled">14.10 Exercise 11. Effect in the enrolled<a class="anchor-link" href="#14.10-Exercise-11.-Effect-in-the-enrolled">¶</a></h3>
+<h3 id="16.10-Exercise-11.-Effect-in-the-enrolled">16.10 Exercise 11. Effect in the enrolled<a class="anchor-link" href="#16.10-Exercise-11.-Effect-in-the-enrolled">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9064,7 +9064,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.10-Exercise-12.-A-wrong-score-model">14.10 Exercise 12. A wrong score model<a class="anchor-link" href="#14.10-Exercise-12.-A-wrong-score-model">¶</a></h3>
+<h3 id="16.10-Exercise-12.-A-wrong-score-model">16.10 Exercise 12. A wrong score model<a class="anchor-link" href="#16.10-Exercise-12.-A-wrong-score-model">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9087,7 +9087,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 <div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Weighting with a score from age only (cell of Section 14.4)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Weighting with a score from age only (cell of Section 16.4)</span>
 <span class="n">s2</span><span class="p">,</span> <span class="n">m2</span> <span class="o">=</span> <span class="n">add_score</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="s2">"program ~ age"</span><span class="p">)</span>
 <span class="n">p2</span> <span class="o">=</span> <span class="n">s2</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
 <span class="n">w2</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">where</span><span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">,</span> <span class="n">a</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">/</span> <span class="n">p2</span><span class="p">,</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">a</span><span class="o">.</span><span class="n">mean</span><span class="p">())</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">p2</span><span class="p">))</span>
@@ -9117,7 +9117,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.10-Exercise-13.-Doubly-robust-estimator">14.10 Exercise 13. Doubly robust estimator<a class="anchor-link" href="#14.10-Exercise-13.-Doubly-robust-estimator">¶</a></h3>
+<h3 id="16.10-Exercise-13.-Doubly-robust-estimator">16.10 Exercise 13. Doubly robust estimator<a class="anchor-link" href="#16.10-Exercise-13.-Doubly-robust-estimator">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9167,7 +9167,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.10-Exercise-14.-Restricted-analysis-and-effect-by-baseline">14.10 Exercise 14. Restricted analysis and effect by baseline<a class="anchor-link" href="#14.10-Exercise-14.-Restricted-analysis-and-effect-by-baseline">¶</a></h3>
+<h3 id="16.10-Exercise-14.-Restricted-analysis-and-effect-by-baseline">16.10 Exercise 14. Restricted analysis and effect by baseline<a class="anchor-link" href="#16.10-Exercise-14.-Restricted-analysis-and-effect-by-baseline">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9223,7 +9223,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.10-Exercise-15.-The-difference-in-differences-table">14.10 Exercise 15. The difference-in-differences table<a class="anchor-link" href="#14.10-Exercise-15.-The-difference-in-differences-table">¶</a></h3>
+<h3 id="16.10-Exercise-15.-The-difference-in-differences-table">16.10 Exercise 15. The difference-in-differences table<a class="anchor-link" href="#16.10-Exercise-15.-The-difference-in-differences-table">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9273,7 +9273,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.10-Exercise-16.-Two-way-fixed-effects,-event-study,-placebo">14.10 Exercise 16. Two-way fixed effects, event study, placebo<a class="anchor-link" href="#14.10-Exercise-16.-Two-way-fixed-effects,-event-study,-placebo">¶</a></h3>
+<h3 id="16.10-Exercise-16.-Two-way-fixed-effects,-event-study,-placebo">16.10 Exercise 16. Two-way fixed effects, event study, placebo<a class="anchor-link" href="#16.10-Exercise-16.-Two-way-fixed-effects,-event-study,-placebo">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9317,7 +9317,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_87101/1091196990.py:38: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+<pre>/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_99917/1091196990.py:38: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
   sl = smf.ols("mean_hba1c ~ treated_clinic * month + C(clinic)", pr).fit(cov_type="cluster", cov_kwds={"groups": pr["clinic"]})
 </pre>
 </div>
@@ -9331,7 +9331,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="14.10-Exercise-17.-The-panel-with-a-different-pre-trend">14.10 Exercise 17. The panel with a different pre-trend<a class="anchor-link" href="#14.10-Exercise-17.-The-panel-with-a-different-pre-trend">¶</a></h3>
+<h3 id="16.10-Exercise-17.-The-panel-with-a-different-pre-trend">16.10 Exercise 17. The panel with a different pre-trend<a class="anchor-link" href="#16.10-Exercise-17.-The-panel-with-a-different-pre-trend">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9375,7 +9375,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_87101/1091196990.py:38: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
+<pre>/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_99917/1091196990.py:38: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
   sl = smf.ols("mean_hba1c ~ treated_clinic * month + C(clinic)", pr).fit(cov_type="cluster", cov_kwds={"groups": pr["clinic"]})
 </pre>
 </div>

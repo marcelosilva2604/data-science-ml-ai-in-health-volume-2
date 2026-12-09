@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Chapter 11. Missing Data Done Right</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>Chapter 13. Missing Data Done Right</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7801,7 +7801,7 @@ a.anchor-link {
 .vol-bar .grow{flex:1}
 .jp-Notebook{max-width:980px;margin:0 auto}
 </style></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Chapter 11. Missing Data Done Right</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
+<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Chapter 13. Missing Data Done Right</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a3d0ea38">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7809,7 +7809,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Chapter-11-%C2%B7-Missing-Data-Done-Right:-companion-notebook">Chapter 11 · Missing Data Done Right: companion notebook<a class="anchor-link" href="#Chapter-11-%C2%B7-Missing-Data-Done-Right:-companion-notebook">¶</a></h1><p><em>Data Science and Artificial Intelligence in Health, Volume 2</em></p>
+<h1 id="Chapter-13-%C2%B7-Missing-Data-Done-Right:-companion-notebook">Chapter 13 · Missing Data Done Right: companion notebook<a class="anchor-link" href="#Chapter-13-%C2%B7-Missing-Data-Done-Right:-companion-notebook">¶</a></h1><p><em>Data Science and Artificial Intelligence in Health, Volume 2</em></p>
 <blockquote>
 <p><strong>This notebook accompanies the book chapter; it does not reproduce it.</strong> Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are <strong>synthetic</strong>.</p>
 </blockquote>
@@ -7826,7 +7826,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.1-Introduction">11.1 Introduction<a class="anchor-link" href="#11.1-Introduction">¶</a></h3><p><em>The committee asks eight questions; the data are read below.</em></p>
+<h3 id="13.1-Introduction">13.1 Introduction<a class="anchor-link" href="#13.1-Introduction">¶</a></h3><p><em>The committee asks eight questions; the data are read below.</em></p>
 </div>
 </div>
 </div>
@@ -7900,7 +7900,7 @@ complete data (truth by construction): log ACR coefficient, se, interval: -0.586
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.3-Describing-the-missingness">11.3 Describing the missingness<a class="anchor-link" href="#11.3-Describing-the-missingness">¶</a></h3><p><em>What can the data say about why the values are missing?</em></p>
+<h3 id="13.3-Describing-the-missingness">13.3 Describing the missingness<a class="anchor-link" href="#13.3-Describing-the-missingness">¶</a></h3><p><em>What can the data say about why the values are missing?</em></p>
 </div>
 </div>
 </div>
@@ -7971,7 +7971,7 @@ percent missing: [28.7 23.5 18.3] , complete cases: 743 ( 49.5 %)
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.4-Complete-case-analysis">11.4 Complete-case analysis<a class="anchor-link" href="#11.4-Complete-case-analysis">¶</a></h3><p><em>What does the analysis give if the incomplete patients are dropped?</em></p>
+<h3 id="13.4-Complete-case-analysis">13.4 Complete-case analysis<a class="anchor-link" href="#13.4-Complete-case-analysis">¶</a></h3><p><em>What does the analysis give if the incomplete patients are dropped?</em></p>
 </div>
 </div>
 </div>
@@ -8018,7 +8018,7 @@ complete cases of the registry: mean annual change, mean log ACR, diabetes (all 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.5-Single-imputation">11.5 Single imputation<a class="anchor-link" href="#11.5-Single-imputation">¶</a></h3><p><em>Is it enough to fill in each missing ACR with one value?</em></p>
+<h3 id="13.5-Single-imputation">13.5 Single imputation<a class="anchor-link" href="#13.5-Single-imputation">¶</a></h3><p><em>Is it enough to fill in each missing ACR with one value?</em></p>
 </div>
 </div>
 </div>
@@ -8094,7 +8094,7 @@ regression imputation without the outcome: -0.494 0.066
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.6-Multiple-imputation-and-Rubin's-rules">11.6 Multiple imputation and Rubin's rules<a class="anchor-link" href="#11.6-Multiple-imputation-and-Rubin's-rules">¶</a></h3><p><em>How does multiple imputation work?</em></p>
+<h3 id="13.6-Multiple-imputation-and-Rubin's-rules">13.6 Multiple imputation and Rubin's rules<a class="anchor-link" href="#13.6-Multiple-imputation-and-Rubin's-rules">¶</a></h3><p><em>How does multiple imputation work?</em></p>
 </div>
 </div>
 </div>
@@ -8191,7 +8191,7 @@ improper (no parameter draws): Qbar, se, B: -0.54 0.06 0.00084
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.7-How-many-imputations">11.7 How many imputations<a class="anchor-link" href="#11.7-How-many-imputations">¶</a></h3><p><em>How many imputations are needed?</em></p>
+<h3 id="13.7-How-many-imputations">13.7 How many imputations<a class="anchor-link" href="#13.7-How-many-imputations">¶</a></h3><p><em>How many imputations are needed?</em></p>
 </div>
 </div>
 </div>
@@ -8255,7 +8255,7 @@ m = 100 : efficiency (1 + FMI/m)^-1 with FMI 0.456: 0.9955
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.8-Bias-and-coverage-under-the-mechanisms">11.8 Bias and coverage under the mechanisms<a class="anchor-link" href="#11.8-Bias-and-coverage-under-the-mechanisms">¶</a></h3><p><em>How do the methods compare under each mechanism?</em></p>
+<h3 id="13.8-Bias-and-coverage-under-the-mechanisms">13.8 Bias and coverage under the mechanisms<a class="anchor-link" href="#13.8-Bias-and-coverage-under-the-mechanisms">¶</a></h3><p><em>How do the methods compare under each mechanism?</em></p>
 </div>
 </div>
 </div>
@@ -8353,7 +8353,7 @@ mnaro mi : mean estimate: -0.534 , bias: 0.066 , coverage: 0.8
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.9-Chained-equations-and-the-imputation-model">11.9 Chained equations and the imputation model<a class="anchor-link" href="#11.9-Chained-equations-and-the-imputation-model">¶</a></h3><p><em>What if several variables are incomplete?</em></p>
+<h3 id="13.9-Chained-equations-and-the-imputation-model">13.9 Chained equations and the imputation model<a class="anchor-link" href="#13.9-Chained-equations-and-the-imputation-model">¶</a></h3><p><em>What if several variables are incomplete?</em></p>
 </div>
 </div>
 </div>
@@ -8474,7 +8474,7 @@ egfr0 : truth 0.0235 , complete cases 0.0145 , MI 0.023 (se 0.0032 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.10-Missing-not-at-random-and-sensitivity-analysis">11.10 Missing not at random and sensitivity analysis<a class="anchor-link" href="#11.10-Missing-not-at-random-and-sensitivity-analysis">¶</a></h3><p><em>What if the values are missing for a reason related to the value itself?</em></p>
+<h3 id="13.10-Missing-not-at-random-and-sensitivity-analysis">13.10 Missing not at random and sensitivity analysis<a class="anchor-link" href="#13.10-Missing-not-at-random-and-sensitivity-analysis">¶</a></h3><p><em>What if the values are missing for a reason related to the value itself?</em></p>
 </div>
 </div>
 </div>
@@ -8547,7 +8547,7 @@ delta = -3.0 : coefficient, se, interval: -0.643 0.075 -0.789 -0.497
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.11-Reporting">11.11 Reporting<a class="anchor-link" href="#11.11-Reporting">¶</a></h3><p><em>What must the report state?</em></p>
+<h3 id="13.11-Reporting">13.11 Reporting<a class="anchor-link" href="#13.11-Reporting">¶</a></h3><p><em>What must the report state?</em></p>
 </div>
 </div>
 </div>
@@ -8605,7 +8605,7 @@ multiple imputation, m = 20 : -0.539 ( -0.677 to -0.402 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.13-Exercise-1.-Missing-rates-and-patterns">11.13 Exercise 1. Missing rates and patterns<a class="anchor-link" href="#11.13-Exercise-1.-Missing-rates-and-patterns">¶</a></h3>
+<h3 id="13.13-Exercise-1.-Missing-rates-and-patterns">13.13 Exercise 1. Missing rates and patterns<a class="anchor-link" href="#13.13-Exercise-1.-Missing-rates-and-patterns">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8657,7 +8657,7 @@ multiple imputation, m = 20 : -0.539 ( -0.677 to -0.402 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.13-Exercise-2.-Comparison-and-model-of-the-missingness">11.13 Exercise 2. Comparison and model of the missingness<a class="anchor-link" href="#11.13-Exercise-2.-Comparison-and-model-of-the-missingness">¶</a></h3>
+<h3 id="13.13-Exercise-2.-Comparison-and-model-of-the-missingness">13.13 Exercise 2. Comparison and model of the missingness<a class="anchor-link" href="#13.13-Exercise-2.-Comparison-and-model-of-the-missingness">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8680,7 +8680,7 @@ multiple imputation, m = 20 : -0.539 ( -0.677 to -0.402 )
 <div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Odds ratios, C statistic and missingness by tertile (cell of Section 11.3)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Odds ratios, C statistic and missingness by tertile (cell of Section 13.3)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">miss_model</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="s2">"Intercept"</span><span class="p">)),</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="nb">round</span><span class="p">(</span><span class="n">c_stat</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -8707,7 +8707,7 @@ multiple imputation, m = 20 : -0.539 ( -0.677 to -0.402 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.13-Exercise-3.-Complete-data-and-complete-cases">11.13 Exercise 3. Complete data and complete cases<a class="anchor-link" href="#11.13-Exercise-3.-Complete-data-and-complete-cases">¶</a></h3>
+<h3 id="13.13-Exercise-3.-Complete-data-and-complete-cases">13.13 Exercise 3. Complete data and complete cases<a class="anchor-link" href="#13.13-Exercise-3.-Complete-data-and-complete-cases">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8730,7 +8730,7 @@ multiple imputation, m = 20 : -0.539 ( -0.677 to -0.402 )
 <div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Truth and complete-case coefficients (cells of Sections 11.1 and 11.4)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Truth and complete-case coefficients (cells of Sections 13.1 and 11.4)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">b_truth</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">V_truth</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
 <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">data</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"mcar"</span><span class="p">,</span> <span class="n">mcar</span><span class="p">),</span> <span class="p">(</span><span class="s2">"mar"</span><span class="p">,</span> <span class="n">mar</span><span class="p">),</span> <span class="p">(</span><span class="s2">"mnar"</span><span class="p">,</span> <span class="n">mnar</span><span class="p">)]:</span>
     <span class="n">b_x</span><span class="p">,</span> <span class="n">V_x</span> <span class="o">=</span> <span class="n">fit_ols</span><span class="p">(</span><span class="n">data</span><span class="o">.</span><span class="n">dropna</span><span class="p">(</span><span class="n">subset</span><span class="o">=</span><span class="p">[</span><span class="s2">"log_acr"</span><span class="p">]),</span> <span class="n">ana</span><span class="p">)</span>
@@ -8763,7 +8763,7 @@ mnar -0.56 0.065
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.13-Exercise-4.-Single-imputation-methods">11.13 Exercise 4. Single imputation methods<a class="anchor-link" href="#11.13-Exercise-4.-Single-imputation-methods">¶</a></h3>
+<h3 id="13.13-Exercise-4.-Single-imputation-methods">13.13 Exercise 4. Single imputation methods<a class="anchor-link" href="#13.13-Exercise-4.-Single-imputation-methods">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8786,7 +8786,7 @@ mnar -0.56 0.065
 <div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Coefficients and standard errors of the four methods (cell of Section 11.5)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Coefficients and standard errors of the four methods (cell of Section 13.5)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">b_m</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">b_r</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">b_s</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">b_i</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">b_no</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -8813,7 +8813,7 @@ mnar -0.56 0.065
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.13-Exercise-5.-One-proper-imputation">11.13 Exercise 5. One proper imputation<a class="anchor-link" href="#11.13-Exercise-5.-One-proper-imputation">¶</a></h3>
+<h3 id="13.13-Exercise-5.-One-proper-imputation">13.13 Exercise 5. One proper imputation<a class="anchor-link" href="#13.13-Exercise-5.-One-proper-imputation">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8836,7 +8836,7 @@ mnar -0.56 0.065
 <div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Imputation model: residual sd and R2 (cell of Section 11.6)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Imputation model: residual sd and R2 (cell of Section 13.6)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">s2_imp</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">s2_imp</span> <span class="o">/</span> <span class="n">mar</span><span class="p">[</span><span class="s2">"log_acr"</span><span class="p">][</span><span class="n">observed</span><span class="p">]</span><span class="o">.</span><span class="n">var</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">estimates</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -8863,7 +8863,7 @@ mnar -0.56 0.065
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.13-Exercise-6.-Rubin's-rules">11.13 Exercise 6. Rubin's rules<a class="anchor-link" href="#11.13-Exercise-6.-Rubin's-rules">¶</a></h3>
+<h3 id="13.13-Exercise-6.-Rubin's-rules">13.13 Exercise 6. Rubin's rules<a class="anchor-link" href="#13.13-Exercise-6.-Rubin's-rules">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8886,7 +8886,7 @@ mnar -0.56 0.065
 <div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Pooled estimate with its components (cell of Section 11.6)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Pooled estimate with its components (cell of Section 13.6)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">q_bar</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">u_bar</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">b_between</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">t_total</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">df_rubin</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">fmi</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -8913,7 +8913,7 @@ mnar -0.56 0.065
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.13-Exercise-7.-Number-of-imputations">11.13 Exercise 7. Number of imputations<a class="anchor-link" href="#11.13-Exercise-7.-Number-of-imputations">¶</a></h3>
+<h3 id="13.13-Exercise-7.-Number-of-imputations">13.13 Exercise 7. Number of imputations<a class="anchor-link" href="#13.13-Exercise-7.-Number-of-imputations">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8936,7 +8936,7 @@ mnar -0.56 0.065
 <div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Efficiency for FMI 0.456 (cell of Section 11.7)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Efficiency for FMI 0.456 (cell of Section 13.7)</span>
 <span class="nb">print</span><span class="p">([</span><span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="mf">0.456</span> <span class="o">/</span> <span class="n">m_</span><span class="p">),</span> <span class="mi">4</span><span class="p">)</span> <span class="k">for</span> <span class="n">m_</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">5</span><span class="p">,</span> <span class="mi">20</span><span class="p">,</span> <span class="mi">100</span><span class="p">]])</span>
 </pre></div>
 </div>
@@ -8963,7 +8963,7 @@ mnar -0.56 0.065
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.13-Exercise-8.-Pitfalls-of-imputation">11.13 Exercise 8. Pitfalls of imputation<a class="anchor-link" href="#11.13-Exercise-8.-Pitfalls-of-imputation">¶</a></h3>
+<h3 id="13.13-Exercise-8.-Pitfalls-of-imputation">13.13 Exercise 8. Pitfalls of imputation<a class="anchor-link" href="#13.13-Exercise-8.-Pitfalls-of-imputation">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8986,7 +8986,7 @@ mnar -0.56 0.065
 <div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Without the outcome and improper imputation (cell of Section 11.6)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Without the outcome and improper imputation (cell of Section 13.6)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">est_no</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">est_imp2</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">var</span><span class="p">(</span><span class="n">est_imp2</span><span class="p">,</span> <span class="n">ddof</span><span class="o">=</span><span class="mi">1</span><span class="p">),</span> <span class="mi">5</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">b_between</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9013,7 +9013,7 @@ mnar -0.56 0.065
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.13-Exercise-9.-Multiple-imputation-under-MCAR-and-MNAR">11.13 Exercise 9. Multiple imputation under MCAR and MNAR<a class="anchor-link" href="#11.13-Exercise-9.-Multiple-imputation-under-MCAR-and-MNAR">¶</a></h3>
+<h3 id="13.13-Exercise-9.-Multiple-imputation-under-MCAR-and-MNAR">13.13 Exercise 9. Multiple imputation under MCAR and MNAR<a class="anchor-link" href="#13.13-Exercise-9.-Multiple-imputation-under-MCAR-and-MNAR">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9082,7 +9082,7 @@ mnar -0.553 0.066
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.13-Exercise-10.-Simulation-of-bias-and-coverage">11.13 Exercise 10. Simulation of bias and coverage<a class="anchor-link" href="#11.13-Exercise-10.-Simulation-of-bias-and-coverage">¶</a></h3>
+<h3 id="13.13-Exercise-10.-Simulation-of-bias-and-coverage">13.13 Exercise 10. Simulation of bias and coverage<a class="anchor-link" href="#13.13-Exercise-10.-Simulation-of-bias-and-coverage">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9105,7 +9105,7 @@ mnar -0.553 0.066
 <div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. MAR rows of the simulation (cell of Section 11.8)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. MAR rows of the simulation (cell of Section 13.8)</span>
 <span class="k">for</span> <span class="n">method</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"cc"</span><span class="p">,</span> <span class="s2">"mean"</span><span class="p">,</span> <span class="s2">"mi"</span><span class="p">]:</span>
     <span class="n">arr</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"mar"</span><span class="p">][</span><span class="n">method</span><span class="p">])</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">method</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">arr</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">arr</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mf">0.60</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="mf">1.96</span> <span class="o">*</span> <span class="n">arr</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
@@ -9136,7 +9136,7 @@ mi -0.607 0.915
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.13-Exercise-11.-Chained-equations">11.13 Exercise 11. Chained equations<a class="anchor-link" href="#11.13-Exercise-11.-Chained-equations">¶</a></h3>
+<h3 id="13.13-Exercise-11.-Chained-equations">13.13 Exercise 11. Chained equations<a class="anchor-link" href="#13.13-Exercise-11.-Chained-equations">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9159,7 +9159,7 @@ mi -0.607 0.915
 <div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Log ACR coefficient by chained equations and in the complete cases (cell of Section 11.9)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Log ACR coefficient by chained equations and in the complete cases (cell of Section 13.9)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">res3</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">res3</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">cc3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">b_cc3</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9186,7 +9186,7 @@ mi -0.607 0.915
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.13-Exercise-12.-Missing-outcome">11.13 Exercise 12. Missing outcome<a class="anchor-link" href="#11.13-Exercise-12.-Missing-outcome">¶</a></h3>
+<h3 id="13.13-Exercise-12.-Missing-outcome">13.13 Exercise 12. Missing outcome<a class="anchor-link" href="#13.13-Exercise-12.-Missing-outcome">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9209,7 +9209,7 @@ mi -0.607 0.915
 <div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Complete cases when the outcome is missing (cell of Section 11.10)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Complete cases when the outcome is missing (cell of Section 13.10)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">cc_o</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">b_o</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">V_o</span><span class="p">[</span><span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9236,7 +9236,7 @@ mi -0.607 0.915
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.13-Exercise-13.-Delta-adjustment">11.13 Exercise 13. Delta adjustment<a class="anchor-link" href="#11.13-Exercise-13.-Delta-adjustment">¶</a></h3>
+<h3 id="13.13-Exercise-13.-Delta-adjustment">13.13 Exercise 13. Delta adjustment<a class="anchor-link" href="#13.13-Exercise-13.-Delta-adjustment">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9259,7 +9259,7 @@ mi -0.607 0.915
 <div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Last delta analysis (delta = -3) (cell of Section 11.10)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Last delta analysis (delta = -3) (cell of Section 13.10)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">est_delta</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">t_delta</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9286,7 +9286,7 @@ mi -0.607 0.915
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.13-Exercise-14.-Missing-rates-of-the-three-variables">11.13 Exercise 14. Missing rates of the three variables<a class="anchor-link" href="#11.13-Exercise-14.-Missing-rates-of-the-three-variables">¶</a></h3>
+<h3 id="13.13-Exercise-14.-Missing-rates-of-the-three-variables">13.13 Exercise 14. Missing rates of the three variables<a class="anchor-link" href="#13.13-Exercise-14.-Missing-rates-of-the-three-variables">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9309,7 +9309,7 @@ mi -0.607 0.915
 <div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Percent missing and complete cases (cell of Section 11.3)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Percent missing and complete cases (cell of Section 13.3)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">three</span><span class="o">.</span><span class="n">isna</span><span class="p">()</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">three</span><span class="o">.</span><span class="n">notna</span><span class="p">()</span><span class="o">.</span><span class="n">all</span><span class="p">(</span><span class="n">axis</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
 </pre></div>
 </div>
@@ -9336,7 +9336,7 @@ mi -0.607 0.915
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="11.13-Exercise-15.-Observed-and-hidden-values-under-MNAR">11.13 Exercise 15. Observed and hidden values under MNAR<a class="anchor-link" href="#11.13-Exercise-15.-Observed-and-hidden-values-under-MNAR">¶</a></h3>
+<h3 id="13.13-Exercise-15.-Observed-and-hidden-values-under-MNAR">13.13 Exercise 15. Observed and hidden values under MNAR<a class="anchor-link" href="#13.13-Exercise-15.-Observed-and-hidden-values-under-MNAR">¶</a></h3>
 </div>
 </div>
 </div>

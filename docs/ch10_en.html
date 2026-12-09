@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Chapter 10. Systematic Reviews and Meta-Analysis</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>Chapter 12. Systematic Reviews and Meta-Analysis</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7801,7 +7801,7 @@ a.anchor-link {
 .vol-bar .grow{flex:1}
 .jp-Notebook{max-width:980px;margin:0 auto}
 </style></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Chapter 10. Systematic Reviews and Meta-Analysis</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
+<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Chapter 12. Systematic Reviews and Meta-Analysis</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=04ced900">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7809,12 +7809,12 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Chapter-10-%C2%B7-Systematic-Reviews-and-Meta-Analysis:-companion-notebook">Chapter 10 · Systematic Reviews and Meta-Analysis: companion notebook<a class="anchor-link" href="#Chapter-10-%C2%B7-Systematic-Reviews-and-Meta-Analysis:-companion-notebook">¶</a></h1><p><em>Data Science and Artificial Intelligence in Health, Volume 2</em></p>
+<h1 id="Chapter-12-%C2%B7-Systematic-Reviews-and-Meta-Analysis:-companion-notebook">Chapter 12 · Systematic Reviews and Meta-Analysis: companion notebook<a class="anchor-link" href="#Chapter-12-%C2%B7-Systematic-Reviews-and-Meta-Analysis:-companion-notebook">¶</a></h1><p><em>Data Science and Artificial Intelligence in Health, Volume 2</em></p>
 <blockquote>
 <p><strong>This notebook accompanies the book chapter; it does not reproduce it.</strong> Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are <strong>synthetic</strong>.</p>
 </blockquote>
 <p><strong>Part A</strong> follows the chapter's case, 24 randomized trials of probiotics against antibiotic-associated diarrhea in children, through the committee's questions. <strong>Part B</strong> gives the written solution and the code of each exercise.</p>
-<h2 id="Part-A.-The-case">Part A. The case<a class="anchor-link" href="#Part-A.-The-case">¶</a></h2><p><strong>Data.</strong> <code>data/probiotic_trials.csv</code>: 24 rows, one per trial, and ten columns: <code>study</code>, <code>year</code>, <code>high_dose</code>, <code>risk_of_bias</code>, <code>n_prob</code>, <code>events_prob</code>, <code>n_ctrl</code>, <code>events_ctrl</code>, <code>severe_prob</code>, <code>severe_ctrl</code>. <code>data/unpublished_by_construction.csv</code> holds the 19 trials that the simulator did not publish (the reviewers could not see them; used only in Section 10.10 and Exercise 16).</p>
+<h2 id="Part-A.-The-case">Part A. The case<a class="anchor-link" href="#Part-A.-The-case">¶</a></h2><p><strong>Data.</strong> <code>data/probiotic_trials.csv</code>: 24 rows, one per trial, and ten columns: <code>study</code>, <code>year</code>, <code>high_dose</code>, <code>risk_of_bias</code>, <code>n_prob</code>, <code>events_prob</code>, <code>n_ctrl</code>, <code>events_ctrl</code>, <code>severe_prob</code>, <code>severe_ctrl</code>. <code>data/unpublished_by_construction.csv</code> holds the 19 trials that the simulator did not publish (the reviewers could not see them; used only in Section 12.10 and Exercise 16).</p>
 <p><strong>Methods.</strong> The inverse-variance pooling, Cochran's Q, the estimators of tau-squared, the random-effects and Hartung-Knapp intervals, the prediction interval, the meta-regression, the funnel tests, the cumulative and leave-one-out analyses, and the rare-event methods are written out in loops, and checked against the book. Run the cells in order.</p>
 </div>
 </div>
@@ -7826,7 +7826,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.1-Introduction">10.1 Introduction<a class="anchor-link" href="#10.1-Introduction">¶</a></h3><p><em>The committee asks eight questions; the data are read below.</em></p>
+<h3 id="12.1-Introduction">12.1 Introduction<a class="anchor-link" href="#12.1-Introduction">¶</a></h3><p><em>The committee asks eight questions; the data are read below.</em></p>
 </div>
 </div>
 </div>
@@ -7878,7 +7878,7 @@ control arm size: median, min, max: 123.0 25 388 ; control risk: median, range: 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.3-Effect-sizes-and-their-standard-errors">10.3 Effect sizes and their standard errors<a class="anchor-link" href="#10.3-Effect-sizes-and-their-standard-errors">¶</a></h3><p><em>On what scale should each trial be summarized?</em></p>
+<h3 id="12.3-Effect-sizes-and-their-standard-errors">12.3 Effect sizes and their standard errors<a class="anchor-link" href="#12.3-Effect-sizes-and-their-standard-errors">¶</a></h3><p><em>On what scale should each trial be summarized?</em></p>
 </div>
 </div>
 </div>
@@ -7935,7 +7935,7 @@ crude pooled OR and RR (counts added across trials): 0.722 0.785
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.4-The-common-effect-model">10.4 The common-effect model<a class="anchor-link" href="#10.4-The-common-effect-model">¶</a></h3><p><em>What does the pooled estimate say if all trials estimate the same effect?</em></p>
+<h3 id="12.4-The-common-effect-model">12.4 The common-effect model<a class="anchor-link" href="#12.4-The-common-effect-model">¶</a></h3><p><em>What does the pooled estimate say if all trials estimate the same effect?</em></p>
 </div>
 </div>
 </div>
@@ -7982,7 +7982,7 @@ largest and smallest weight (%), trial numbers: 10.5 0.4 17 13 ; five largest to
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.5-Heterogeneity:-Q-and-I-squared">10.5 Heterogeneity: Q and I-squared<a class="anchor-link" href="#10.5-Heterogeneity:-Q-and-I-squared">¶</a></h3><p><em>Do the trials agree with each other?</em></p>
+<h3 id="12.5-Heterogeneity:-Q-and-I-squared">12.5 Heterogeneity: Q and I-squared<a class="anchor-link" href="#12.5-Heterogeneity:-Q-and-I-squared">¶</a></h3><p><em>Do the trials agree with each other?</em></p>
 </div>
 </div>
 </div>
@@ -8028,7 +8028,7 @@ H 95% interval: 1.34 2.07 , I2 95% interval: 44.4 % 76.7 %
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.6-The-between-study-variance">10.6 The between-study variance<a class="anchor-link" href="#10.6-The-between-study-variance">¶</a></h3><p><em>How large are the differences between the trials?</em></p>
+<h3 id="12.6-The-between-study-variance">12.6 The between-study variance<a class="anchor-link" href="#12.6-The-between-study-variance">¶</a></h3><p><em>How large are the differences between the trials?</em></p>
 </div>
 </div>
 </div>
@@ -8095,7 +8095,7 @@ tau2 Q-profile interval: 0.059 to 0.537 , tau 0.243 to 0.733
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.7-The-random-effects-model">10.7 The random-effects model<a class="anchor-link" href="#10.7-The-random-effects-model">¶</a></h3><p><em>What if the effect differs between trials?</em></p>
+<h3 id="12.7-The-random-effects-model">12.7 The random-effects model<a class="anchor-link" href="#12.7-The-random-effects-model">¶</a></h3><p><em>What if the effect differs between trials?</em></p>
 </div>
 </div>
 </div>
@@ -8167,7 +8167,13 @@ k = 5 : coverage of Wald (DL), of HKSJ: 0.898 0.967
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>k = 10 : coverage of Wald (DL), of HKSJ: 0.913 0.949
-k = 24 : coverage of Wald (DL), of HKSJ: 0.932 0.953
+</pre>
+</div>
+</div>
+<div class="jp-OutputArea-child">
+<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>k = 24 : coverage of Wald (DL), of HKSJ: 0.932 0.953
 </pre>
 </div>
 </div>
@@ -8180,7 +8186,7 @@ k = 24 : coverage of Wald (DL), of HKSJ: 0.932 0.953
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.8-The-prediction-interval">10.8 The prediction interval<a class="anchor-link" href="#10.8-The-prediction-interval">¶</a></h3><p><em>What will happen in a new setting?</em></p>
+<h3 id="12.8-The-prediction-interval">12.8 The prediction interval<a class="anchor-link" href="#12.8-The-prediction-interval">¶</a></h3><p><em>What will happen in a new setting?</em></p>
 </div>
 </div>
 </div>
@@ -8223,7 +8229,7 @@ probability that the true effect in a new trial is above 1: 0.202
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.9-Subgroups-and-meta-regression">10.9 Subgroups and meta-regression<a class="anchor-link" href="#10.9-Subgroups-and-meta-regression">¶</a></h3><p><em>Can the differences be explained?</em></p>
+<h3 id="12.9-Subgroups-and-meta-regression">12.9 Subgroups and meta-regression<a class="anchor-link" href="#12.9-Subgroups-and-meta-regression">¶</a></h3><p><em>Can the differences be explained?</em></p>
 </div>
 </div>
 </div>
@@ -8333,7 +8339,7 @@ crosstab of dose and risk of bias: {'high': {0: 2, 1: 4}, 'low': {0: 5, 1: 7}, '
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.10-Small-study-effects-and-publication-bias">10.10 Small-study effects and publication bias<a class="anchor-link" href="#10.10-Small-study-effects-and-publication-bias">¶</a></h3><p><em>Are small or unpublished studies distorting the result?</em></p>
+<h3 id="12.10-Small-study-effects-and-publication-bias">12.10 Small-study effects and publication bias<a class="anchor-link" href="#12.10-Small-study-effects-and-publication-bias">¶</a></h3><p><em>Are small or unpublished studies distorting the result?</em></p>
 </div>
 </div>
 </div>
@@ -8456,7 +8462,7 @@ L0 = 1.957 , missing trials: 2 , trimmed trials: [ 7 16] , pooled OR with the fi
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.11-Cumulative-and-sensitivity-analyses">10.11 Cumulative and sensitivity analyses<a class="anchor-link" href="#10.11-Cumulative-and-sensitivity-analyses">¶</a></h3><p><em>How sensitive is the result?</em></p>
+<h3 id="12.11-Cumulative-and-sensitivity-analyses">12.11 Cumulative and sensitivity analyses<a class="anchor-link" href="#12.11-Cumulative-and-sensitivity-analyses">¶</a></h3><p><em>How sensitive is the result?</em></p>
 </div>
 </div>
 </div>
@@ -8584,7 +8590,7 @@ risk difference : tau2 = 0.00401 , -0.0612 ( -0.0957 , -0.0268 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.12-Rare-outcomes-and-zero-cells">10.12 Rare outcomes and zero cells<a class="anchor-link" href="#10.12-Rare-outcomes-and-zero-cells">¶</a></h3><p><em>What about the rare outcome?</em></p>
+<h3 id="12.12-Rare-outcomes-and-zero-cells">12.12 Rare outcomes and zero cells<a class="anchor-link" href="#12.12-Rare-outcomes-and-zero-cells">¶</a></h3><p><em>What about the rare outcome?</em></p>
 </div>
 </div>
 </div>
@@ -8703,7 +8709,7 @@ logistic with a separate intercept per trial: OR = 0.751 ( 0.55 , 1.025 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.13-From-a-pooled-estimate-to-a-recommendation">10.13 From a pooled estimate to a recommendation<a class="anchor-link" href="#10.13-From-a-pooled-estimate-to-a-recommendation">¶</a></h3><p><em>What should the committee be told?</em></p>
+<h3 id="12.13-From-a-pooled-estimate-to-a-recommendation">12.13 From a pooled estimate to a recommendation<a class="anchor-link" href="#12.13-From-a-pooled-estimate-to-a-recommendation">¶</a></h3><p><em>What should the committee be told?</em></p>
 </div>
 </div>
 </div>
@@ -8758,7 +8764,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.15-Exercise-1.-Totals-and-ranges">10.15 Exercise 1. Totals and ranges<a class="anchor-link" href="#10.15-Exercise-1.-Totals-and-ranges">¶</a></h3>
+<h3 id="12.15-Exercise-1.-Totals-and-ranges">12.15 Exercise 1. Totals and ranges<a class="anchor-link" href="#12.15-Exercise-1.-Totals-and-ranges">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8781,7 +8787,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 <div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Totals, crude risks and ranges (cell of Section 10.1)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Totals, crude risks and ranges (cell of Section 12.1)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"n_prob"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">d</span><span class="p">[</span><span class="s2">"events_prob"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">d</span><span class="p">[</span><span class="s2">"n_ctrl"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="n">d</span><span class="p">[</span><span class="s2">"events_ctrl"</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">(),</span> <span class="nb">round</span><span class="p">((</span><span class="n">d</span><span class="p">[</span><span class="s2">"events_ctrl"</span><span class="p">]</span> <span class="o">/</span> <span class="n">d</span><span class="p">[</span><span class="s2">"n_ctrl"</span><span class="p">])</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">((</span><span class="n">d</span><span class="p">[</span><span class="s2">"events_ctrl"</span><span class="p">]</span> <span class="o">/</span> <span class="n">d</span><span class="p">[</span><span class="s2">"n_ctrl"</span><span class="p">])</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -8808,7 +8814,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.15-Exercise-2.-Effect-measures-of-three-trials">10.15 Exercise 2. Effect measures of three trials<a class="anchor-link" href="#10.15-Exercise-2.-Effect-measures-of-three-trials">¶</a></h3>
+<h3 id="12.15-Exercise-2.-Effect-measures-of-three-trials">12.15 Exercise 2. Effect measures of three trials<a class="anchor-link" href="#12.15-Exercise-2.-Effect-measures-of-three-trials">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8862,7 +8868,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.15-Exercise-3.-Common-effect-estimate">10.15 Exercise 3. Common-effect estimate<a class="anchor-link" href="#10.15-Exercise-3.-Common-effect-estimate">¶</a></h3>
+<h3 id="12.15-Exercise-3.-Common-effect-estimate">12.15 Exercise 3. Common-effect estimate<a class="anchor-link" href="#12.15-Exercise-3.-Common-effect-estimate">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8885,7 +8891,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 <div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Pooled estimate and weights (cell of Section 10.4)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Pooled estimate and weights (cell of Section 12.4)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">pooled</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">se_pooled</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">pooled</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">share</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="n">share</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="mi">1</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -8912,7 +8918,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.15-Exercise-4.-Q,-I-squared-and-the-DL-tau-squared">10.15 Exercise 4. Q, I-squared and the DL tau-squared<a class="anchor-link" href="#10.15-Exercise-4.-Q,-I-squared-and-the-DL-tau-squared">¶</a></h3>
+<h3 id="12.15-Exercise-4.-Q,-I-squared-and-the-DL-tau-squared">12.15 Exercise 4. Q, I-squared and the DL tau-squared<a class="anchor-link" href="#12.15-Exercise-4.-Q,-I-squared-and-the-DL-tau-squared">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8935,7 +8941,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 <div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Q, H, I-squared and tau-squared (cells of Sections 10.5 and 10.6)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Q, H, I-squared and tau-squared (cells of Sections 12.5 and 10.6)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">q</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">q</span> <span class="o">/</span> <span class="p">(</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)),</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">q</span> <span class="o">-</span> <span class="p">(</span><span class="n">k</span> <span class="o">-</span> <span class="mi">1</span><span class="p">))</span> <span class="o">/</span> <span class="n">q</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">c_dl</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">tau2_dl</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -8962,7 +8968,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.15-Exercise-5.-REML-and-Paule-Mandel">10.15 Exercise 5. REML and Paule-Mandel<a class="anchor-link" href="#10.15-Exercise-5.-REML-and-Paule-Mandel">¶</a></h3>
+<h3 id="12.15-Exercise-5.-REML-and-Paule-Mandel">12.15 Exercise 5. REML and Paule-Mandel<a class="anchor-link" href="#12.15-Exercise-5.-REML-and-Paule-Mandel">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8985,7 +8991,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 <div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Three estimates of tau-squared (cell of Section 10.6)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Three estimates of tau-squared (cell of Section 12.6)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">tau2_dl</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">tau2_reml</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">tau2_pm</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">lo</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">hi</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9012,7 +9018,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.15-Exercise-6.-Random-effects-weights">10.15 Exercise 6. Random-effects weights<a class="anchor-link" href="#10.15-Exercise-6.-Random-effects-weights">¶</a></h3>
+<h3 id="12.15-Exercise-6.-Random-effects-weights">12.15 Exercise 6. Random-effects weights<a class="anchor-link" href="#12.15-Exercise-6.-Random-effects-weights">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9062,7 +9068,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.15-Exercise-7.-Hartung-Knapp-Sidik-Jonkman">10.15 Exercise 7. Hartung-Knapp-Sidik-Jonkman<a class="anchor-link" href="#10.15-Exercise-7.-Hartung-Knapp-Sidik-Jonkman">¶</a></h3>
+<h3 id="12.15-Exercise-7.-Hartung-Knapp-Sidik-Jonkman">12.15 Exercise 7. Hartung-Knapp-Sidik-Jonkman<a class="anchor-link" href="#12.15-Exercise-7.-Hartung-Knapp-Sidik-Jonkman">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9085,7 +9091,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 <div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. HKSJ standard error and interval (cell of Section 10.7)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. HKSJ standard error and interval (cell of Section 12.7)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">se_hk</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">se_reml</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">q_hk</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">mu_reml</span> <span class="o">-</span> <span class="n">t_crit</span> <span class="o">*</span> <span class="n">se_hk</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">mu_reml</span> <span class="o">+</span> <span class="n">t_crit</span> <span class="o">*</span> <span class="n">se_hk</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9112,7 +9118,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.15-Exercise-8.-Prediction-interval">10.15 Exercise 8. Prediction interval<a class="anchor-link" href="#10.15-Exercise-8.-Prediction-interval">¶</a></h3>
+<h3 id="12.15-Exercise-8.-Prediction-interval">12.15 Exercise 8. Prediction interval<a class="anchor-link" href="#12.15-Exercise-8.-Prediction-interval">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9135,7 +9141,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 <div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Prediction interval and probability above 1 (cell of Section 10.8)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Prediction interval and probability above 1 (cell of Section 12.8)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">mu_reml</span> <span class="o">-</span> <span class="n">half_pred</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">mu_reml</span> <span class="o">+</span> <span class="n">half_pred</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">stats</span><span class="o">.</span><span class="n">norm</span><span class="o">.</span><span class="n">cdf</span><span class="p">((</span><span class="mi">0</span> <span class="o">-</span> <span class="n">mu_reml</span><span class="p">)</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="n">tau2_reml</span> <span class="o">+</span> <span class="n">se_reml</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9162,7 +9168,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.15-Exercise-9.-Subgroup-by-dose">10.15 Exercise 9. Subgroup by dose<a class="anchor-link" href="#10.15-Exercise-9.-Subgroup-by-dose">¶</a></h3>
+<h3 id="12.15-Exercise-9.-Subgroup-by-dose">12.15 Exercise 9. Subgroup by dose<a class="anchor-link" href="#12.15-Exercise-9.-Subgroup-by-dose">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9185,7 +9191,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 <div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Pooled odds ratio by dose and the test between subgroups (cell of Section 10.9)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Pooled odds ratio by dose and the test between subgroups (cell of Section 12.9)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">sub_est</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="mi">0</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">sub_est</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="mi">0</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">q_between</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">chi2</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="n">q_between</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9212,7 +9218,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.15-Exercise-10.-Meta-regression">10.15 Exercise 10. Meta-regression<a class="anchor-link" href="#10.15-Exercise-10.-Meta-regression">¶</a></h3>
+<h3 id="12.15-Exercise-10.-Meta-regression">12.15 Exercise 10. Meta-regression<a class="anchor-link" href="#12.15-Exercise-10.-Meta-regression">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9235,7 +9241,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 <div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Last meta-regression fitted: dose and high risk of bias (cell of Section 10.9)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Last meta-regression fitted: dose and high risk of bias (cell of Section 12.9)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">beta</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">t2_reg</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9262,7 +9268,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.15-Exercise-11.-Egger-and-the-two-halves">10.15 Exercise 11. Egger and the two halves<a class="anchor-link" href="#10.15-Exercise-11.-Egger-and-the-two-halves">¶</a></h3>
+<h3 id="12.15-Exercise-11.-Egger-and-the-two-halves">12.15 Exercise 11. Egger and the two halves<a class="anchor-link" href="#12.15-Exercise-11.-Egger-and-the-two-halves">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9285,7 +9291,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 <div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Egger intercept and p (cell of Section 10.10)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Egger intercept and p (cell of Section 12.10)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">egger</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">egger</span><span class="o">.</span><span class="n">pvalues</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">egger</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">tau_b</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">k0</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">mu_fill</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9312,7 +9318,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.15-Exercise-12.-Cumulative-and-leave-one-out">10.15 Exercise 12. Cumulative and leave-one-out<a class="anchor-link" href="#10.15-Exercise-12.-Cumulative-and-leave-one-out">¶</a></h3>
+<h3 id="12.15-Exercise-12.-Cumulative-and-leave-one-out">12.15 Exercise 12. Cumulative and leave-one-out<a class="anchor-link" href="#12.15-Exercise-12.-Cumulative-and-leave-one-out">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9335,7 +9341,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 <div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Leave-one-out range (cell of Section 10.11)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Leave-one-out range (cell of Section 12.11)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">loo</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">loo</span><span class="p">[:,</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">loo</span><span class="p">[:,</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9362,7 +9368,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.15-Exercise-13.-Risk-ratio-and-risk-difference">10.15 Exercise 13. Risk ratio and risk difference<a class="anchor-link" href="#10.15-Exercise-13.-Risk-ratio-and-risk-difference">¶</a></h3>
+<h3 id="12.15-Exercise-13.-Risk-ratio-and-risk-difference">12.15 Exercise 13. Risk ratio and risk difference<a class="anchor-link" href="#12.15-Exercise-13.-Risk-ratio-and-risk-difference">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9385,7 +9391,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 <div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. See the last cell of Section 10.11</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. See the last cell of Section 12.11</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">rr_mu</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">mu_m</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">t2m</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9412,7 +9418,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.15-Exercise-14.-Rare-outcome">10.15 Exercise 14. Rare outcome<a class="anchor-link" href="#10.15-Exercise-14.-Rare-outcome">¶</a></h3>
+<h3 id="12.15-Exercise-14.-Rare-outcome">12.15 Exercise 14. Rare outcome<a class="anchor-link" href="#12.15-Exercise-14.-Rare-outcome">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9435,7 +9441,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 <div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Peto and Mantel-Haenszel (cell of Section 10.12)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Peto and Mantel-Haenszel (cell of Section 12.12)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">log_peto</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">R_</span> <span class="o">/</span> <span class="n">S_</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">glm</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"arm"</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9462,7 +9468,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.15-Exercise-15.-Number-needed-to-treat">10.15 Exercise 15. Number needed to treat<a class="anchor-link" href="#10.15-Exercise-15.-Number-needed-to-treat">¶</a></h3>
+<h3 id="12.15-Exercise-15.-Number-needed-to-treat">12.15 Exercise 15. Number needed to treat<a class="anchor-link" href="#12.15-Exercise-15.-Number-needed-to-treat">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9516,7 +9522,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="10.15-Exercise-16.-Unpublished-trials">10.15 Exercise 16. Unpublished trials<a class="anchor-link" href="#10.15-Exercise-16.-Unpublished-trials">¶</a></h3>
+<h3 id="12.15-Exercise-16.-Unpublished-trials">12.15 Exercise 16. Unpublished trials<a class="anchor-link" href="#12.15-Exercise-16.-Unpublished-trials">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9539,7 +9545,7 @@ baseline risk 0.35 : risk with the probiotic 0.279 , prevented per 100: 7.1 , NN
 <div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. All 43 trials and the 19 alone (cell of Section 10.10)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. All 43 trials and the 19 alone (cell of Section 12.10)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">u</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">mu_a</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">t2a</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>

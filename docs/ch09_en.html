@@ -3,7 +3,7 @@
 <html lang="en">
 <head><meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Chapter 9. Multilevel and Clustered Data</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
+<title>Chapter 10. Multilevel and Clustered Data</title><script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.1.10/require.min.js"></script>
 <style type="text/css">
     pre { line-height: 125%; }
 td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
@@ -7801,7 +7801,7 @@ a.anchor-link {
 .vol-bar .grow{flex:1}
 .jp-Notebook{max-width:980px;margin:0 auto}
 </style></head>
-<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Chapter 9. Multilevel and Clustered Data</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
+<body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Chapter 10. Multilevel and Clustered Data</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
 <main>
 <div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4b56a439">
 <div class="jp-Cell-inputWrapper" tabindex="0">
@@ -7809,7 +7809,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h1 id="Chapter-9-%C2%B7-Multilevel-and-Clustered-Data:-companion-notebook">Chapter 9 · Multilevel and Clustered Data: companion notebook<a class="anchor-link" href="#Chapter-9-%C2%B7-Multilevel-and-Clustered-Data:-companion-notebook">¶</a></h1><p><em>Data Science and Artificial Intelligence in Health, Volume 2</em></p>
+<h1 id="Chapter-10-%C2%B7-Multilevel-and-Clustered-Data:-companion-notebook">Chapter 10 · Multilevel and Clustered Data: companion notebook<a class="anchor-link" href="#Chapter-10-%C2%B7-Multilevel-and-Clustered-Data:-companion-notebook">¶</a></h1><p><em>Data Science and Artificial Intelligence in Health, Volume 2</em></p>
 <blockquote>
 <p><strong>This notebook accompanies the book chapter; it does not reproduce it.</strong> Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are <strong>synthetic</strong>.</p>
 </blockquote>
@@ -7826,7 +7826,7 @@ a.anchor-link {
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.1-Introduction">9.1 Introduction<a class="anchor-link" href="#9.1-Introduction">¶</a></h3><p><em>The committee asks eight questions; the data are read below.</em></p>
+<h3 id="10.1-Introduction">10.1 Introduction<a class="anchor-link" href="#10.1-Introduction">¶</a></h3><p><em>The committee asks eight questions; the data are read below.</em></p>
 </div>
 </div>
 </div>
@@ -7888,7 +7888,7 @@ mean change by program: {0: -0.294, 1: -0.574}
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.2-Clustered-data-and-the-intraclass-correlation">9.2 Clustered data and the intraclass correlation<a class="anchor-link" href="#9.2-Clustered-data-and-the-intraclass-correlation">¶</a></h3><p><em>How much of the variation lies between clinics?</em></p>
+<h3 id="10.2-Clustered-data-and-the-intraclass-correlation">10.2 Clustered data and the intraclass correlation<a class="anchor-link" href="#10.2-Clustered-data-and-the-intraclass-correlation">¶</a></h3><p><em>How much of the variation lies between clinics?</em></p>
 </div>
 </div>
 </div>
@@ -7961,7 +7961,7 @@ ICC controlled = 0.0405
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.3-What-ignoring-the-clustering-does">9.3 What ignoring the clustering does<a class="anchor-link" href="#9.3-What-ignoring-the-clustering-does">¶</a></h3><p><em>What happens to the program effect and its standard error if the clinics are ignored?</em></p>
+<h3 id="10.3-What-ignoring-the-clustering-does">10.3 What ignoring the clustering does<a class="anchor-link" href="#10.3-What-ignoring-the-clustering-does">¶</a></h3><p><em>What happens to the program effect and its standard error if the clinics are ignored?</em></p>
 </div>
 </div>
 </div>
@@ -8006,7 +8006,7 @@ cluster-robust se = 0.1332 , CI [-0.541 -0.019] , p = 0.0358 , ratio to naive = 
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.4-Honoring-the-clustering:-clinic-means-and-cluster-robust-errors">9.4 Honoring the clustering: clinic means and cluster-robust errors<a class="anchor-link" href="#9.4-Honoring-the-clustering:-clinic-means-and-cluster-robust-errors">¶</a></h3><p><em>How can the clustering be honored without a new model?</em></p>
+<h3 id="10.4-Honoring-the-clustering:-clinic-means-and-cluster-robust-errors">10.4 Honoring the clustering: clinic means and cluster-robust errors<a class="anchor-link" href="#10.4-Honoring-the-clustering:-clinic-means-and-cluster-robust-errors">¶</a></h3><p><em>How can the clustering be honored without a new model?</em></p>
 </div>
 </div>
 </div>
@@ -8063,7 +8063,7 @@ age10 : b = -0.041 , se = 0.0261 , cluster-robust se = 0.0345 , ratio = 1.32
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.5-The-random-intercept-model">9.5 The random-intercept model<a class="anchor-link" href="#9.5-The-random-intercept-model">¶</a></h3><p><em>What does a model with a random clinic effect give?</em></p>
+<h3 id="10.5-The-random-intercept-model">10.5 The random-intercept model<a class="anchor-link" href="#10.5-The-random-intercept-model">¶</a></h3><p><em>What does a model with a random clinic effect give?</em></p>
 </div>
 </div>
 </div>
@@ -8123,7 +8123,7 @@ program, 95% CI with t(28): -0.559 to 0.002
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.6-Shrinkage-and-the-profiling-of-clinics">9.6 Shrinkage and the profiling of clinics<a class="anchor-link" href="#9.6-Shrinkage-and-the-profiling-of-clinics">¶</a></h3><p><em>How should the clinics be compared with each other?</em></p>
+<h3 id="10.6-Shrinkage-and-the-profiling-of-clinics">10.6 Shrinkage and the profiling of clinics<a class="anchor-link" href="#10.6-Shrinkage-and-the-profiling-of-clinics">¶</a></h3><p><em>How should the clinics be compared with each other?</em></p>
 </div>
 </div>
 </div>
@@ -8196,7 +8196,7 @@ clinic 28 , n = 33 , raw 0.334 , shrunken 0.172 , lambda = 0.788
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.7-Fixed-or-random-effects:-within-and-between">9.7 Fixed or random effects: within and between<a class="anchor-link" href="#9.7-Fixed-or-random-effects:-within-and-between">¶</a></h3><p><em>Should the clinic effects be fixed or random?</em></p>
+<h3 id="10.7-Fixed-or-random-effects:-within-and-between">10.7 Fixed or random effects: within and between<a class="anchor-link" href="#10.7-Fixed-or-random-effects:-within-and-between">¶</a></h3><p><em>Should the clinic effects be fixed or random?</em></p>
 </div>
 </div>
 </div>
@@ -8254,7 +8254,7 @@ between minus within for age: 0.581 , z = 3.15 , p = 0.0016
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.8-Random-slopes-and-tests-of-variance-components">9.8 Random slopes and tests of variance components<a class="anchor-link" href="#9.8-Random-slopes-and-tests-of-variance-components">¶</a></h3><p><em>Does the effect of baseline HbA1c differ between clinics?</em></p>
+<h3 id="10.8-Random-slopes-and-tests-of-variance-components">10.8 Random slopes and tests of variance components<a class="anchor-link" href="#10.8-Random-slopes-and-tests-of-variance-components">¶</a></h3><p><em>Does the effect of baseline HbA1c differ between clinics?</em></p>
 </div>
 </div>
 </div>
@@ -8290,13 +8290,7 @@ between minus within for age: 0.581 , z = 3.15 , p = 0.0016
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>log-likelihood slope model, intercept model:</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre> -2063.44 -2068.03 , LR = 9.18
+<pre>log-likelihood slope model, intercept model: -2063.44 -2068.03 , LR = 9.18
 p (chi2, 2 df) = 0.0102 , p (0.5 chi2_1 + 0.5 chi2_2) = 0.0063
 covariance of the random effects: [[0.1118, -0.0083], [-0.0083, 0.0171]] , sigma2 = 0.9665
 sd of the slope: 0.131 , correlation intercept-slope: -0.19
@@ -8314,7 +8308,7 @@ clinic-specific slopes, range: -0.51 to -0.078
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.9-Binary-outcomes:-marginal-and-conditional-coefficients">9.9 Binary outcomes: marginal and conditional coefficients<a class="anchor-link" href="#9.9-Binary-outcomes:-marginal-and-conditional-coefficients">¶</a></h3><p><em>What changes for the proportion with controlled HbA1c?</em></p>
+<h3 id="10.9-Binary-outcomes:-marginal-and-conditional-coefficients">10.9 Binary outcomes: marginal and conditional coefficients<a class="anchor-link" href="#10.9-Binary-outcomes:-marginal-and-conditional-coefficients">¶</a></h3><p><em>What changes for the proportion with controlled HbA1c?</em></p>
 </div>
 </div>
 </div>
@@ -8440,7 +8434,7 @@ latent-scale ICC: 0.1101
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.10-Cluster-randomized-trials-and-sample-size">9.10 Cluster-randomized trials and sample size<a class="anchor-link" href="#9.10-Cluster-randomized-trials-and-sample-size">¶</a></h3><p><em>How is a trial that randomizes clinics analyzed and planned?</em></p>
+<h3 id="10.10-Cluster-randomized-trials-and-sample-size">10.10 Cluster-randomized trials and sample size<a class="anchor-link" href="#10.10-Cluster-randomized-trials-and-sample-size">¶</a></h3><p><em>How is a trial that randomizes clinics analyzed and planned?</em></p>
 </div>
 </div>
 </div>
@@ -8521,7 +8515,7 @@ floor of clinics per arm when the clinic size grows: 20.32
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.11-The-ecological-fallacy">9.11 The ecological fallacy<a class="anchor-link" href="#9.11-The-ecological-fallacy">¶</a></h3><p><em>Does what holds between clinics hold within them?</em></p>
+<h3 id="10.11-The-ecological-fallacy">10.11 The ecological fallacy<a class="anchor-link" href="#10.11-The-ecological-fallacy">¶</a></h3><p><em>Does what holds between clinics hold within them?</em></p>
 </div>
 </div>
 </div>
@@ -8572,7 +8566,7 @@ mixed model: within and between coefficients of age: -0.092 0.489
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.12-Reporting-a-multilevel-analysis">9.12 Reporting a multilevel analysis<a class="anchor-link" href="#9.12-Reporting-a-multilevel-analysis">¶</a></h3><p><em>What must the report state?</em></p>
+<h3 id="10.12-Reporting-a-multilevel-analysis">10.12 Reporting a multilevel analysis<a class="anchor-link" href="#10.12-Reporting-a-multilevel-analysis">¶</a></h3><p><em>What must the report state?</em></p>
 </div>
 </div>
 </div>
@@ -8634,7 +8628,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.14-Exercise-1.-Clinic-sizes-and-raw-summaries">9.14 Exercise 1. Clinic sizes and raw summaries<a class="anchor-link" href="#9.14-Exercise-1.-Clinic-sizes-and-raw-summaries">¶</a></h3>
+<h3 id="10.14-Exercise-1.-Clinic-sizes-and-raw-summaries">10.14 Exercise 1. Clinic sizes and raw summaries<a class="anchor-link" href="#10.14-Exercise-1.-Clinic-sizes-and-raw-summaries">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8684,7 +8678,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.14-Exercise-2.-ANOVA-estimator-of-the-intraclass-correlation">9.14 Exercise 2. ANOVA estimator of the intraclass correlation<a class="anchor-link" href="#9.14-Exercise-2.-ANOVA-estimator-of-the-intraclass-correlation">¶</a></h3>
+<h3 id="10.14-Exercise-2.-ANOVA-estimator-of-the-intraclass-correlation">10.14 Exercise 2. ANOVA estimator of the intraclass correlation<a class="anchor-link" href="#10.14-Exercise-2.-ANOVA-estimator-of-the-intraclass-correlation">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8707,7 +8701,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 <div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. SSB, SSW, mean squares, n0, ICC and F (cell of Section 9.2)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. SSB, SSW, mean squares, n0, ICC and F (cell of Section 10.2)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">ssb</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">ssw</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">msb</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">msw</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">n0</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">icc</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">F</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -8734,7 +8728,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.14-Exercise-3.-Design-effect-and-effective-sample-size">9.14 Exercise 3. Design effect and effective sample size<a class="anchor-link" href="#9.14-Exercise-3.-Design-effect-and-effective-sample-size">¶</a></h3>
+<h3 id="10.14-Exercise-3.-Design-effect-and-effective-sample-size">10.14 Exercise 3. Design effect and effective sample size<a class="anchor-link" href="#10.14-Exercise-3.-Design-effect-and-effective-sample-size">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8784,7 +8778,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.14-Exercise-4.-Naive-and-cluster-robust-standard-errors">9.14 Exercise 4. Naive and cluster-robust standard errors<a class="anchor-link" href="#9.14-Exercise-4.-Naive-and-cluster-robust-standard-errors">¶</a></h3>
+<h3 id="10.14-Exercise-4.-Naive-and-cluster-robust-standard-errors">10.14 Exercise 4. Naive and cluster-robust standard errors<a class="anchor-link" href="#10.14-Exercise-4.-Naive-and-cluster-robust-standard-errors">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8807,7 +8801,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 <div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Program effect, naive and cluster-robust (cell of Section 9.3)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Program effect, naive and cluster-robust (cell of Section 10.3)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">ols</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"program"</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">ols</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="s2">"program"</span><span class="p">],</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">ols_cl</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="s2">"program"</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -8834,7 +8828,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.14-Exercise-5.-Analysis-of-the-clinic-means">9.14 Exercise 5. Analysis of the clinic means<a class="anchor-link" href="#9.14-Exercise-5.-Analysis-of-the-clinic-means">¶</a></h3>
+<h3 id="10.14-Exercise-5.-Analysis-of-the-clinic-means">10.14 Exercise 5. Analysis of the clinic means<a class="anchor-link" href="#10.14-Exercise-5.-Analysis-of-the-clinic-means">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8857,7 +8851,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 <div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Difference, standard error, Welch df and p (cell of Section 9.4)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Difference, standard error, Welch df and p (cell of Section 10.4)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">b</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">se_diff</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">df_welch</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">stats</span><span class="o">.</span><span class="n">ttest_ind</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">equal_var</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">pvalue</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">clinic_table</span><span class="p">[</span><span class="n">clinic_table</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">][</span><span class="s2">"size"</span><span class="p">])</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">average</span><span class="p">(</span><span class="n">b</span><span class="p">,</span> <span class="n">weights</span><span class="o">=</span><span class="n">clinic_table</span><span class="p">[</span><span class="n">clinic_table</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">][</span><span class="s2">"size"</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -8884,7 +8878,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.14-Exercise-6.-Random-intercept-model-and-the-test-of-tau2">9.14 Exercise 6. Random-intercept model and the test of tau2<a class="anchor-link" href="#9.14-Exercise-6.-Random-intercept-model-and-the-test-of-tau2">¶</a></h3>
+<h3 id="10.14-Exercise-6.-Random-intercept-model-and-the-test-of-tau2">10.14 Exercise 6. Random-intercept model and the test of tau2<a class="anchor-link" href="#10.14-Exercise-6.-Random-intercept-model-and-the-test-of-tau2">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8907,7 +8901,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 <div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Estimates, variance components and LR test (cell of Section 9.5)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Estimates, variance components and LR test (cell of Section 10.5)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">ri</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">tau2</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">sigma2</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">lr</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -8934,7 +8928,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.14-Exercise-7.-Shrinkage-factors">9.14 Exercise 7. Shrinkage factors<a class="anchor-link" href="#9.14-Exercise-7.-Shrinkage-factors">¶</a></h3>
+<h3 id="10.14-Exercise-7.-Shrinkage-factors">10.14 Exercise 7. Shrinkage factors<a class="anchor-link" href="#10.14-Exercise-7.-Shrinkage-factors">¶</a></h3>
 </div>
 </div>
 </div>
@@ -8957,7 +8951,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 <div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Shrinkage factors and the table of five clinics (cell of Section 9.6)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Shrinkage factors and the table of five clinics (cell of Section 10.6)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">lam</span><span class="p">[</span><span class="n">order</span><span class="p">[:</span><span class="mi">5</span><span class="p">]],</span> <span class="mi">2</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">lam</span><span class="p">[</span><span class="n">order</span><span class="p">[</span><span class="o">-</span><span class="mi">5</span><span class="p">:]],</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">lam</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -8984,7 +8978,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.14-Exercise-8.-Funnel-limits">9.14 Exercise 8. Funnel limits<a class="anchor-link" href="#9.14-Exercise-8.-Funnel-limits">¶</a></h3>
+<h3 id="10.14-Exercise-8.-Funnel-limits">10.14 Exercise 8. Funnel limits<a class="anchor-link" href="#10.14-Exercise-8.-Funnel-limits">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9007,7 +9001,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 <div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Clinics outside the funnel limits (cell of Section 9.6)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Clinics outside the funnel limits (cell of Section 10.6)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">out_without</span><span class="p">,</span> <span class="n">out_with</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -9034,7 +9028,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.14-Exercise-9.-Within-and-between-effects">9.14 Exercise 9. Within and between effects<a class="anchor-link" href="#9.14-Exercise-9.-Within-and-between-effects">¶</a></h3>
+<h3 id="10.14-Exercise-9.-Within-and-between-effects">10.14 Exercise 9. Within and between effects<a class="anchor-link" href="#10.14-Exercise-9.-Within-and-between-effects">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9057,7 +9051,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 <div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Fixed-effects and within-between estimates (cell of Section 9.7)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Fixed-effects and within-between estimates (cell of Section 10.7)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">fixed</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"age10"</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">wb</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"age_w"</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">wb</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"age_bar"</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">diff_wb</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9084,7 +9078,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.14-Exercise-10.-Random-slope">9.14 Exercise 10. Random slope<a class="anchor-link" href="#9.14-Exercise-10.-Random-slope">¶</a></h3>
+<h3 id="10.14-Exercise-10.-Random-slope">10.14 Exercise 10. Random slope<a class="anchor-link" href="#10.14-Exercise-10.-Random-slope">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9107,7 +9101,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 <div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. LR test and variance components of the slope model (cell of Section 9.8)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. LR test and variance components of the slope model (cell of Section 10.8)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">lr_slope</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">cov_re</span><span class="p">,</span> <span class="mi">4</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="nb">round</span><span class="p">(</span><span class="n">slope</span><span class="o">.</span><span class="n">scale</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9134,7 +9128,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.14-Exercise-11.-GEE-and-logistic-regression">9.14 Exercise 11. GEE and logistic regression<a class="anchor-link" href="#9.14-Exercise-11.-GEE-and-logistic-regression">¶</a></h3>
+<h3 id="10.14-Exercise-11.-GEE-and-logistic-regression">10.14 Exercise 11. GEE and logistic regression<a class="anchor-link" href="#10.14-Exercise-11.-GEE-and-logistic-regression">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9157,7 +9151,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 <div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Odds ratios of the logistic model, cluster-robust errors and GEE (cell of Section 9.9)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Odds ratios of the logistic model, cluster-robust errors and GEE (cell of Section 10.9)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">logit</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">values</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">gee</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">values</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">gee</span><span class="o">.</span><span class="n">cov_struct</span><span class="o">.</span><span class="n">dep_params</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9184,7 +9178,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.14-Exercise-12.-Random-intercept-logistic-model">9.14 Exercise 12. Random-intercept logistic model<a class="anchor-link" href="#9.14-Exercise-12.-Random-intercept-logistic-model">¶</a></h3>
+<h3 id="10.14-Exercise-12.-Random-intercept-logistic-model">10.14 Exercise 12. Random-intercept logistic model<a class="anchor-link" href="#10.14-Exercise-12.-Random-intercept-logistic-model">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9207,7 +9201,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 <div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Estimates and standard deviation of the random intercept (cell of Section 9.9)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Estimates and standard deviation of the random intercept (cell of Section 10.9)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">fit_glmm</span><span class="o">.</span><span class="n">x</span><span class="p">[:</span><span class="mi">4</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">sd_u</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="o">-</span><span class="n">fit_glmm</span><span class="o">.</span><span class="n">fun</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9234,7 +9228,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.14-Exercise-13.-Randomization-test">9.14 Exercise 13. Randomization test<a class="anchor-link" href="#9.14-Exercise-13.-Randomization-test">¶</a></h3>
+<h3 id="10.14-Exercise-13.-Randomization-test">10.14 Exercise 13. Randomization test<a class="anchor-link" href="#10.14-Exercise-13.-Randomization-test">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9257,7 +9251,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 <div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Randomization p of the difference of clinic means (cell of Section 9.10)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Randomization p of the difference of clinic means (cell of Section 10.10)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">observed</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">perm</span><span class="p">)</span> <span class="o">&gt;=</span> <span class="nb">abs</span><span class="p">(</span><span class="n">observed</span><span class="p">)</span> <span class="o">-</span> <span class="mf">1e-12</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9284,7 +9278,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.14-Exercise-14.-Sample-size">9.14 Exercise 14. Sample size<a class="anchor-link" href="#9.14-Exercise-14.-Sample-size">¶</a></h3>
+<h3 id="10.14-Exercise-14.-Sample-size">10.14 Exercise 14. Sample size<a class="anchor-link" href="#10.14-Exercise-14.-Sample-size">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9307,7 +9301,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 <div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Clinics per arm for clinic sizes 20, 48, 100, 1000 and the floor (cell of Section 9.10)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Clinics per arm for clinic sizes 20, 48, 100, 1000 and the floor (cell of Section 10.10)</span>
 <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="p">[</span><span class="mi">20</span><span class="p">,</span> <span class="mi">48</span><span class="p">,</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">1000</span><span class="p">]:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">m</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">ceil</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">z</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="p">(</span><span class="n">tau2</span> <span class="o">+</span> <span class="n">sigma2</span> <span class="o">/</span> <span class="n">m</span><span class="p">)</span> <span class="o">/</span> <span class="mf">0.30</span> <span class="o">**</span> <span class="mi">2</span><span class="p">)))</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">z</span> <span class="o">**</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">tau2</span> <span class="o">/</span> <span class="mf">0.30</span> <span class="o">**</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">2</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">z</span> <span class="o">*</span> <span class="n">se_arm</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
@@ -9340,7 +9334,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.14-Exercise-15.-The-ecological-fallacy">9.14 Exercise 15. The ecological fallacy<a class="anchor-link" href="#9.14-Exercise-15.-The-ecological-fallacy">¶</a></h3>
+<h3 id="10.14-Exercise-15.-The-ecological-fallacy">10.14 Exercise 15. The ecological fallacy<a class="anchor-link" href="#10.14-Exercise-15.-The-ecological-fallacy">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9363,7 +9357,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 <div class="jp-InputPrompt jp-InputArea-prompt">In [27]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. The age slope at three levels (cell of Section 9.11)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. The age slope at three levels (cell of Section 10.11)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="n">total</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"age10"</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">within</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"age10"</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">between</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
@@ -9390,7 +9384,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.14-Exercise-16.-Attenuation-of-the-marginal-coefficient">9.14 Exercise 16. Attenuation of the marginal coefficient<a class="anchor-link" href="#9.14-Exercise-16.-Attenuation-of-the-marginal-coefficient">¶</a></h3>
+<h3 id="10.14-Exercise-16.-Attenuation-of-the-marginal-coefficient">10.14 Exercise 16. Attenuation of the marginal coefficient<a class="anchor-link" href="#10.14-Exercise-16.-Attenuation-of-the-marginal-coefficient">¶</a></h3>
 </div>
 </div>
 </div>
@@ -9413,7 +9407,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 <div class="jp-InputPrompt jp-InputArea-prompt">In [28]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Predicted and observed attenuation for baseline HbA1c (cell of Section 9.9)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Predicted and observed attenuation for baseline HbA1c (cell of Section 10.9)</span>
 <span class="nb">print</span><span class="p">(</span><span class="nb">round</span><span class="p">(</span><span class="mi">1</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">1</span> <span class="o">+</span> <span class="n">c2</span> <span class="o">*</span> <span class="n">sd_u</span> <span class="o">**</span> <span class="mi">2</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">logit</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"base_c"</span><span class="p">]</span> <span class="o">/</span> <span class="n">fit_glmm</span><span class="o">.</span><span class="n">x</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
