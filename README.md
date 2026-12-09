@@ -23,6 +23,7 @@ All data are **synthetic**; no real patients appear. Each chapter is self-contai
 | 8. The Cox Proportional-Hazards Model | Central venous catheters in children: time to first infection in 600 catheters, Cox model, Schoenfeld residuals, Weibull, competing risks, immortal time bias | `chapters/ch08/ch08_cox_proportional_hazards_en.ipynb` | `docs/ch08_en.html` |
 | 9. Multilevel and Clustered Data | Diabetes program in 30 primary care clinics: intraclass correlation, design effect, random-intercept and random-slope models, GEE, cluster-randomized trial | `chapters/ch09/ch09_multilevel_clustered_data_en.ipynb` | `docs/ch09_en.html` |
 | 10. Systematic Reviews and Meta-Analysis | 24 randomized trials of probiotics against antibiotic-associated diarrhea: pooling, heterogeneity, prediction interval, meta-regression, publication bias, rare outcomes | `chapters/ch10/ch10_systematic_reviews_meta_analysis_en.ipynb` | `docs/ch10_en.html` |
+| 11. Missing Data Done Right | CKD cohort with 35% missing urinary ACR: mechanisms, complete cases, single and multiple imputation, Rubin's rules, chained equations, sensitivity analysis | `chapters/ch11/ch11_missing_data_en.ipynb` | `docs/ch11_en.html` |
 
 More chapters will be listed here as they are closed.
 
