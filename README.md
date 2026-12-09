@@ -26,6 +26,7 @@ All data are **synthetic**; no real patients appear. Each chapter is self-contai
 | 11. Missing Data Done Right | CKD cohort with 35% missing urinary ACR: mechanisms, complete cases, single and multiple imputation, Rubin's rules, chained equations, sensitivity analysis | `chapters/ch11/ch11_missing_data_en.ipynb` | `docs/ch11_en.html` |
 | 12. Complex Surveys and Weighting | Child-vaccination survey: design and nonresponse weights, calibration, linearization, replicate weights, design effects, domains, weighted regression, repeated sampling | `chapters/ch12/ch12_complex_surveys_weighting_en.ipynb` | `docs/ch12_en.html` |
 | 13. Confounding and Causal Diagrams | Pneumonia cohort with known truth: counterfactual outcomes, causal diagrams, stratification, g-formula, mediators and colliders, effect modification, E-value | `chapters/ch13/ch13_confounding_causal_diagrams_en.ipynb` | `docs/ch13_en.html` |
+| 14. Propensity Scores and Difference-in-Differences | CHW diabetes program with known truth: propensity score, matching, weighting, doubly robust, overlap, difference-in-differences with event study | `chapters/ch14/ch14_propensity_scores_did_en.ipynb` | `docs/ch14_en.html` |
 
 More chapters will be listed here as they are closed.
 
