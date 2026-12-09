@@ -1,0 +1,19 @@
+% Solutions of Chapter 12 (Volume 2). Numbers recomputed with numbers_ch12.py and simulate_ch12.py (2026-12-09).
+\begin{enumerate}
+  \item Each region has 360 sampled children (24 areas of 15). Responders: 252, 254, 251, 268, 285; response rates 0.700, 0.706, 0.697, 0.744, 0.792. Population children: 47,481, 31,514, 78,724, 41,622, 18,679, so the sampling fractions are 0.00758, 0.01142, 0.00457, 0.00865, 0.01927 (7.6, 11.4, 4.6, 8.7, 19.3 per 1,000), and the mean design weights 123.3, 92.9, 225.1, 113.8, 51.4.
+  \item The weights sum to 218,308 against 218,020 children; minimum 20.8, maximum 583.3, coefficient of variation 0.645 (0.65).
+  \item Unweighted mean among the 1,310 responders 0.5099; with the design weights 0.5000.
+  \item Response rates in the ten cells: 0.738, 0.625, 0.728, 0.679, 0.686, 0.702, 0.794, 0.703, 0.826, 0.752 (Table 12.2); factors (the sum of the design weights of the sampled children divided by that of the responders) 1.384, 1.622, 1.384, 1.462, 1.475, 1.454, 1.250, 1.410, 1.221, 1.373, range 1.22 to 1.62. The adjusted weights sum to 218,308, the sum of the design weights of the 1,800 sampled children.
+  \item Post-stratification factors from 0.774 to 1.302; the weights sum to the census count in each cell, 218,020 in all; the weighted mean is 0.4968 (maximum weight 778.6, coefficient of variation 0.65).
+  \item After raking (50 iterations) the weights sum to 47,481, 31,514, 78,724, 41,622, and 18,679 by region and to 89,093 and 128,927 for rural and urban areas; the weighted mean is 0.4976, against 0.4968 post-stratified.
+  \item Total of vaccinated children 108,316 (standard error 5,156; 95\% confidence interval 98,210 to 118,422), against 111,017 in the population (known by construction).
+  \item Coverage 0.4968; standard error 0.0162 (variance 0.000264) with 115 degrees of freedom ($120-5$); interval 0.4646 to 0.5290.
+  \item Under a simple random sample the variance is $p(1-p)/n=0.000191$; DEFF $=0.000264/0.000191=1.38$ and the effective sample size $1{,}310/1.384=947$.
+  \item Kish factor $1+\mathrm{CV}^2=1.423$ (the weights are the post-stratified ones). Estimated intraclass correlation (analysis of variance estimator, unweighted) 0.0432 with $n_0=10.91$ responders per area; cluster design effect $1+(10.91-1)\times0.0432=1.43$.
+  \item Jackknife JKn with 120 replicates, the whole weighting recomputed: estimate 0.4968, standard error 0.0159.
+  \item Rescaled bootstrap, 500 replicates (seed 5), $n_h-1$ PSUs drawn per stratum: mean 0.4975, standard error 0.0162.
+  \item Regions: 41.3 (standard error 3.5), 43.6 (3.8), 56.1 (3.0), 43.5 (3.0), 68.1 (2.4) against 39.3, 50.9, 58.2, 45.6, 61.9 in the population. Education 1 to 4: 43.7 (4.7), 44.0 (3.6), 51.4 (2.8), 60.8 (3.7). Wealth 1 to 5: 46.0 (4.3), 46.3 (2.9), 49.1 (2.9), 56.1 (3.6), 51.2 (7.0).
+  \item The domain has 74 children in 13 areas: estimate 0.721; standard error 0.047 by the whole design, 0.048 from the subset, 0.052 under simple random sampling. The three are close here; the subset analysis would differ when the domain empties a stratum or concentrates in a few areas.
+  \item Weighted: intercept $-0.731$ (design standard error 0.243), education 0.241 (0.066), wealth 0.108 (0.058), distance $-0.028$ (0.017), urban $-0.071$ (0.169); frequency-weight standard errors 0.018, 0.004, 0.004, 0.001, 0.010. Unweighted: $-0.847$, 0.317, 0.125, $-0.037$, $-0.081$. Population (known by construction): $-0.629$, 0.290, 0.112, $-0.042$, $-0.210$.
+  \item With 500 surveys (seed 15; the book table): unweighted mean 51.99, bias $+1.07$, coverage 0.852; design weights 51.65, $+0.73$, 0.932; nonresponse and post-stratification 51.52, $+0.60$, 0.938. With 200 surveys, as in the notebook, the numbers are close and carry more simulation error.
+\end{enumerate}
