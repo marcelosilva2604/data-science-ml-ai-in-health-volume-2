@@ -22,6 +22,7 @@ All data are **synthetic**; no real patients appear. Each chapter is self-contai
 | 7. Survival Analysis: Kaplan-Meier and the Log-Rank Test | Nephrotic syndrome: time to first relapse in 260 children, 8 against 12 weeks of prednisolone, censoring, Kaplan-Meier, restricted mean, log-rank | `chapters/ch07/ch07_survival_km_logrank_en.ipynb` | `docs/ch07_en.html` |
 | 8. The Cox Proportional-Hazards Model | Central venous catheters in children: time to first infection in 600 catheters, Cox model, Schoenfeld residuals, Weibull, competing risks, immortal time bias | `chapters/ch08/ch08_cox_proportional_hazards_en.ipynb` | `docs/ch08_en.html` |
 | 9. Multilevel and Clustered Data | Diabetes program in 30 primary care clinics: intraclass correlation, design effect, random-intercept and random-slope models, GEE, cluster-randomized trial | `chapters/ch09/ch09_multilevel_clustered_data_en.ipynb` | `docs/ch09_en.html` |
+| 10. Systematic Reviews and Meta-Analysis | 24 randomized trials of probiotics against antibiotic-associated diarrhea: pooling, heterogeneity, prediction interval, meta-regression, publication bias, rare outcomes | `chapters/ch10/ch10_systematic_reviews_meta_analysis_en.ipynb` | `docs/ch10_en.html` |
 
 More chapters will be listed here as they are closed.
 
