@@ -25,6 +25,7 @@ All data are **synthetic**; no real patients appear. Each chapter is self-contai
 | 10. Systematic Reviews and Meta-Analysis | 24 randomized trials of probiotics against antibiotic-associated diarrhea: pooling, heterogeneity, prediction interval, meta-regression, publication bias, rare outcomes | `chapters/ch10/ch10_systematic_reviews_meta_analysis_en.ipynb` | `docs/ch10_en.html` |
 | 11. Missing Data Done Right | CKD cohort with 35% missing urinary ACR: mechanisms, complete cases, single and multiple imputation, Rubin's rules, chained equations, sensitivity analysis | `chapters/ch11/ch11_missing_data_en.ipynb` | `docs/ch11_en.html` |
 | 12. Complex Surveys and Weighting | Child-vaccination survey: design and nonresponse weights, calibration, linearization, replicate weights, design effects, domains, weighted regression, repeated sampling | `chapters/ch12/ch12_complex_surveys_weighting_en.ipynb` | `docs/ch12_en.html` |
+| 13. Confounding and Causal Diagrams | Pneumonia cohort with known truth: counterfactual outcomes, causal diagrams, stratification, g-formula, mediators and colliders, effect modification, E-value | `chapters/ch13/ch13_confounding_causal_diagrams_en.ipynb` | `docs/ch13_en.html` |
 
 More chapters will be listed here as they are closed.
 
