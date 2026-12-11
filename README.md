@@ -4,7 +4,7 @@
 
 Companion notebooks to the book, one per chapter (English edition). They **do not reproduce the book**: definitions, derivations, and explanations stay in the book. Each notebook runs from the first cell to the last and has two parts:
 
-- **Part A. The case**: the chapter's single case, with the calculations and figures.
+- **Part A. The case**: the chapter's single case, with the calculations and, in some chapters, figures; the book's figures are in the book.
 - **Part B. Exercise solutions**: the code and numeric result for each chapter exercise (statements are in the book).
 
 All data are **synthetic**; no real patients appear. Each chapter is self-contained and reads only its own data.
