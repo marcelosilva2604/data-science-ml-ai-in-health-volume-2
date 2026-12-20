@@ -7803,7 +7803,7 @@ a.anchor-link {
 </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Chapter 10. Multilevel and Clustered Data</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4b56a439">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4e83c5ec">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7820,7 +7820,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=69929cee">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=74cd5dc9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7830,7 +7830,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=31a79fa3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8636e37d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7874,7 +7874,7 @@ a.anchor-link {
 <pre>Patients: 1445 ; clinics: 30 ; patients per clinic: min, median, mean, max: 16 49.0 48.17 80
 clinics with the program: 15 ; patients by program: {0: 756, 1: 689}
 age mean, sd: 57.0 10.5 ; baseline HbA1c mean, sd: 8.69 1.15
-change: mean, sd: -0.427 1.121 ; controlled: 400 27.7 %
+change: mean, sd: -0.427 1.121 ; controlled: 398 27.5 %
 mean change by program: {0: -0.294, 1: -0.574}
 </pre>
 </div>
@@ -7882,7 +7882,7 @@ mean change by program: {0: -0.294, 1: -0.574}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=afbca4e0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=530b6d08">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7892,7 +7892,7 @@ mean change by program: {0: -0.294, 1: -0.574}
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e7d4078c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5846bfe4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7948,14 +7948,14 @@ mean change by program: {0: -0.294, 1: -0.574}
 F = 6.0 , ICC 95% interval: 0.055 to 0.171
 tau2 = 0.1289 , sigma2 = 1.1417 , ICC = 0.1014
 mean cluster size 48.17 , DEFF = 5.459 , effective n = 265 of 1445 , sqrt(DEFF) = 2.336
-ICC controlled = 0.0405
+ICC controlled = 0.0423
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a6de4694">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5f969a48">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7965,7 +7965,7 @@ ICC controlled = 0.0405
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=15553e05">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ccbbf83f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7980,6 +7980,8 @@ ICC controlled = 0.0405
 <span class="c1"># 2. The same coefficient with cluster-robust standard errors</span>
 <span class="n">ols_cl</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"change ~ program"</span><span class="p">,</span> <span class="n">d</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">cov_type</span><span class="o">=</span><span class="s2">"cluster"</span><span class="p">,</span> <span class="n">cov_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"groups"</span><span class="p">:</span> <span class="n">d</span><span class="p">[</span><span class="s2">"clinic"</span><span class="p">]})</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"cluster-robust se ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">ols_cl</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="s2">"program"</span><span class="p">],</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">", CI"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">ols_cl</span><span class="o">.</span><span class="n">conf_int</span><span class="p">()</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", p ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">ols_cl</span><span class="o">.</span><span class="n">pvalues</span><span class="p">[</span><span class="s2">"program"</span><span class="p">],</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">", ratio to naive ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">ols_cl</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">/</span> <span class="n">ols</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="s2">"program"</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">half29</span> <span class="o">=</span> <span class="n">stats</span><span class="o">.</span><span class="n">t</span><span class="o">.</span><span class="n">ppf</span><span class="p">(</span><span class="mf">0.975</span><span class="p">,</span> <span class="n">J</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="n">ols_cl</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"cluster-robust, t reference with J - 1 = 29 df: 95% CI"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">ols_cl</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">-</span> <span class="n">half29</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"to"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">ols_cl</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">+</span> <span class="n">half29</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", p ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="mi">2</span> <span class="o">*</span> <span class="n">stats</span><span class="o">.</span><span class="n">t</span><span class="o">.</span><span class="n">sf</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">ols_cl</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">/</span> <span class="n">ols_cl</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]),</span> <span class="n">J</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -7994,13 +7996,14 @@ ICC controlled = 0.0405
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>OLS: b = -0.28 , se = 0.0586 , CI [-0.395 -0.165] , p = 1.9899502668563785e-06
 cluster-robust se = 0.1332 , CI [-0.541 -0.019] , p = 0.0358 , ratio to naive = 2.275
+cluster-robust, t reference with J - 1 = 29 df: 95% CI -0.552 to -0.007 , p = 0.045
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=867d76ed">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f885fb0e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8010,7 +8013,7 @@ cluster-robust se = 0.1332 , CI [-0.541 -0.019] , p = 0.0358 , ratio to naive = 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9b100561">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=59d790b6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8057,7 +8060,7 @@ age10 : b = -0.041 , se = 0.0261 , cluster-robust se = 0.0345 , ratio = 1.32
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=49238fb8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a5a02973">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8067,7 +8070,7 @@ age10 : b = -0.041 , se = 0.0261 , cluster-robust se = 0.0345 , ratio = 1.32
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f5530bcd">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ae0f1d37">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8117,7 +8120,7 @@ program, 95% CI with t(28): -0.559 to 0.002
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a9ad1a31">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fa8bcc5d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8127,7 +8130,7 @@ program, 95% CI with t(28): -0.559 to 0.002
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b45c7b88">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=88a11237">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8190,7 +8193,7 @@ clinic 28 , n = 33 , raw 0.334 , shrunken 0.172 , lambda = 0.788
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bb27df55">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0e454a14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8200,7 +8203,7 @@ clinic 28 , n = 33 , raw 0.334 , shrunken 0.172 , lambda = 0.788
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=84d4fc9e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=47ee497c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8248,7 +8251,7 @@ between minus within for age: 0.581 , z = 3.15 , p = 0.0016
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d168d323">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3a0ed02e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8258,7 +8261,7 @@ between minus within for age: 0.581 , z = 3.15 , p = 0.0016
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=25de0579">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=548cff01">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8302,7 +8305,7 @@ clinic-specific slopes, range: -0.51 to -0.078
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=35333f82">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=90cdc36b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8312,7 +8315,7 @@ clinic-specific slopes, range: -0.51 to -0.078
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=48cae305">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a02d38b6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8332,11 +8335,11 @@ clinic-specific slopes, range: -0.51 to -0.078
     <span class="nb">print</span><span class="p">(</span><span class="s2">"GEE"</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="s2">": OR ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">gee</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">name</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", se(log) ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">gee</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">", CI"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">gee</span><span class="o">.</span><span class="n">conf_int</span><span class="p">()</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">name</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">", p ="</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">gee</span><span class="o">.</span><span class="n">pvalues</span><span class="p">[</span><span class="n">name</span><span class="p">],</span> <span class="mi">4</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"working correlation:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">gee</span><span class="o">.</span><span class="n">cov_struct</span><span class="o">.</span><span class="n">dep_params</span><span class="p">),</span> <span class="mi">4</span><span class="p">))</span>
 
-<span class="c1"># 3. Random-intercept logistic model by maximum likelihood, 25-point Gauss-Hermite quadrature</span>
+<span class="c1"># 3. Random-intercept logistic model by maximum likelihood, 80-point Gauss-Hermite quadrature</span>
 <span class="n">X_mat</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">column_stack</span><span class="p">([</span><span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n</span><span class="p">),</span> <span class="n">d</span><span class="p">[</span><span class="s2">"program"</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="s2">"base_c"</span><span class="p">],</span> <span class="n">d</span><span class="p">[</span><span class="s2">"age10"</span><span class="p">]])</span>
 <span class="n">y_bin</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"controlled"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
 <span class="n">clinic_idx</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"clinic"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span> <span class="o">-</span> <span class="mi">1</span>
-<span class="n">nodes</span><span class="p">,</span> <span class="n">weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polynomial</span><span class="o">.</span><span class="n">hermite</span><span class="o">.</span><span class="n">hermgauss</span><span class="p">(</span><span class="mi">25</span><span class="p">)</span>
+<span class="n">nodes</span><span class="p">,</span> <span class="n">weights</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">polynomial</span><span class="o">.</span><span class="n">hermite</span><span class="o">.</span><span class="n">hermgauss</span><span class="p">(</span><span class="mi">80</span><span class="p">)</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">neg_loglik</span><span class="p">(</span><span class="n">par</span><span class="p">):</span>
     <span class="n">beta</span> <span class="o">=</span> <span class="n">par</span><span class="p">[:</span><span class="mi">4</span><span class="p">]</span>
@@ -8388,47 +8391,29 @@ clinic-specific slopes, range: -0.51 to -0.078
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>program : OR = 1.527 , se(log) = 0.1351 , cluster-robust se = 0.2575
-base_c : OR = 0.325 , se(log) = 0.0726 , cluster-robust se = 0.0819
-age10 : OR = 1.169 , se(log) = 0.0638 , cluster-robust se = 0.0677
-GEE program : OR = 1.356 , se(log) = 0.2531 , CI [0.825 2.226] , p = 0.2294
-GEE base_c : OR = 0.326 , se(log) = 0.0784 , CI [0.28  0.381] , p = 0.0
-GEE age10 : OR = 1.218 , se(log) = 0.0598 , CI [1.084 1.37 ] , p = 0.001
-working correlation: 0.0535
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>GLMM: log-likelihood = -659.792 , sd of the random intercept = 0.638
-GLMM Intercept : b = -1.36 , OR = 0.257
-GLMM program : b = 0.463 , OR = 1.589
-GLMM base_c : b = -1.213 , OR = 0.297
-GLMM age10 : b = 0.214 , OR = 1.239
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>standard errors (intercept, program, base_c, age10, log sd): [0.1991 0.2784 0.0786 0.0689 0.1955]
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>LR for no random effect = 39.44 , p = 1.6878323510537076e-10
-predicted ratio: 0.936 , ratio of the ordinary logistic to the conditional coefficient, base_c, age10, program: 0.925 0.729 0.914 , GEE exchangeable: 0.923 0.657
-latent-scale ICC: 0.1101
+<pre>program : OR = 1.503 , se(log) = 0.1354 , cluster-robust se = 0.2606
+base_c : OR = 0.322 , se(log) = 0.073 , cluster-robust se = 0.0828
+age10 : OR = 1.168 , se(log) = 0.064 , cluster-robust se = 0.0692
+GEE program : OR = 1.321 , se(log) = 0.2566 , CI [0.799 2.185] , p = 0.2773
+GEE base_c : OR = 0.324 , se(log) = 0.0796 , CI [0.277 0.378] , p = 0.0
+GEE age10 : OR = 1.219 , se(log) = 0.0613 , CI [1.081 1.375] , p = 0.0012
+working correlation: 0.0555
+GLMM: log-likelihood = -655.583 , sd of the random intercept = 0.661
+GLMM Intercept : b = -1.367 , OR = 0.255
+GLMM program : b = 0.433 , OR = 1.542
+GLMM base_c : b = -1.227 , OR = 0.293
+GLMM age10 : b = 0.215 , OR = 1.24
+standard errors (intercept, program, base_c, age10, log sd): [0.2047 0.2863 0.0793 0.0692 0.1947]
+LR for no random effect = 41.42 , p = 6.147579427948674e-11
+predicted ratio: 0.932 , ratio of the ordinary logistic to the conditional coefficient, base_c, age10, program: 0.923 0.72 0.941 , GEE exchangeable: 0.92 0.644
+latent-scale ICC: 0.1174
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bb9367a6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d4049143">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8438,7 +8423,7 @@ latent-scale ICC: 0.1101
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2220701d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=65c6d391">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8509,7 +8494,7 @@ floor of clinics per arm when the clinic size grows: 20.32
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=085d2f79">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=55c79f4d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8519,7 +8504,7 @@ floor of clinics per arm when the clinic size grows: 20.32
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7388a0ed">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=30370dfa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8560,7 +8545,7 @@ mixed model: within and between coefficients of age: -0.092 0.489
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09f07cb4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e4f31368">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8570,7 +8555,7 @@ mixed model: within and between coefficients of age: -0.092 0.489
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8cf47210">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=61172443">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8611,7 +8596,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dc2eb5d1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c68ff7d0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8622,7 +8607,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8d74a72b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=54c2647e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8633,7 +8618,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fcb705fb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=00c3bdbc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8643,7 +8628,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e6485385">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=414ed063">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8672,7 +8657,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6ed97a82">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=000dda53">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8683,17 +8668,17 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f894e7e4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c9678182">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>$SSB=198.54$, $SSW=1{,}614.51$, $MSB=6.846$ (29 df), $MSW=1.141$ (1,415 df), $n_0=47.89$, $\hat\rho=(6.846-1.141)/(6.846+46.89\times1.141)=0.0945$, $F=6.00$ ($p&lt;0.001$); 95% confidence interval for $\rho$ from the $F$ distribution 0.055 to 0.171. The null REML model gives $\hat\tau^2=0.1289$, $\hat\sigma^2=1.1417$, $\rho=0.1014$. For the binary outcome, 0.0405.</p>
+<p>$SSB=198.54$, $SSW=1{,}614.51$, $MSB=6.846$ (29 df), $MSW=1.141$ (1,415 df), $n_0=47.89$, $\hat\rho=(6.846-1.141)/(6.846+46.89\times1.141)=0.0945$, $F=6.00$ ($p&lt;0.001$); 95% confidence interval for $\rho$ from the $F$ distribution 0.055 to 0.171. The null REML model gives $\hat\tau^2=0.1289$, $\hat\sigma^2=1.1417$, $\rho=0.1014$. For the binary outcome, 0.0423.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a66ebe7f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=77b0b22a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8722,7 +8707,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=89d05e6f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e38fd444">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8733,7 +8718,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4e5ffd07">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9c455e1c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8743,7 +8728,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=65aeed94">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=df61b506">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8772,7 +8757,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=30312c96">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=68ecc8c0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8783,17 +8768,17 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dc8e4139">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=594a209d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Naive: coefficient $-0.280$, standard error 0.0586, 95% confidence interval $-0.395$ to $-0.165$, $p&lt;0.001$. Cluster-robust: standard error 0.1332 (ratio 2.28), interval $-0.541$ to $-0.019$, $p=0.036$.</p>
+<p>Naive: coefficient $-0.280$, standard error 0.0586, 95% confidence interval $-0.395$ to $-0.165$, $p&lt;0.001$. Cluster-robust: standard error 0.1332 (ratio 2.27), interval $-0.541$ to $-0.019$, $p=0.036$.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=40fa2ef6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a2e9d26b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8822,7 +8807,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=655c1871">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3b4ad2ba">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8833,7 +8818,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=46d8c827">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9dddd71d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8843,7 +8828,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a9f03584">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a30b6364">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8872,7 +8857,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=70431959">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=be5f170c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8883,7 +8868,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f026cc62">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=45bd925d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8893,7 +8878,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a4bcb07d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7bc06224">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8922,7 +8907,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9bc69259">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5c2a0f80">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8933,7 +8918,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c530c936">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6d30bc91">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8943,7 +8928,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=71fb5d30">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=66990e27">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8972,7 +8957,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=27cec8ba">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dfb35240">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8983,17 +8968,17 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=19d5834b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e252c922">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>With $\hat\mu\pm1.96 \hat\sigma/\sqrt{n_j}$ ($\hat\sigma=1.069$ from the null model): 10 of 30 clinics outside (7 outside the 99.8% limits, with $z=3.09$); with $\hat\mu\pm1.96\sqrt{\hat\sigma^2/n_j+\hat\tau^2}$: 2 of 30.</p>
+<p>With $\hat\mu\pm1.96\,\hat\sigma/\sqrt{n_j}$ ($\hat\sigma=1.069$ from the null model): 10 of 30 clinics outside (7 outside the 99.8% limits, with $z=3.09$); with $\hat\mu\pm1.96\sqrt{\hat\sigma^2/n_j+\hat\tau^2}$: 2 of 30.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=35720250">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f3f17453">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9022,7 +9007,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=47a21d24">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d9a4576a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9033,7 +9018,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=791b7a06">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca0c2e0c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9043,7 +9028,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=11dce8cb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0f524a0c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9072,7 +9057,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9fb8b3b6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=24b60966">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9083,17 +9068,17 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ae446487">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=397f0511">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Random slope for baseline HbA1c (ML): log-likelihood $-2063.44$ against $-2068.03$; statistic 9.18; $p=0.0102$ ($\chi^2_2$) and 0.0063 (mixture of $\chi^2_1$ and $\chi^2_2$). Covariance of the random effects: intercept variance about 0.111, slope variance 0.0171 (standard deviation 0.131), covariance $-0.0083$ (correlation $-0.19$); $\hat\sigma^2=0.9665$. Fixed slope $-0.340$ (0.034); program $-0.275$ (0.134). Clinic-specific slopes from $-0.510$ to $-0.078$.</p>
+<p>Random slope for baseline HbA1c (ML): log-likelihood $-2063.44$ against $-2068.03$; statistic 9.18; $p=0.010$ ($\chi^2_2$) and 0.0063 (mixture of $\chi^2_1$ and $\chi^2_2$). Covariance of the random effects: intercept variance about 0.111, slope variance 0.0170 (standard deviation 0.131), covariance $-0.0082$ (correlation $-0.19$); $\hat\sigma^2=0.9666$. Fixed slope $-0.340$ (0.034); program $-0.275$ (0.134). Clinic-specific slopes from $-0.510$ to $-0.078$.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d214671a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=87d40831">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9122,7 +9107,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ebad36be">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=323d9844">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9133,17 +9118,17 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=21480bc2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=acc27295">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Logistic, controlled: program OR 1.527 (standard error of the log odds ratio 0.135; cluster-robust 0.258; robust 95% confidence interval 0.92 to 2.53), baseline HbA1c 0.325, age 1.169 per 10 years. GEE with exchangeable correlation (0.0535): program 1.356 (0.825 to 2.226; $p=0.23$), baseline 0.326, age 1.218 ($p&lt;0.001$). GEE with independence reproduces the logistic coefficients.</p>
+<p>Logistic, controlled: program OR 1.503 (standard error of the log odds ratio 0.135; cluster-robust 0.261; robust 95% confidence interval 0.90 to 2.50), baseline HbA1c 0.322, age 1.168 per 10 years. GEE with exchangeable correlation (0.0555): program 1.321 (0.799 to 2.185; $p=0.28$), baseline 0.324, age 1.219 ($p=0.0012$). GEE with independence reproduces the logistic coefficients.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a6897957">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9ad10e38">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9165,14 +9150,14 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[0.282 1.527 0.325 1.169] [0.312 1.356 0.326 1.218] 0.0535
+<pre>[0.281 1.503 0.322 1.168] [0.311 1.321 0.324 1.219] 0.0555
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c3a22255">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=30fd17df">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9183,17 +9168,17 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f8755b24">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f0ab76ac">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Random-intercept logistic model (ML, 25-point Gauss-Hermite quadrature), log-likelihood $-659.79$, standard deviation of the clinic intercept 0.638 (variance 0.407); conditional odds ratios: program 1.589 (standard error of the log odds ratio 0.278), baseline HbA1c 0.297 (0.079), age 1.239 (0.069); the intercept is $-1.360$ on the log-odds scale (0.199). Likelihood ratio against no random effect 39.44, $p&lt;0.001$. Latent-scale intraclass correlation 0.110.</p>
+<p>Random-intercept logistic model (ML, 80-point Gauss-Hermite quadrature), log-likelihood $-655.58$, standard deviation of the clinic intercept 0.661 (variance 0.438); conditional odds ratios: program 1.542 (standard error of the log odds ratio 0.286), baseline HbA1c 0.293 (0.079), age 1.240 (0.069); the intercept is $-1.367$ on the log-odds scale (0.205). Likelihood ratio against no random effect 41.42, $p&lt;0.001$. Latent-scale intraclass correlation 0.117.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e8ddf9d9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c37fed31">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9215,14 +9200,14 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>[-1.36   0.463 -1.213  0.214] 0.638 -659.792
+<pre>[-1.367  0.433 -1.227  0.215] 0.661 -655.583
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4157f695">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1b29057e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9233,7 +9218,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6bfb135c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6a52d0af">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9243,7 +9228,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f0045846">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=05c872b4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9272,7 +9257,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7857b334">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e09dc2f0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9283,7 +9268,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3246be2a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=67bed6d8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9293,7 +9278,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c2c2c08b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ae814179">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9328,7 +9313,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2a2d516a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=efddc75e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9339,7 +9324,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=78f84dd2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a516c4eb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9349,7 +9334,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=81d471a6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=855772d1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9378,7 +9363,7 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=153c0380">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3257b51a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9389,17 +9374,17 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5853c65b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e039a08b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>$c^2=(16\sqrt3/15\pi)^2=0.3458$; predicted ratio $1/\sqrt{1+0.3458\times0.638^2}=0.936$. For baseline HbA1c, the ordinary logistic coefficient divided by the conditional one is $-1.123/-1.213=0.925$ (the odds ratios are 0.325 and 0.297); with the exchangeable GEE, 0.923. For age the ratio is 0.73 and for the program 0.91 (0.66 with the GEE), so the approximation is only checked for baseline HbA1c.</p>
+<p>$c^2=(16\sqrt3/15\pi)^2=0.3458$; predicted ratio $1/\sqrt{1+0.3458\times0.661^2}=0.932$. For baseline HbA1c, the ordinary logistic coefficient divided by the conditional one is $-1.132/-1.227=0.923$ (the odds ratios are 0.322 and 0.293); with the exchangeable GEE, 0.920. For age the ratio is 0.72 and for the program 0.94 (0.64 with the GEE), so the approximation is only checked for baseline HbA1c.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b1883105">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=31a26aa0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9421,14 +9406,14 @@ random intercept, t on 28 df :  -0.279 ( -0.559 to 0.002 )
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>0.936 0.925
+<pre>0.932 0.923
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=833f2e6b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca7fc5e5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
