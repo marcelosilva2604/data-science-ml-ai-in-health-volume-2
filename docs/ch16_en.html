@@ -7803,7 +7803,7 @@ a.anchor-link {
 </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Chapter 16. Propensity Scores and Difference-in-Differences</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4930af25">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a7a2c098">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7820,7 +7820,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a86894bd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=097c06bf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7830,7 +7830,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f1f92151">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=16ef5d01">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7900,17 +7900,17 @@ true average effect, in the enrolled, in the not enrolled: -0.5433 -0.5872 -0.48
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20b036c5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ac9b8ff7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="16.2-The-crude-comparison-fails;-the-propensity-score">16.2 The crude comparison fails; the propensity score<a class="anchor-link" href="#16.2-The-crude-comparison-fails;-the-propensity-score">¶</a></h3><p><em>Why does the comparison of enrolled and not enrolled not give the effect?</em></p>
+<h3 id="16.2-Why-the-crude-comparison-fails,-and-the-propensity-score">16.2 Why the crude comparison fails, and the propensity score<a class="anchor-link" href="#16.2-Why-the-crude-comparison-fails,-and-the-propensity-score">¶</a></h3><p><em>Why does the comparison of enrolled and not enrolled not give the effect?</em></p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a7a0fdf4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f5b12bcf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7918,7 +7918,7 @@ true average effect, in the enrolled, in the not enrolled: -0.5433 -0.5872 -0.48
 <div class="jp-InputPrompt jp-InputArea-prompt">In [2]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Table 1: means and standardized mean differences</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Table 16.2: means and standardized mean differences</span>
 <span class="n">ones</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">n</span><span class="p">)</span>
 <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cov</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="n">c</span><span class="p">,</span> <span class="s2">": not enrolled"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">0</span><span class="p">][</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">", enrolled"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"program"</span><span class="p">]</span> <span class="o">==</span> <span class="mi">1</span><span class="p">][</span><span class="n">c</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">2</span><span class="p">),</span> <span class="s2">", SMD"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">smd</span><span class="p">(</span><span class="n">d</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">ones</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
@@ -7976,7 +7976,7 @@ differences by fifth; average: [-0.326 -0.527 -0.6   -0.555 -0.499] -0.502
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c31162ae">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=01bab962">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7986,7 +7986,7 @@ differences by fifth; average: [-0.326 -0.527 -0.6   -0.555 -0.499] -0.502
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=83c1d0ed">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2730f19b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8066,24 +8066,12 @@ differences by fifth; average: [-0.326 -0.527 -0.6   -0.555 -0.499] -0.502
 <pre>pairs, enrolled unmatched; effect; true effect in the matched enrolled; true effect in all the enrolled: 1731 1047 -0.537 -0.512 -0.587
 SMD before: {'age': np.float64(-0.086), 'female': np.float64(0.01), 'duration': np.float64(0.31), 'bmi': np.float64(0.156), 'insured': np.float64(0.12), 'hba1c0': np.float64(0.747)} 
 SMD after: {'age': np.float64(-0.014), 'female': np.float64(0.005), 'duration': np.float64(-0.005), 'bmi': np.float64(0.016), 'insured': np.float64(0.011), 'hba1c0': np.float64(0.009)}
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>bootstrap se, 95% percentile interval: 0.031 [-0.599 -0.48 ]
+bootstrap se, 95% percentile interval: 0.031 [-0.599 -0.48 ]
 caliper 0.05 : pairs 1707 , estimate -0.552 , true in matched -0.511 , largest SMD 0.024
 caliper 0.1 : pairs 1714 , estimate -0.547 , true in matched -0.511 , largest SMD 0.018
 caliper 0.2 : pairs 1731 , estimate -0.537 , true in matched -0.512 , largest SMD 0.016
 caliper 0.5 : pairs 1815 , estimate -0.522 , true in matched -0.516 , largest SMD 0.075
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>caliper 100 : pairs 2222 , estimate -0.207 , true in matched -0.588 , largest SMD 0.753
+caliper 100 : pairs 2222 , estimate -0.207 , true in matched -0.588 , largest SMD 0.753
 with replacement: pairs, distinct controls, estimate, true in matched: 2658 1171 -0.567 -0.568
 </pre>
 </div>
@@ -8091,7 +8079,7 @@ with replacement: pairs, distinct controls, estimate, true in matched: 2658 1171
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=51815417">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=42332941">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8101,7 +8089,7 @@ with replacement: pairs, distinct controls, estimate, true in matched: 2658 1171
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bb8bd246">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fe3fa471">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8173,13 +8161,7 @@ effective sample size, enrolled, not enrolled: 2439 1734
 SMD after weighting: {'age': np.float64(-0.021), 'female': np.float64(0.011), 'duration': np.float64(0.008), 'bmi': np.float64(-0.002), 'insured': np.float64(-0.003), 'hba1c0': np.float64(0.061)}
 truncated: -0.5
 effect in the enrolled by weighting: -0.521
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>average effect: bootstrap se, interval: 0.028 [-0.564 -0.464] ; in the enrolled: 0.03 [-0.574 -0.459]
+average effect: bootstrap se, interval: 0.028 [-0.564 -0.464] ; in the enrolled: 0.03 [-0.574 -0.459]
 squares : average effect -0.514 , largest SMD 0.058
 age only : average effect -0.204 , largest SMD 0.746
 </pre>
@@ -8188,7 +8170,7 @@ age only : average effect -0.204 , largest SMD 0.746
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=023ff4e2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=98afc1f1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8198,7 +8180,7 @@ age only : average effect -0.204 , largest SMD 0.746
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1cc1bc98">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bc669a62">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8243,20 +8225,14 @@ age only : average effect -0.204 , largest SMD 0.746
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>AIPW average effect; error against the truth: -0.545 -0.001
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>bootstrap se, interval: 0.029 [-0.606 -0.488]
+bootstrap se, interval: 0.029 [-0.606 -0.488]
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=83e3f8de">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6a6541fc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8266,7 +8242,7 @@ age only : average effect -0.204 , largest SMD 0.746
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a770d4ca">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3060ef5b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8327,20 +8303,14 @@ restricted: patients, effect by weighting, true average effect in the subset: 49
 ( 8 , 9.5 ] : n 3463 , enrolled 1880 , weighted -0.571 , true -0.522
 ( 9.5 , 20 ] : n 782 , enrolled 652 , weighted -0.504 , true -0.799
 effect with the clinic in the score: -0.508 ; share enrolled by clinic, min, max: 0.376 0.728
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>clinic bootstrap se, interval: 0.03 [-0.573 -0.45 ]
+clinic bootstrap se, interval: 0.03 [-0.573 -0.45 ]
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=14afb982">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ae51e482">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8350,7 +8320,7 @@ effect with the clinic in the score: -0.508 ; share enrolled by clinic, min, max
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d2e2d8bc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=894f71a8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8395,7 +8365,7 @@ effect with the clinic in the score: -0.508 ; share enrolled by clinic, min, max
 <span class="c1"># 4. Pre-period slope and the placebo (fake start in month 7, months 1-12)</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">pre_slope</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
     <span class="n">pr</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">12</span><span class="p">]</span>
-    <span class="n">sl</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"mean_hba1c ~ treated_clinic * month + C(clinic)"</span><span class="p">,</span> <span class="n">pr</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">cov_type</span><span class="o">=</span><span class="s2">"cluster"</span><span class="p">,</span> <span class="n">cov_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"groups"</span><span class="p">:</span> <span class="n">pr</span><span class="p">[</span><span class="s2">"clinic"</span><span class="p">]})</span>
+    <span class="n">sl</span> <span class="o">=</span> <span class="n">smf</span><span class="o">.</span><span class="n">ols</span><span class="p">(</span><span class="s2">"mean_hba1c ~ month + treated_clinic:month + C(clinic)"</span><span class="p">,</span> <span class="n">pr</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">cov_type</span><span class="o">=</span><span class="s2">"cluster"</span><span class="p">,</span> <span class="n">cov_kwds</span><span class="o">=</span><span class="p">{</span><span class="s2">"groups"</span><span class="p">:</span> <span class="n">pr</span><span class="p">[</span><span class="s2">"clinic"</span><span class="p">]})</span>
     <span class="k">return</span> <span class="n">sl</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"treated_clinic:month"</span><span class="p">],</span> <span class="n">sl</span><span class="o">.</span><span class="n">bse</span><span class="p">[</span><span class="s2">"treated_clinic:month"</span><span class="p">]</span>
 <span class="k">def</span><span class="w"> </span><span class="nf">placebo</span><span class="p">(</span><span class="n">data</span><span class="p">):</span>
     <span class="n">pl</span> <span class="o">=</span> <span class="n">data</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s2">"month"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">12</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
@@ -8434,35 +8404,72 @@ event study pre-period coefficients; joint p: [np.float64(0.108), np.float64(0.1
 </pre>
 </div>
 </div>
+</div>
+</div>
+</div>
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca87c435">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
+</div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
+<h3 id="16.8-Choosing-between-the-designs">16.8 Choosing between the designs<a class="anchor-link" href="#16.8-Choosing-between-the-designs">¶</a></h3><p><em>Why not simply compare the change in the HbA1c of the enrolled with that of the others?</em></p>
+</div>
+</div>
+</div>
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=95c63cb0">
+<div class="jp-Cell-inputWrapper" tabindex="0">
+<div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
+</div>
+<div class="jp-InputArea jp-Cell-inputArea">
+<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
+<div class="cm-editor cm-s-jupyter">
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Change from baseline, enrolled and not enrolled, and the true effect in the enrolled</span>
+<span class="n">chg</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"hba1c12"</span><span class="p">]</span> <span class="o">-</span> <span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">]</span>
+<span class="n">patient_did</span> <span class="o">=</span> <span class="n">chg</span><span class="p">[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">chg</span><span class="p">[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"change in the enrolled and in the not enrolled:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">chg</span><span class="p">[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">chg</span><span class="p">[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"; difference:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">patient_did</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"true effect in the enrolled:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect</span><span class="p">[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="c1"># 2. What the enrolled would have changed without the program: the trends are not parallel</span>
+<span class="n">chg0</span> <span class="o">=</span> <span class="n">truth</span><span class="p">[</span><span class="s2">"hba1c12_if_untreated"</span><span class="p">]</span> <span class="o">-</span> <span class="n">d</span><span class="p">[</span><span class="s2">"hba1c0"</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"counterfactual change, enrolled minus not enrolled:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">chg0</span><span class="p">[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">chg0</span><span class="p">[</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</div>
+<div class="jp-Cell-outputWrapper">
+<div class="jp-Collapser jp-OutputCollapser jp-Cell-outputCollapser">
+</div>
+<div class="jp-OutputArea jp-Cell-outputArea">
 <div class="jp-OutputArea-child">
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_99917/1091196990.py:38: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  sl = smf.ols("mean_hba1c ~ treated_clinic * month + C(clinic)", pr).fit(cov_type="cluster", cov_kwds={"groups": pr["clinic"]})
-/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_99917/1091196990.py:38: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  sl = smf.ols("mean_hba1c ~ treated_clinic * month + C(clinic)", pr).fit(cov_type="cluster", cov_kwds={"groups": pr["clinic"]})
+<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
+<pre>change in the enrolled and in the not enrolled: -0.937 -0.18 ; difference: -0.758
+true effect in the enrolled: -0.587
+counterfactual change, enrolled minus not enrolled: -0.17
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b45705c4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=841246c7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="16.9-Reporting">16.9 Reporting<a class="anchor-link" href="#16.9-Reporting">¶</a></h3><p><em>What must the report state?</em></p>
+<h3 id="16.9-Reporting-and-what-the-committee-can-conclude">16.9 Reporting and what the committee can conclude<a class="anchor-link" href="#16.9-Reporting-and-what-the-committee-can-conclude">¶</a></h3><p><em>What must the report state?</em></p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=05a64101">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=168ac058">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [8]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. The table of estimates of the report (percentage points)</span>
@@ -8497,7 +8504,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=22e444bc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=477130a5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8508,7 +8515,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=85a7c5a9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f0d80da9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8519,22 +8526,22 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=87316b6f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=20655cbf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>2,778 enrolled (55.6%) of 5,000. Means, not enrolled and enrolled (SMD): age 58.8 and 57.9 ($-0.086$); female 0.56 and 0.56 ($+0.010$); duration 8.1 and 9.7 ($+0.310$); BMI 30.5 and 31.3 ($+0.156$); insured 0.62 and 0.67 ($+0.120$); baseline HbA1c 8.49 and 9.04 ($+0.747$).</p>
+<p>2,778 enrolled (55.6%) of 5,000. Means, not enrolled and enrolled (SMD): age 58.8 and 57.9 ($-0.086$); female 0.56 and 0.56 ($+0.010$); duration 8.1 and 9.7 ($+0.310$); BMI 30.5 and 31.2 ($+0.156$); insured 0.62 and 0.67 ($+0.120$); baseline HbA1c 8.49 and 9.04 ($+0.747$).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=31538509">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2a3c477b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [9]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Enrolled and SMD of each covariate (cell of Section 16.2)</span>
@@ -8558,7 +8565,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b666f5dc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca14c2fc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8569,7 +8576,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=62ed4264">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dc45b7e9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8579,12 +8586,12 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fbdb7e8e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e0b21013">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [10]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Crude difference, interval, change from baseline</span>
@@ -8608,7 +8615,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=afc831a0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9d1a19cc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8619,7 +8626,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=82d01d0c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=96b3fff0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8629,12 +8636,12 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d389993d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b0e14e08">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. True effects and means if all or none enrolled</span>
@@ -8658,7 +8665,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=acc20309">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=18e6befc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8669,7 +8676,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=41aac9e4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b07d34a3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8679,12 +8686,12 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=94049f79">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=72d094ae">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [12]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Coefficient of the program and error against the truth</span>
@@ -8708,7 +8715,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f901fda5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ebb4c5ad">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8719,22 +8726,22 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4de25e06">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=80f32b5f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Coefficients: intercept $-10.152$, age $-0.008$, female $-0.002$, duration 0.027, BMI 0.035, insured 0.302, baseline HbA1c 1.066; area under the curve 0.713; score range 0.168 to 0.996 (enrolled) and 0.150 to 0.916 (not enrolled); 154 enrolled above 0.916 (76 above 0.95; 3 patients above 0.99).</p>
+<p>Coefficients: intercept $-10.152$, age $-0.008$, female $-0.002$, duration 0.027, BMI 0.035, insured 0.302, baseline HbA1c 1.066; area under the curve 0.713; score range 0.168 to 0.996 (enrolled) and 0.150 to 0.916 (not enrolled); 154 enrolled above the highest control score, about 0.916 (76 above 0.95; 3 patients above 0.99).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=24ac701a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9b97a8a3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [13]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Coefficients, AUC, range, enrolled above the maximum of the not enrolled</span>
@@ -8758,7 +8765,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c550763b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6eae9bca">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8769,7 +8776,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4b884a30">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5cf852c4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8779,12 +8786,12 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0994be23">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0bb98bc3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [14]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Differences by fifth and the average</span>
@@ -8808,7 +8815,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d52430ff">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0d445b0b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8819,7 +8826,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=99ad856f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5cc997cd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8829,12 +8836,12 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b0820c01">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=854b4d6e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [15]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Pairs, effect, largest SMD after matching</span>
@@ -8858,7 +8865,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=63b9af62">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8f536bae">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8869,7 +8876,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=eb3e6bc3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cf465e94">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8879,12 +8886,12 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=027ebc5f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b62c9051">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [16]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Bootstrap se and interval (100 samples)</span>
@@ -8908,7 +8915,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f2de550c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7eb8c34b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8919,7 +8926,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=49262686">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=62272f0e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8929,12 +8936,12 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eca85dc3">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=30484025">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [17]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Weighted effect, weight range, effective sample sizes</span>
@@ -8958,7 +8965,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=305020f4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b86be87e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8969,7 +8976,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=293d508a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6fc2be51">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8979,12 +8986,12 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5722cd9b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cc923dbd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [18]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. SMD after weighting and the truncated effect</span>
@@ -9008,7 +9015,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=29741b2a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=96f71876">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9019,7 +9026,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b61bf17b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1255df5d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9029,12 +9036,12 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=adafe498">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a7ff96d3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [19]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Effect in the enrolled by weighting and its bootstrap</span>
@@ -9058,7 +9065,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1054608d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7fe847eb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9069,22 +9076,22 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=204c9c9e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e94c542a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Score with age only: average effect $-0.204$; the largest standardized difference stays at 0.746 (no balance gain); with squares of baseline HbA1c and duration added to the correct score the result is $-0.514$ (largest difference 0.058).</p>
+<p>Score with age only: average effect $-0.204$; the largest standardized difference stays at 0.746 (no balance gain); with squares of baseline HbA1c and duration added to the six-covariate score the result is $-0.514$ (largest difference 0.058).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e1e12717">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=79ca1de6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [20]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Weighting with a score from age only (cell of Section 16.4)</span>
@@ -9111,7 +9118,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9e1ecd86">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=54edc9d7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9122,7 +9129,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9bef0011">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0af102b3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9132,12 +9139,12 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d6da4711">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9e80fa58">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [21]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. AIPW and its bootstrap</span>
@@ -9161,7 +9168,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f98cb694">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9adc8554">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9172,7 +9179,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4b577e82">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0fee0373">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9182,12 +9189,12 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=07262cd4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c282c257">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [22]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Restricted effect and truth in the subset</span>
@@ -9217,7 +9224,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fb438601">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b7dbf517">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9228,7 +9235,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=31d4ada3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b2601026">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9238,12 +9245,12 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2a141273">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8a366e93">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [23]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Group means, difference-in-differences, and the two wrong comparisons</span>
@@ -9267,7 +9274,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=28bd3ab2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4a1cc9e6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9278,7 +9285,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7ffe9213">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=010ff02a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9288,12 +9295,12 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ca391814">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3bb9f8dd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [24]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Estimate, joint test, placebo</span>
@@ -9314,18 +9321,10 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </pre>
 </div>
 </div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_99917/1091196990.py:38: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  sl = smf.ols("mean_hba1c ~ treated_clinic * month + C(clinic)", pr).fit(cov_type="cluster", cov_kwds={"groups": pr["clinic"]})
-</pre>
 </div>
 </div>
 </div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=77c31c0e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=122f5e15">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9336,7 +9335,7 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a3c9fe84">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5ebe3ace">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9346,12 +9345,12 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=441a4a88">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9861bf76">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea">
-<div class="jp-InputPrompt jp-InputArea-prompt">In [25]:</div>
+<div class="jp-InputPrompt jp-InputArea-prompt">In [26]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Estimate, bias, joint test, placebo in the trend file</span>
@@ -9372,18 +9371,10 @@ true: average, in the enrolled, clinic program: -0.543 -0.587 -0.35
 </pre>
 </div>
 </div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_99917/1091196990.py:38: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  sl = smf.ols("mean_hba1c ~ treated_clinic * month + C(clinic)", pr).fit(cov_type="cluster", cov_kwds={"groups": pr["clinic"]})
-</pre>
 </div>
 </div>
 </div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=51f8df8d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=023a1c13">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
