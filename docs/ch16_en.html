@@ -7803,7 +7803,7 @@ a.anchor-link {
 </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Chapter 16. Propensity Scores and Difference-in-Differences</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=07df73ad">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ed5a2c26">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7820,7 +7820,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b9eab791">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=65d3151b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7830,7 +7830,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ab8b4975">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=74f442f1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7900,7 +7900,7 @@ true average effect, in the enrolled, in the not enrolled: 79.033 88.4231 68.860
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c623fbdb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fdf08342">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7910,7 +7910,7 @@ true average effect, in the enrolled, in the not enrolled: 79.033 88.4231 68.860
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cb939a85">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ea149c87">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7937,8 +7937,10 @@ true average effect, in the enrolled, in the not enrolled: 79.033 88.4231 68.860
 <span class="nb">print</span><span class="p">(</span><span class="s2">"coefficients:"</span><span class="p">,</span> <span class="n">ps_model</span><span class="o">.</span><span class="n">params</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">to_dict</span><span class="p">(),</span> <span class="s2">"; AUC"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">roc_auc_score</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"score range, enrolled and not enrolled:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">][</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">][</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">][</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">][</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
 <span class="n">top</span> <span class="o">=</span> <span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">][</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">()</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"enrolled above the maximum of the not enrolled; above 0.95; patients above 0.99:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(((</span><span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">top</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">int</span><span class="p">(((</span><span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.95</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">int</span><span class="p">((</span><span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.99</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"enrolled above the maximum of the not enrolled; above 0.95; women above 0.99:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(((</span><span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">top</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">int</span><span class="p">(((</span><span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.95</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">int</span><span class="p">((</span><span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span> <span class="o">&gt;</span> <span class="mf">0.99</span><span class="p">)</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"not enrolled below the minimum of the enrolled:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(((</span><span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">][</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
 <span class="n">q</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">qcut</span><span class="p">(</span><span class="n">dp</span><span class="p">[</span><span class="s2">"ps"</span><span class="p">],</span> <span class="mi">5</span><span class="p">,</span> <span class="n">labels</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"highest fifth: enrolled, not enrolled:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(((</span><span class="n">q</span> <span class="o">==</span> <span class="mi">4</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">1</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">int</span><span class="p">(((</span><span class="n">q</span> <span class="o">==</span> <span class="mi">4</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">a</span> <span class="o">==</span> <span class="mi">0</span><span class="p">))</span><span class="o">.</span><span class="n">sum</span><span class="p">()))</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"enrolled share by fifth:"</span><span class="p">,</span> <span class="n">dp</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">q</span><span class="p">)[</span><span class="s2">"program"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">(),</span> <span class="s2">"; mean age:"</span><span class="p">,</span> <span class="n">dp</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">q</span><span class="p">)[</span><span class="s2">"age"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
 <span class="n">diffs</span> <span class="o">=</span> <span class="p">[]</span>
 <span class="k">for</span> <span class="n">k</span><span class="p">,</span> <span class="n">g</span> <span class="ow">in</span> <span class="n">dp</span><span class="o">.</span><span class="n">groupby</span><span class="p">(</span><span class="n">q</span><span class="p">):</span>
@@ -7970,7 +7972,9 @@ error against the true average effect: -42.58
 regression adjustment: coefficient, se: 81.924 13.606
 coefficients: {'Intercept': 3.178, 'age': -0.132, 'smoker': 0.781, 'hypertension': 0.566, 'bmi': 0.033, 'first_visit': -0.065, 'insured': 0.409} ; AUC 0.722
 score range, enrolled and not enrolled: 0.119 0.954 0.038 0.929
-enrolled above the maximum of the not enrolled; above 0.95; patients above 0.99: 11 2 0
+enrolled above the maximum of the not enrolled; above 0.95; women above 0.99: 11 2 0
+not enrolled below the minimum of the enrolled: 39
+highest fifth: enrolled, not enrolled: 786 214
 enrolled share by fifth: [0.253, 0.396, 0.521, 0.644, 0.786] ; mean age: [34.5, 29.8, 27.1, 24.4, 20.2]
 differences by fifth; average: [ 15.549 106.876  59.892  93.394  88.806] 72.903
 odds ratios: {'Intercept': 24.0, 'age': 0.88, 'smoker': 2.18, 'hypertension': 1.76, 'bmi': 1.03, 'first_visit': 0.94, 'insured': 1.5}
@@ -7980,7 +7984,7 @@ odds ratios: {'Intercept': 24.0, 'age': 0.88, 'smoker': 2.18, 'hypertension': 1.
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c6af8534">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8cd3da6d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7990,7 +7994,7 @@ odds ratios: {'Intercept': 24.0, 'age': 0.88, 'smoker': 2.18, 'hypertension': 1.
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=865b7e7d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c8a12ee4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8055,6 +8059,8 @@ odds ratios: {'Intercept': 24.0, 'age': 0.88, 'smoker': 2.18, 'hypertension': 1.
         <span class="n">ti</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">treated</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">i</span><span class="p">])</span>
         <span class="n">ci</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">controls</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="n">j</span><span class="p">])</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"with replacement: pairs, distinct controls, estimate, true in matched:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">ti</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="nb">set</span><span class="p">(</span><span class="n">ci</span><span class="p">)),</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ti</span><span class="p">,</span> <span class="s2">"birth_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span> <span class="o">-</span> <span class="n">d</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ci</span><span class="p">,</span> <span class="s2">"birth_weight"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">effect</span><span class="p">[</span><span class="n">ti</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">mm_r</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">([</span><span class="n">dp</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ti</span><span class="p">],</span> <span class="n">dp</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">ci</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"with replacement: enrolled with no control within the caliper; largest SMD:"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">treated</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">ti</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">smd</span><span class="p">(</span><span class="n">mm_r</span><span class="p">,</span> <span class="n">c</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="nb">len</span><span class="p">(</span><span class="n">mm_r</span><span class="p">))))</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cov</span><span class="p">),</span> <span class="mi">3</span><span class="p">))</span>
 
 <span class="c1"># 5. Other random orders of matching, and the true effect in the enrolled left out</span>
 <span class="n">orders</span> <span class="o">=</span> <span class="p">[]</span>
@@ -8086,6 +8092,7 @@ caliper 0.2 : pairs 1703 , estimate 83.978 , true in matched 78.18 , largest SMD
 caliper 0.5 : pairs 1767 , estimate 77.621 , true in matched 78.959 , largest SMD 0.045
 caliper 100 : pairs 2400 , estimate 35.529 , true in matched 88.35 , largest SMD 0.697
 with replacement: pairs, distinct controls, estimate, true in matched: 2594 1147 84.036 88.304
+with replacement: enrolled with no control within the caliper; largest SMD: 6 0.053
 ten other orders (pairs, estimate): [(1704, np.float64(87.7)), (1705, np.float64(85.7)), (1700, np.float64(86.5)), (1701, np.float64(87.6)), (1705, np.float64(80.9)), (1708, np.float64(87.1)), (1700, np.float64(84.1)), (1704, np.float64(75.9)), (1705, np.float64(86.0)), (1701, np.float64(71.1))]
 true effect in the enrolled left out: 107.87
 </pre>
@@ -8094,7 +8101,7 @@ true effect in the enrolled left out: 107.87
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2c4eb1d8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dacb8b16">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8104,7 +8111,7 @@ true effect in the enrolled left out: 107.87
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d84a6f0b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d6376f65">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8191,7 +8198,7 @@ SMD after the weights for the enrolled: {'age': np.float64(-0.018), 'smoker': np
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d1af508d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2eaad03d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8201,7 +8208,7 @@ SMD after the weights for the enrolled: {'age': np.float64(-0.018), 'smoker': np
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2912cdae">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a9a61c14">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8266,7 +8273,7 @@ six and six; BMI-only score and six; six and BMI-only outcome; both BMI only: 82
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6e6f1970">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=72ea3f0a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8276,7 +8283,7 @@ six and six; BMI-only score and six; six and BMI-only outcome; both BMI only: 82
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fcb82334">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=49deecd2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8352,17 +8359,17 @@ intraclass correlation of the birth weight: -0.0003
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d27d53bb">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b3dd7e28">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="16.7-Difference-in-differences">16.7 Difference-in-differences<a class="anchor-link" href="#16.7-Difference-in-differences">¶</a></h3><p><em>What if the clinics, and not the patients, were exposed?</em></p>
+<h3 id="16.7-Difference-in-differences">16.7 Difference-in-differences<a class="anchor-link" href="#16.7-Difference-in-differences">¶</a></h3><p><em>What if the clinics, and not the women, were exposed?</em></p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=18ceeb7b">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c5b91b70">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8456,7 +8463,7 @@ different pre-trend : p (chi-square) 0.0009 , p (F) 0.0076
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f2e01d97">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9b707218">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8466,7 +8473,7 @@ different pre-trend : p (chi-square) 0.0009 , p (F) 0.0076
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d8e8d491">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f40434b0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8497,7 +8504,7 @@ months before the program in the panel; program clinics; other clinics: 12 20 20
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dd104920">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=32cebf60">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8507,7 +8514,7 @@ months before the program in the panel; program clinics; other clinics: 12 20 20
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=59a9a74e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1f3e3498">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8547,7 +8554,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f4d23854">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6f2e2438">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8558,7 +8565,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d65d9792">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7683027d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8569,7 +8576,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6d548aa2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4ade5196">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8579,7 +8586,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0e2d060f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6f3b702b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8608,7 +8615,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d8c62a0f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=be618c42">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8619,7 +8626,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a4ca8f98">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4b887283">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8629,7 +8636,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8bc6f648">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fa0dba93">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8658,7 +8665,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=734abac4">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=36835f22">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8669,7 +8676,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=31a678a0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8961d3e3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8679,7 +8686,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3e725dbf">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fe4d1379">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8708,7 +8715,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f875f40c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2875abbb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8719,7 +8726,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d4b5cdf5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2b2c3a54">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8729,7 +8736,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0727e598">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=739f7dbd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8758,7 +8765,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=29175180">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=09a88c99">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8769,7 +8776,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b437aea3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=239e0896">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8779,7 +8786,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c2e9a765">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cbc39944">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8808,7 +8815,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1cca675e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fd6622c0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8819,7 +8826,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca5ba78a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c58b0b99">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8829,7 +8836,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=076a7c84">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dbead181">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8858,7 +8865,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=55a3bab5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cf03a75a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8869,7 +8876,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=43c63e31">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fb0f94aa">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8879,7 +8886,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=afb3a023">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7f850910">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8908,7 +8915,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0726501c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02371583">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8919,7 +8926,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1dde130e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2062b1de">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8929,7 +8936,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9d3dcd72">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0a168ffe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8958,7 +8965,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=30792475">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d5c39f27">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8969,7 +8976,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c3d5721a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8e87c76a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8979,7 +8986,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4d146d14">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e9c236b7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9008,7 +9015,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d672d8ed">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4a02ccee">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9019,7 +9026,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cbf4cca9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5e762072">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9029,7 +9036,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d8b89178">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4b4177d5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9058,7 +9065,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b7fb9c80">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ff57f1b5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9069,7 +9076,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5fbfa0de">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca4d5ee9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9079,7 +9086,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c07a997d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e304657c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9108,7 +9115,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1561d917">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b91101c2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9119,7 +9126,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c68f6b08">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=60e943c9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9129,7 +9136,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1fa1d3a7">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5d399ae3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9161,7 +9168,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7558befd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3d0e3a97">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9172,7 +9179,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=926f595c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3bdd20bb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9182,7 +9189,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1b595a32">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6e5d3643">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9211,7 +9218,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=205317c9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f3e3572a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9222,7 +9229,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c73e8f66">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=52dc0991">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9232,7 +9239,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4a77f131">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a3c2136f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9267,7 +9274,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=173ff345">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fc9acce9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9278,7 +9285,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7d269dce">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b8ee0b82">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9288,7 +9295,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dc4adb34">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=777919ea">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9317,7 +9324,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=11c0a859">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cfc026e6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9328,7 +9335,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9bd01bd9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=be459370">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9338,7 +9345,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=014662e1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f41ed2d3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9367,7 +9374,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9e28bd42">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a4036b4d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9378,7 +9385,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a4f455e1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=02229687">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9388,7 +9395,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9a12d7ab">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cc8e9097">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9417,7 +9424,7 @@ true: average, in the enrolled, clinic program: 79.033 88.423 50
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d3f234fe">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7f8c3b27">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
