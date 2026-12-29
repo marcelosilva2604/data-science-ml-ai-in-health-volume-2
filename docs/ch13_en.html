@@ -7803,7 +7803,7 @@ a.anchor-link {
 </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Chapter 13. Missing Data Done Right</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2affa317">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1bd5f186">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7813,24 +7813,24 @@ a.anchor-link {
 <blockquote>
 <p><strong>This notebook accompanies the book chapter; it does not reproduce it.</strong> Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are <strong>synthetic</strong>.</p>
 </blockquote>
-<p><strong>Part A</strong> follows the chapter's case, the annual change in eGFR against the log urinary albumin-to-creatinine ratio (ACR), missing in 35% of 1,500 patients, through the committee's questions. <strong>Part B</strong> gives the written solution and the code of each exercise.</p>
+<p><strong>Part A</strong> follows the chapter's case, the annual change in eGFR against the log urinary albumin-to-creatinine ratio (ACR), missing in 35% of 1,500 patients, through the service's questions. <strong>Part B</strong> gives the written solution and the code of each exercise.</p>
 <h2 id="Part-A.-The-case">Part A. The case<a class="anchor-link" href="#Part-A.-The-case">¶</a></h2><p><strong>Data.</strong> <code>data/ckd_mar.csv</code> is the registry (the ACR missing in 525 patients). <code>data/ckd_complete.csv</code> is the complete file from which every incomplete copy was made (the <strong>truth known by construction</strong>; a real analyst never has it). The other copies: <code>ckd_mcar.csv</code> and <code>ckd_mnar.csv</code> (ACR missing by two other mechanisms), <code>ckd_mnaro.csv</code> (the annual change missing) and <code>ckd_mar3.csv</code> (three incomplete variables). Columns: <code>patient_id</code>, <code>age</code>, <code>male</code>, <code>diabetes</code>, <code>sbp</code>, <code>egfr0</code>, <code>log_acr</code>, <code>slope</code>.</p>
 <p><strong>Methods.</strong> The complete-case analysis, mean, regression and stochastic imputation, the missing-indicator method, multiple imputation with proper draws and Rubin's rules, predictive mean matching, the simulation of bias and coverage, chained equations (statsmodels <code>MICE</code>), and the delta adjustment are computed with loops and <code>statsmodels</code>. Run the cells in order.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=85fecd41">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3edc0c24">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="13.1-Introduction">13.1 Introduction<a class="anchor-link" href="#13.1-Introduction">¶</a></h3><p><em>The committee asks eight questions; the data are read below.</em></p>
+<h3 id="13.1-Introduction">13.1 Introduction<a class="anchor-link" href="#13.1-Introduction">¶</a></h3><p><em>The service asks eight questions; the data are read below.</em></p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8ea912f0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c0f1914b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7894,7 +7894,7 @@ complete data (truth by construction): log ACR coefficient, se, interval: -0.586
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=55b85f05">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a69a6d0d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7904,7 +7904,7 @@ complete data (truth by construction): log ACR coefficient, se, interval: -0.586
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=97773a7a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e70fb1e2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7965,7 +7965,7 @@ percent missing: [28.7 23.5 18.3] , complete cases: 743 ( 49.5 %)
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2a2aad98">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a2d21cf1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7975,7 +7975,7 @@ percent missing: [28.7 23.5 18.3] , complete cases: 743 ( 49.5 %)
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7740a997">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=26e9be9d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8012,7 +8012,7 @@ complete cases of the registry: mean annual change, mean log ACR, diabetes (all 
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=047a4df5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7b02044b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8022,7 +8022,7 @@ complete cases of the registry: mean annual change, mean log ACR, diabetes (all 
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eb087366">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=918ba129">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8088,7 +8088,7 @@ regression imputation without the outcome: -0.494 0.066
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=072d7a01">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0efcf226">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8098,7 +8098,7 @@ regression imputation without the outcome: -0.494 0.066
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b87d231d">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e57f3afe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8185,7 +8185,7 @@ improper (no parameter draws): Qbar, se, B: -0.54 0.06 0.00084
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8c150601">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b3bb0220">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8195,7 +8195,7 @@ improper (no parameter draws): Qbar, se, B: -0.54 0.06 0.00084
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b4618209">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6f8af08e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8249,7 +8249,7 @@ m = 100 : efficiency (1 + FMI/m)^-1 with FMI 0.456: 0.9955
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=937f54d3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0b3c8b91">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8259,7 +8259,7 @@ m = 100 : efficiency (1 + FMI/m)^-1 with FMI 0.456: 0.9955
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3be6c2cf">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0e13ce99">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8350,7 +8350,7 @@ mnaro mi : mean estimate: -0.534 , bias: 0.066 , coverage: 0.8
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5a9f2ca1">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0db670af">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8360,7 +8360,7 @@ mnaro mi : mean estimate: -0.534 , bias: 0.066 , coverage: 0.8
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ae1d82a6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b46401a9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8467,7 +8467,7 @@ egfr0 : truth 0.0235 , complete cases 0.0145 , MI 0.023 (se 0.0032 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0bbc8b12">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b97258d1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8477,7 +8477,7 @@ egfr0 : truth 0.0235 , complete cases 0.0145 , MI 0.023 (se 0.0032 )
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6f84f45e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=442a6ae8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8540,7 +8540,7 @@ delta = -3.0 : coefficient, se, interval: -0.643 0.075 -0.789 -0.497
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e9c2cf36">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0b526d6d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8550,7 +8550,7 @@ delta = -3.0 : coefficient, se, interval: -0.643 0.075 -0.789 -0.497
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fb66e814">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6a13992d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8587,7 +8587,7 @@ multiple imputation, m = 20 : -0.539 ( -0.677 to -0.402 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=018cabe0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2ba6807c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8598,7 +8598,7 @@ multiple imputation, m = 20 : -0.539 ( -0.677 to -0.402 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fd20791d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0e9d02bd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8609,7 +8609,7 @@ multiple imputation, m = 20 : -0.539 ( -0.677 to -0.402 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c94f3c76">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2c64f9d5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8619,7 +8619,7 @@ multiple imputation, m = 20 : -0.539 ( -0.677 to -0.402 )
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=586d2157">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e622872d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8650,7 +8650,7 @@ multiple imputation, m = 20 : -0.539 ( -0.677 to -0.402 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5bec229f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1173800e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8661,7 +8661,7 @@ multiple imputation, m = 20 : -0.539 ( -0.677 to -0.402 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1c57afe3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=33bb18d4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8671,7 +8671,7 @@ multiple imputation, m = 20 : -0.539 ( -0.677 to -0.402 )
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=709b9d35">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c7c2eb56">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8700,7 +8700,7 @@ multiple imputation, m = 20 : -0.539 ( -0.677 to -0.402 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2878525b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a984c777">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8711,7 +8711,7 @@ multiple imputation, m = 20 : -0.539 ( -0.677 to -0.402 )
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=79d87092">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f15ccc57">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8721,7 +8721,7 @@ multiple imputation, m = 20 : -0.539 ( -0.677 to -0.402 )
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cb43d1e5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2022f8f3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8756,7 +8756,7 @@ mnar -0.56 0.065
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9b3cdc0b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2886d283">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8767,7 +8767,7 @@ mnar -0.56 0.065
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d21c5510">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bf42d1a1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8777,7 +8777,7 @@ mnar -0.56 0.065
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d2f3bc51">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0a63dde2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8806,7 +8806,7 @@ mnar -0.56 0.065
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5fb8e028">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0f79ef59">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8817,7 +8817,7 @@ mnar -0.56 0.065
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2c841f46">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b51b8024">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8827,7 +8827,7 @@ mnar -0.56 0.065
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=447743ee">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=efc8b199">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8856,7 +8856,7 @@ mnar -0.56 0.065
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=51556c6c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4e35a443">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8867,7 +8867,7 @@ mnar -0.56 0.065
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5102d709">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e39be5d8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8877,7 +8877,7 @@ mnar -0.56 0.065
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=65818061">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2f70ba9c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8906,7 +8906,7 @@ mnar -0.56 0.065
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8ddd6980">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=24c8ff9d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8917,7 +8917,7 @@ mnar -0.56 0.065
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ff9b138b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e4d29b44">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8927,7 +8927,7 @@ mnar -0.56 0.065
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=760d9203">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c3fcd435">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8956,7 +8956,7 @@ mnar -0.56 0.065
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ce6250aa">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1301a880">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8967,7 +8967,7 @@ mnar -0.56 0.065
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0a01139a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f66b0c82">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8977,7 +8977,7 @@ mnar -0.56 0.065
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d9800a51">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fb8a0988">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9006,7 +9006,7 @@ mnar -0.56 0.065
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2386dc03">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9b55c84d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9017,7 +9017,7 @@ mnar -0.56 0.065
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=54df0ff2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=77fc1a38">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9027,7 +9027,7 @@ mnar -0.56 0.065
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4d892505">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e2954ccc">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9075,7 +9075,7 @@ mnar -0.553 0.066
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9edec273">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=15f991ce">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9086,7 +9086,7 @@ mnar -0.553 0.066
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=df21ba54">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ded957b3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9096,7 +9096,7 @@ mnar -0.553 0.066
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=087fe619">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=126880a1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9130,7 +9130,7 @@ mi -0.607 0.92
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ca645f4d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fe9e1c30">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9141,7 +9141,7 @@ mi -0.607 0.92
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c13d4d53">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d1846fd2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9151,7 +9151,7 @@ mi -0.607 0.92
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f51e5fc4">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f83f037c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9180,7 +9180,7 @@ mi -0.607 0.92
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b03c0373">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e47cd305">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9191,7 +9191,7 @@ mi -0.607 0.92
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3b915a77">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0f3d47fe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9201,7 +9201,7 @@ mi -0.607 0.92
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0920112f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=11924fd8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9248,7 +9248,7 @@ mi -0.607 0.92
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=66ca0372">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=95a4ff58">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9259,7 +9259,7 @@ mi -0.607 0.92
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e097fc1a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=600a13a9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9269,7 +9269,7 @@ mi -0.607 0.92
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=d912377c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=31548d44">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9298,7 +9298,7 @@ mi -0.607 0.92
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c2feb679">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c763aeac">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9309,7 +9309,7 @@ mi -0.607 0.92
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=99fb3436">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4c192a1a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9319,7 +9319,7 @@ mi -0.607 0.92
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ea64a7e0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f0cf069b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9348,7 +9348,7 @@ mi -0.607 0.92
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bce0c1b8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=14033f4e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9359,7 +9359,7 @@ mi -0.607 0.92
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=24c331d9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=da016808">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9369,7 +9369,7 @@ mi -0.607 0.92
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=be48f3c2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0c5515e8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9399,7 +9399,7 @@ mi -0.607 0.92
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1503094c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0667cbb0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

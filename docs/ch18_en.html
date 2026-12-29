@@ -7803,7 +7803,7 @@ a.anchor-link {
 </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Chapter 18. Time Series, Surveillance, and Forecasting</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cce42d90">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3ebf09a1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7813,24 +7813,24 @@ a.anchor-link {
 <blockquote>
 <p><strong>This notebook accompanies the book chapter; it does not reproduce it.</strong> Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are <strong>synthetic</strong>.</p>
 </blockquote>
-<p><strong>Part A</strong> follows the chapter's case, weekly ED visits for influenza-like illness, through the committee's questions. <strong>Part B</strong> gives the written solution and the code of each exercise.</p>
+<p><strong>Part A</strong> follows the chapter's case, weekly ED visits for influenza-like illness, through the network's questions. <strong>Part B</strong> gives the written solution and the code of each exercise.</p>
 <h2 id="Part-A.-The-case">Part A. The case<a class="anchor-link" href="#Part-A.-The-case">¶</a></h2><p><strong>Data.</strong> <code>data/ili_weekly.csv</code> has <code>week</code>, <code>week_start</code>, <code>week_of_year</code>, <code>visits</code>, and <code>holiday_week</code>. <code>data/ili_truth.csv</code> has the expected value of each week (<code>mu</code>) and the factors of the outbreak and of the level shift: it exists <strong>by construction</strong>; a real analyst never has it.</p>
 <p><strong>Methods.</strong> Decomposition (STL), autocorrelation, the negative binomial regression with seasonal terms, Holt-Winters, seasonal ARIMA, forecast evaluation (benchmarks, MASE, rolling origin, interval coverage), the interrupted time series, and surveillance (threshold, CUSUM, EWMA) are computed with <code>pandas</code>, <code>numpy</code>, <code>scipy</code>, and <code>statsmodels</code>. Run the cells in order.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8e254917">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=63597f6c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="18.1-Introduction">18.1 Introduction<a class="anchor-link" href="#18.1-Introduction">¶</a></h3><p><em>The committee asks eight questions; the data are read below.</em></p>
+<h3 id="18.1-Introduction">18.1 Introduction<a class="anchor-link" href="#18.1-Introduction">¶</a></h3><p><em>The network asks the following questions; the data are read below.</em></p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=177c0270">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=086cc509">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7839,6 +7839,8 @@ a.anchor-link {
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Read the data and define the two helpers: the seasonal design matrix and the negative binomial fit</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">warnings</span>
+<span class="n">warnings</span><span class="o">.</span><span class="n">filterwarnings</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">statsmodels.api</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sm</span>
@@ -7847,6 +7849,8 @@ a.anchor-link {
 <span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.stattools</span><span class="w"> </span><span class="kn">import</span> <span class="n">adfuller</span><span class="p">,</span> <span class="n">acf</span><span class="p">,</span> <span class="n">pacf</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.holtwinters</span><span class="w"> </span><span class="kn">import</span> <span class="n">ExponentialSmoothing</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">statsmodels.tsa.statespace.sarimax</span><span class="w"> </span><span class="kn">import</span> <span class="n">SARIMAX</span>
+
+<span class="n">warnings</span><span class="o">.</span><span class="n">simplefilter</span><span class="p">(</span><span class="s2">"ignore"</span><span class="p">)</span>
 
 <span class="n">d</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data/ili_weekly.csv"</span><span class="p">)</span>
 <span class="n">truth</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">"data/ili_truth.csv"</span><span class="p">)</span>
@@ -7906,7 +7910,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=85c6f728">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d9990409">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7916,7 +7920,7 @@ a.anchor-link {
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=16fb1356">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b3722cf8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7960,7 +7964,7 @@ log trend slope per year, in percent; mean log trend before and after the shift:
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=79350bc3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d8d34b32">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7970,7 +7974,7 @@ log trend slope per year, in percent; mean log trend before and after the shift:
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b2f1652a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e7051223">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8009,24 +8013,10 @@ seasonal and first : statistic, p value -8.46 0.0
 </pre>
 </div>
 </div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_99942/1906393481.py:10: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
-  res = adfuller(series, autolag="AIC")
-/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_99942/1906393481.py:10: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
-  res = adfuller(series, autolag="AIC")
-/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_99942/1906393481.py:10: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
-  res = adfuller(series, autolag="AIC")
-/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_99942/1906393481.py:10: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
-  res = adfuller(series, autolag="AIC")
-</pre>
 </div>
 </div>
 </div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c79120c5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dc4d3e26">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8036,7 +8026,7 @@ seasonal and first : statistic, p value -8.46 0.0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=531a5b58">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a66c4c4c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8088,7 +8078,7 @@ shift with HAC standard errors: rate ratio, interval: 0.864 [0.82 0.91]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=51806960">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d6b940b8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8098,7 +8088,7 @@ shift with HAC standard errors: rate ratio, interval: 0.864 [0.82 0.91]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ab484811">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4566a744">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8126,20 +8116,14 @@ shift with HAC standard errors: rate ratio, interval: 0.864 [0.82 0.91]
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>smoothing constants level, trend, seasonal; damping: 0.046 0.046 0.0 0.8
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>autoregressive, moving average, seasonal moving average, variance: [0.986, -0.944, -0.998, 0.022]
+autoregressive, moving average, seasonal moving average, variance: [0.986, -0.944, -0.998, 0.022]
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7cb635b9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=97dbd7cf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8149,7 +8133,7 @@ shift with HAC standard errors: rate ratio, interval: 0.864 [0.82 0.91]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=338303e9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=84084121">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8229,7 +8213,7 @@ horizon 12 : n 35 , MAE regression, seasonal naive, ratio: 32.0 43.7 0.73
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e703dea3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b7bfdd0f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8239,7 +8223,7 @@ horizon 12 : n 35 , MAE regression, seasonal naive, ratio: 32.0 43.7 0.73
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7f883111">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=53dffba8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8283,7 +8267,7 @@ weeks 313-394: observed visits, expected without the clinic, difference in perce
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6685ca53">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c9b8a320">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8293,7 +8277,7 @@ weeks 313-394: observed visits, expected without the clinic, difference in perce
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f8804ecb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=dd1355ec">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8329,7 +8313,7 @@ weeks 313-394: observed visits, expected without the clinic, difference in perce
     <span class="n">row</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="n">d</span><span class="p">[</span><span class="s2">"week"</span><span class="p">]</span> <span class="o">==</span> <span class="n">week</span><span class="p">]</span>
     <span class="n">mu_w</span> <span class="o">=</span> <span class="n">model_w</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">design</span><span class="p">(</span><span class="n">row</span><span class="p">))</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()[</span><span class="mi">0</span><span class="p">]</span>
     <span class="n">false_alarms</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">row</span><span class="p">[</span><span class="s2">"visits"</span><span class="p">]</span><span class="o">.</span><span class="n">iloc</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">&gt;</span> <span class="n">nb_upper</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="n">mu_w</span><span class="p">]),</span> <span class="n">alpha_w</span><span class="p">,</span> <span class="mf">0.95</span><span class="p">)[</span><span class="mi">0</span><span class="p">])</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"false alarm rate, weeks 209-364 (nominal 0.025):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">false_alarms</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">sum</span><span class="p">(</span><span class="n">false_alarms</span><span class="p">),</span> <span class="s2">"de"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">false_alarms</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"false alarm rate, weeks 209-364 (nominal 0.025):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">false_alarms</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">sum</span><span class="p">(</span><span class="n">false_alarms</span><span class="p">),</span> <span class="s2">"of"</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">false_alarms</span><span class="p">))</span>
 
 <span class="c1"># 3. Standardized residuals, CUSUM (k = 0.5, h = 4) with and without reset, EWMA (lambda = 0.2, limit 3 sd)</span>
 <span class="n">alpha_last</span> <span class="o">=</span> <span class="n">alpha</span>
@@ -8384,494 +8368,18 @@ weeks 313-394: observed visits, expected without the clinic, difference in perce
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>alarms: total, in the outbreak weeks, weeks; outside the outbreak, false alarm rate: 6 5 [395, 396, 397, 398, 399] 1 0.022 ; false alarm weeks: [366]
 observed over expected in the outbreak weeks: [1.69, 1.84, 1.71, 1.33, 1.47, 1.06]
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-/Users/marcelocarvalhoesilva/.venvs/ds/lib/python3.12/site-packages/statsmodels/genmod/generalized_linear_model.py:1486: SingularMatrixWarning: The design matrix is rank-deficient. The model parameters are not uniquely determined.
-  wls_results = wls_model.fit(method=wls_method2)
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>false alarm rate, weeks 209-364 (nominal 0.025): 0.038 6 de 156
+false alarm rate, weeks 209-364 (nominal 0.025): 0.038 6 of 156
 z outside the outbreak: mean, sd; in the outbreak: -0.01 1.026 [4.56, 5.54, 4.74, 2.21, 3.15, 0.37]
 CUSUM with reset: signal weeks; outside the outbreak; without reset: number of signal weeks: [395, 396, 397, 399] [] 20
 EWMA limit; signal weeks; outside the outbreak: 1.0 [395, 396, 397, 398, 399, 400, 401, 402, 403] [401, 402, 403]
-</pre>
-</div>
-</div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
-<pre>average run length (weeks): 333
+average run length (weeks): 333
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f84a111d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6c7b7458">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8881,7 +8389,7 @@ EWMA limit; signal weeks; outside the outbreak: 1.0 [395, 396, 397, 398, 399, 40
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1cc9747a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=52387d34">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8927,7 +8435,7 @@ expected number of weeks over 400; probability of at least one: 0.8 0.58
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=12f90417">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5c042f3d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8937,7 +8445,7 @@ expected number of weeks over 400; probability of at least one: 0.8 0.58
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=baa9092c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=47c732c1">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8947,8 +8455,46 @@ expected number of weeks over 400; probability of at least one: 0.8 0.58
 <div class="cm-editor cm-s-jupyter">
 <div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. The summary of the report</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"clinic effect (rate ratio, 95</span><span class="si">% i</span><span class="s2">nterval); true 0.88:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">nb</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"shift"</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">ci</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">ci</span><span class="p">[</span><span class="mi">1</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">"MASE of the NB regression, Holt-Winters, ARIMA, seasonal naive:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">y_test</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">forecasts</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="nb">float</span><span class="p">)))</span> <span class="o">/</span> <span class="n">scale</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"NB regression"</span><span class="p">,</span> <span class="s2">"Holt-Winters"</span><span class="p">,</span> <span class="s2">"ARIMA"</span><span class="p">,</span> <span class="s2">"seasonal naive"</span><span class="p">]])</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"MASE of the NB regression, Holt-Winters, ARIMA, seasonal naive:"</span><span class="p">,</span> <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">y_test</span> <span class="o">-</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">forecasts</span><span class="p">[</span><span class="n">k</span><span class="p">],</span> <span class="nb">float</span><span class="p">)))</span> <span class="o">/</span> <span class="n">scale</span><span class="p">),</span> <span class="mi">2</span><span class="p">)</span> <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"NB regression"</span><span class="p">,</span> <span class="s2">"Holt-Winters"</span><span class="p">,</span> <span class="s2">"ARIMA"</span><span class="p">,</span> <span class="s2">"seasonal naive"</span><span class="p">]])</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">"alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of weeks 421-428, mean upper limit:"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">alarm</span><span class="p">[</span><span class="n">outbreak</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">int</span><span class="p">(</span><span class="n">alarm</span><span class="p">[</span><span class="o">~</span><span class="n">outbreak</span><span class="p">]</span><span class="o">.</span><span class="n">sum</span><span class="p">()),</span> <span class="nb">round</span><span class="p">(</span><span class="n">mu_future</span><span class="p">[</span><span class="mi">4</span><span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">()),</span> <span class="nb">round</span><span class="p">(</span><span class="n">upper95</span><span class="p">[</span><span class="mi">4</span><span class="p">:]</span><span class="o">.</span><span class="n">mean</span><span class="p">()))</span>
+
+<span class="c1"># 2. Quantities quoted in the chapter that are not printed above (Sections 18.2, 18.4, 18.5, 18.6, 18.7)</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">scipy.stats</span><span class="w"> </span><span class="kn">import</span> <span class="n">norm</span>
+<span class="n">res_t</span><span class="p">,</span> <span class="n">a_t</span> <span class="o">=</span> <span class="n">fit_nb</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">design</span><span class="p">(</span><span class="n">train</span><span class="p">))</span>
+<span class="n">ci_t</span> <span class="o">=</span> <span class="n">res_t</span><span class="o">.</span><span class="n">conf_int</span><span class="p">()</span>
+<span class="k">for</span> <span class="n">nm_</span> <span class="ow">in</span> <span class="p">[</span><span class="s2">"t"</span><span class="p">,</span> <span class="s2">"hol"</span><span class="p">,</span> <span class="s2">"post"</span><span class="p">,</span> <span class="s2">"shift"</span><span class="p">]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"coefficient; rate ratio; 95</span><span class="si">% i</span><span class="s2">nterval:"</span><span class="p">,</span> <span class="n">nm_</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">res_t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">nm_</span><span class="p">],</span> <span class="mi">4</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">res_t</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="n">nm_</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">ci_t</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">nm_</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">ci_t</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="n">nm_</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">winter</span> <span class="o">=</span> <span class="n">train</span><span class="p">[</span><span class="s2">"visits"</span><span class="p">][</span><span class="n">train</span><span class="p">[</span><span class="s2">"week_of_year"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">8</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="n">summer</span> <span class="o">=</span> <span class="n">train</span><span class="p">[</span><span class="s2">"visits"</span><span class="p">][(</span><span class="n">train</span><span class="p">[</span><span class="s2">"week_of_year"</span><span class="p">]</span> <span class="o">&gt;=</span> <span class="mi">24</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="n">train</span><span class="p">[</span><span class="s2">"week_of_year"</span><span class="p">]</span> <span class="o">&lt;=</span> <span class="mi">36</span><span class="p">)]</span><span class="o">.</span><span class="n">mean</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"training weeks: winter mean; summer mean; ratio:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">winter</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">summer</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">winter</span> <span class="o">/</span> <span class="n">summer</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>
+<span class="k">for</span> <span class="n">lab_</span><span class="p">,</span> <span class="n">Xj</span> <span class="ow">in</span> <span class="p">[(</span><span class="s2">"with clinic term"</span><span class="p">,</span> <span class="n">design</span><span class="p">(</span><span class="n">train</span><span class="p">)),</span> <span class="p">(</span><span class="s2">"without clinic term"</span><span class="p">,</span> <span class="n">design</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">shift</span><span class="o">=</span><span class="kc">False</span><span class="p">))]:</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"joint maximum-likelihood AIC:"</span><span class="p">,</span> <span class="n">lab_</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">sm</span><span class="o">.</span><span class="n">NegativeBinomial</span><span class="p">(</span><span class="n">train</span><span class="p">[</span><span class="s2">"visits"</span><span class="p">],</span> <span class="n">Xj</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">(</span><span class="n">disp</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">maxiter</span><span class="o">=</span><span class="mi">500</span><span class="p">)</span><span class="o">.</span><span class="n">aic</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">mase_</span><span class="p">(</span><span class="n">f</span><span class="p">):</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">y_test</span> <span class="o">-</span> <span class="n">f</span><span class="p">))</span> <span class="o">/</span> <span class="n">np</span><span class="o">.</span><span class="n">mean</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">y_train</span><span class="p">[</span><span class="mi">52</span><span class="p">:]</span> <span class="o">-</span> <span class="n">y_train</span><span class="p">[:</span><span class="o">-</span><span class="mi">52</span><span class="p">]))</span>
+<span class="n">f_sn</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="s2">"visits"</span><span class="p">]</span><span class="o">.</span><span class="n">shift</span><span class="p">(</span><span class="mi">52</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()[</span><span class="n">TRAIN_END</span><span class="p">:]</span>
+<span class="n">f_reg</span> <span class="o">=</span> <span class="n">res_t</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">design</span><span class="p">(</span><span class="n">test</span><span class="p">))</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">f_nosh</span> <span class="o">=</span> <span class="n">fit_nb</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">design</span><span class="p">(</span><span class="n">train</span><span class="p">,</span> <span class="n">shift</span><span class="o">=</span><span class="kc">False</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">predict</span><span class="p">(</span><span class="n">design</span><span class="p">(</span><span class="n">test</span><span class="p">,</span> <span class="n">shift</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"MASE: seasonal naive; regression; without the clinic term; share of the improvement due to the clinic term (%):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">mase_</span><span class="p">(</span><span class="n">f_sn</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">mase_</span><span class="p">(</span><span class="n">f_reg</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">mase_</span><span class="p">(</span><span class="n">f_nosh</span><span class="p">),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">mase_</span><span class="p">(</span><span class="n">f_nosh</span><span class="p">)</span> <span class="o">-</span> <span class="n">mase_</span><span class="p">(</span><span class="n">f_reg</span><span class="p">))</span> <span class="o">/</span> <span class="p">(</span><span class="n">mase_</span><span class="p">(</span><span class="n">f_sn</span><span class="p">)</span> <span class="o">-</span> <span class="n">mase_</span><span class="p">(</span><span class="n">f_reg</span><span class="p">)),</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">out_</span> <span class="o">=</span> <span class="n">test</span><span class="p">[</span><span class="s2">"week"</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">395</span><span class="p">,</span> <span class="mi">400</span><span class="p">)</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()</span>
+<span class="n">mu_true</span> <span class="o">=</span> <span class="n">truth</span><span class="p">[</span><span class="s2">"mu"</span><span class="p">]</span><span class="o">.</span><span class="n">to_numpy</span><span class="p">()[</span><span class="n">TRAIN_END</span><span class="p">:]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"test weeks without the outbreak: mean forecast; true mean by construction:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">f_reg</span><span class="p">[</span><span class="o">~</span><span class="n">out_</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">mu_true</span><span class="p">[</span><span class="o">~</span><span class="n">out_</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">))</span>
+<span class="n">dd_</span> <span class="o">=</span> <span class="n">d</span><span class="p">[</span><span class="o">~</span><span class="n">d</span><span class="p">[</span><span class="s2">"week"</span><span class="p">]</span><span class="o">.</span><span class="n">between</span><span class="p">(</span><span class="mi">395</span><span class="p">,</span> <span class="mi">400</span><span class="p">)]</span>
+<span class="n">rr_</span><span class="p">,</span> <span class="n">_</span> <span class="o">=</span> <span class="n">fit_nb</span><span class="p">(</span><span class="n">dd_</span><span class="p">,</span> <span class="n">design</span><span class="p">(</span><span class="n">dd_</span><span class="p">))</span>
+<span class="n">cc_</span> <span class="o">=</span> <span class="n">rr_</span><span class="o">.</span><span class="n">conf_int</span><span class="p">()</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"clinic rate ratio without the six outbreak weeks; interval:"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">rr_</span><span class="o">.</span><span class="n">params</span><span class="p">[</span><span class="s2">"shift"</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">cc_</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"shift"</span><span class="p">,</span> <span class="mi">0</span><span class="p">]),</span> <span class="mi">3</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">cc_</span><span class="o">.</span><span class="n">loc</span><span class="p">[</span><span class="s2">"shift"</span><span class="p">,</span> <span class="mi">1</span><span class="p">]),</span> <span class="mi">3</span><span class="p">))</span>
+<span class="n">stl_</span> <span class="o">=</span> <span class="n">STL</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">log</span><span class="p">(</span><span class="n">y_train</span><span class="p">),</span> <span class="n">period</span><span class="o">=</span><span class="mi">52</span><span class="p">,</span> <span class="n">robust</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">fit</span><span class="p">()</span>
+<span class="n">wk_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="nb">len</span><span class="p">(</span><span class="n">stl_</span><span class="o">.</span><span class="n">trend</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"STL trend: peak week; average growth over the 364 training weeks (</span><span class="si">% a</span><span class="s2"> year):"</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">wk_</span><span class="p">[</span><span class="n">np</span><span class="o">.</span><span class="n">argmax</span><span class="p">(</span><span class="n">stl_</span><span class="o">.</span><span class="n">trend</span><span class="p">)]),</span> <span class="nb">round</span><span class="p">(</span><span class="mi">100</span> <span class="o">*</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">exp</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">polyfit</span><span class="p">(</span><span class="n">wk_</span><span class="p">,</span> <span class="n">stl_</span><span class="o">.</span><span class="n">trend</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span> <span class="o">*</span> <span class="mi">52</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">),</span> <span class="mi">2</span><span class="p">))</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">cusum_arl</span><span class="p">(</span><span class="n">k</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">h</span><span class="o">=</span><span class="mf">4.0</span><span class="p">,</span> <span class="n">m</span><span class="o">=</span><span class="mi">400</span><span class="p">):</span>
+    <span class="n">w</span> <span class="o">=</span> <span class="n">h</span> <span class="o">/</span> <span class="p">(</span><span class="n">m</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span>
+    <span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">*</span> <span class="n">w</span>
+    <span class="n">R_</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="n">m</span><span class="p">,</span> <span class="n">m</span><span class="p">))</span>
+    <span class="k">for</span> <span class="n">i_</span><span class="p">,</span> <span class="n">xi</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">x</span><span class="p">):</span>
+        <span class="n">R_</span><span class="p">[</span><span class="n">i_</span><span class="p">,</span> <span class="mi">0</span><span class="p">]</span> <span class="o">=</span> <span class="n">norm</span><span class="o">.</span><span class="n">cdf</span><span class="p">(</span><span class="mf">0.5</span> <span class="o">*</span> <span class="n">w</span> <span class="o">-</span> <span class="n">xi</span> <span class="o">+</span> <span class="n">k</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">j_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">m</span><span class="p">):</span>
+            <span class="n">R_</span><span class="p">[</span><span class="n">i_</span><span class="p">,</span> <span class="n">j_</span><span class="p">]</span> <span class="o">=</span> <span class="n">norm</span><span class="o">.</span><span class="n">cdf</span><span class="p">((</span><span class="n">j_</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="n">w</span> <span class="o">-</span> <span class="n">xi</span> <span class="o">+</span> <span class="n">k</span><span class="p">)</span> <span class="o">-</span> <span class="n">norm</span><span class="o">.</span><span class="n">cdf</span><span class="p">((</span><span class="n">j_</span> <span class="o">-</span> <span class="mf">0.5</span><span class="p">)</span> <span class="o">*</span> <span class="n">w</span> <span class="o">-</span> <span class="n">xi</span> <span class="o">+</span> <span class="n">k</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">linalg</span><span class="o">.</span><span class="n">solve</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">eye</span><span class="p">(</span><span class="n">m</span><span class="p">)</span> <span class="o">-</span> <span class="n">R_</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ones</span><span class="p">(</span><span class="n">m</span><span class="p">))[</span><span class="mi">0</span><span class="p">]</span>
+<span class="nb">print</span><span class="p">(</span><span class="s2">"CUSUM (k=0.5, h=4) average run length for N(0,1) residuals, Markov chain approximation (weeks):"</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">cusum_arl</span><span class="p">(),</span> <span class="mi">1</span><span class="p">))</span>
 </pre></div>
 </div>
 </div>
@@ -8962,15 +8508,27 @@ expected number of weeks over 400; probability of at least one: 0.8 0.58
 <div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
 <div class="jp-RenderedText jp-OutputArea-output" data-mime-type="text/plain" tabindex="0">
 <pre>clinic effect (rate ratio, 95% interval); true 0.88: 0.864 0.819 0.911
-MASE of the NB regression, Holt-Winters, ARIMA, seasonal naive: [np.float64(0.82), np.float64(0.97), np.float64(0.96), np.float64(1.05)]
+MASE of the NB regression, Holt-Winters, ARIMA, seasonal naive: [0.82, 0.97, 0.96, 1.05]
 alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of weeks 421-428, mean upper limit: 5 1 328 423
+coefficient; rate ratio; 95% interval: t 0.0252 1.026 1.016 1.035
+coefficient; rate ratio; 95% interval: hol -0.1785 0.837 0.769 0.909
+coefficient; rate ratio; 95% interval: post 0.0816 1.085 0.972 1.211
+coefficient; rate ratio; 95% interval: shift -0.1463 0.864 0.819 0.911
+training weeks: winter mean; summer mean; ratio: 326 169 1.93
+joint maximum-likelihood AIC: with clinic term 3613.6
+joint maximum-likelihood AIC: without clinic term 3639.6
+MASE: seasonal naive; regression; without the clinic term; share of the improvement due to the clinic term (%): 1.048 0.816 0.886 30.3
+test weeks without the outbreak: mean forecast; true mean by construction: 248.8 252.9
+clinic rate ratio without the six outbreak weeks; interval: 0.866 0.824 0.909
+STL trend: peak week; average growth over the 364 training weeks (% a year): 271 0.52
+CUSUM (k=0.5, h=4) average run length for N(0,1) residuals, Markov chain approximation (weeks): 335.4
 </pre>
 </div>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ee462bfa">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ee610561">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8981,7 +8539,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=74b4bcdd">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9e19033c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8992,7 +8550,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fe885f74">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5ead94f3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9002,7 +8560,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8553d85a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a7151ad0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9010,7 +8568,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 <div class="jp-InputPrompt jp-InputArea-prompt">In [11]:</div>
 <div class="jp-CodeMirrorEditor jp-Editor jp-InputArea-editor" data-type="inline">
 <div class="cm-editor cm-s-jupyter">
-<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Weeks, mean, sd, range, block totals (cells of Sections 18.1 and 15.2)</span>
+<div class="highlight hl-ipython3"><pre><span></span><span class="c1"># 1. Weeks, mean, sd, range, block totals (cells of Sections 18.1 and 18.2)</span>
 <span class="nb">print</span><span class="p">(</span><span class="n">n</span><span class="p">,</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"visits"</span><span class="p">]</span><span class="o">.</span><span class="n">mean</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="s2">"visits"</span><span class="p">]</span><span class="o">.</span><span class="n">std</span><span class="p">(),</span> <span class="mi">1</span><span class="p">),</span> <span class="n">d</span><span class="p">[</span><span class="s2">"visits"</span><span class="p">]</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">d</span><span class="p">[</span><span class="s2">"visits"</span><span class="p">]</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">blocks</span><span class="o">.</span><span class="n">tolist</span><span class="p">())</span>
 </pre></div>
 </div>
@@ -9031,7 +8589,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2557881c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=2e63ac7e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9042,17 +8600,17 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=43c662d5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6284f99f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>STL of the log of the 364 training weeks (period 52, robust): seasonal range by week of the year 0.832 on the log scale (peak to trough ratio 2.30), peak in week 5; remainder standard deviation 0.120; shares of the variance of the log series: seasonal 0.81, trend 0.02, remainder 0.16; the log trend slope over all training weeks is $+0.5%$ a year, and the mean log trend falls from 5.485 (weeks 291-310) to 5.396 (weeks 331-360).</p>
+<p>STL of the log of the 364 training weeks (period 52, robust): seasonal range by week of the year 0.832 on the log scale (peak to trough ratio 2.30), peak in weeks 3 to 5; remainder standard deviation 0.120; shares of the variance of the log series: seasonal 0.81, trend 0.02, remainder 0.16; the log trend slope over all training weeks is $+0.5\%$ a year, and the mean log trend falls from 5.485 (weeks 291-310) to 5.396 (weeks 331-360).</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a8e2c68a">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e31ab4df">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9081,7 +8639,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c0621861">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=66a749d9">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9092,7 +8650,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a49b6bbf">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8026aa54">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9102,7 +8660,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0ccf1d29">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=6e79d046">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9131,7 +8689,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1ef5ea7f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4461ff7a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9142,7 +8700,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c065166e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e19a4a10">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9152,7 +8710,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4c3a4140">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5a3a4e59">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9183,24 +8741,10 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </pre>
 </div>
 </div>
-<div class="jp-OutputArea-child">
-<div class="jp-OutputPrompt jp-OutputArea-prompt"></div>
-<div class="jp-RenderedText jp-OutputArea-output" data-mime-type="application/vnd.jupyter.stderr" tabindex="0">
-<pre>/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_99942/1411691183.py:3: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
-  res = adfuller(series, autolag="AIC")
-/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_99942/1411691183.py:3: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
-  res = adfuller(series, autolag="AIC")
-/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_99942/1411691183.py:3: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
-  res = adfuller(series, autolag="AIC")
-/var/folders/yl/fbp6s_7s6dzdgvxk84zp5sfr0000gn/T/ipykernel_99942/1411691183.py:3: FutureWarning: adfuller currently returns a plain tuple whose length depends on the store and autolag arguments. In release 0.16 or after July 2027, whichever is later, the default behavior will switch to always returning an ADFullerResult. Set result_object=True to switch now, or result_object=False to keep the current behavior and silence this warning.
-  res = adfuller(series, autolag="AIC")
-</pre>
 </div>
 </div>
 </div>
-</div>
-</div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8476459d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3e42de61">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9211,7 +8755,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=291c1753">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fedc60d7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9221,7 +8765,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c772319c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8cc3f1c4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9250,7 +8794,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=be8e57ec">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ac1ad7e3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9261,17 +8805,17 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=74f79e40">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dfa70427">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<p>Dispersion $\hat\alpha=0.0164$ (true $1/60=0.0167$); trend 0.0252 per year ($+2.6%$; true 2.5%); shift: rate ratio 0.864 (95% confidence interval 0.819 to 0.911; true 0.88); holiday weeks 0.837 (true 0.90); week after the holiday 1.085 (true 1.05). Harmonic coefficients: $\sin_1$ 0.205, $\cos_1$ 0.305, $\sin_2$ $-0.032$, $\cos_2$ $-0.007$.</p>
+<p>Dispersion $\hat\alpha=0.0164$ (true $1/60=0.0167$); trend 0.0252 per year ($+2.6\%$; true 2.5%); shift: rate ratio 0.864 (95% confidence interval 0.819 to 0.911; true 0.88); holiday weeks 0.837 (true 0.90); week after the holiday 1.085 (true 1.05). Harmonic coefficients: $\sin_1$ 0.205, $\cos_1$ 0.305, $\sin_2$ $-0.032$, $\cos_2$ $-0.007$.</p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8cac8162">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=0ed102e7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9300,7 +8844,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f618e2af">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=214004cf">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9311,7 +8855,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e6f00ba6">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d4d0ddd4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9321,7 +8865,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a8b3c191">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5bd51b0a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9350,7 +8894,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d2dc900a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=7ffb029e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9361,7 +8905,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=49385893">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b72785f7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9371,7 +8915,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f22fdcbd">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b17203ef">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9400,7 +8944,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d9c7409b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=897bd553">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9411,7 +8955,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d76de6bf">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8b4b8504">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9421,7 +8965,7 @@ alarms in the 6 outbreak weeks; false alarms in 46 weeks; planning: mean of week
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5e9bda88">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1956cb8e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9454,7 +8998,7 @@ seasonal naive + drift 1.258 54.2 68.2
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=adbf8673">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=23a47a72">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9465,7 +9009,7 @@ seasonal naive + drift 1.258 54.2 68.2
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cdafe722">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6698e819">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9475,7 +9019,7 @@ seasonal naive + drift 1.258 54.2 68.2
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b391efe9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=85d9a64f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9509,7 +9053,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9bc31ecf">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4f6057f2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9520,7 +9064,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a1bcd6a3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4e53ab19">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9530,7 +9074,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7b0a119c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=4c63bee8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9560,7 +9104,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0b38a0ef">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f9cee4f2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9571,7 +9115,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=afd3327b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cdf38327">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9581,7 +9125,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=557bd7e9">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a8fc43ff">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9615,7 +9159,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9b16c170">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b61fa8bb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9626,7 +9170,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4d611534">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1771421c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9636,7 +9180,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=53929be2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8e3a3568">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9668,7 +9212,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9f285673">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aa87df27">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9679,7 +9223,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5e0c58db">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dfe4965f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9689,7 +9233,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9eed3934">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=b1f617e5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9718,7 +9262,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5543bd77">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=14391955">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9729,7 +9273,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a032adac">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=290ff43b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9739,7 +9283,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e803378c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=180e46a6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9768,7 +9312,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=59b43d16">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c408e4e6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9779,7 +9323,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ede28f03">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cf6e7a23">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9789,7 +9333,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=46ba80f2">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=23dbee6e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9818,7 +9362,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6378871d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dfb79854">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9829,7 +9373,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=43bbf070">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=722f02c6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9839,7 +9383,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=000f2939">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=69ce4e6f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9868,7 +9412,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c328d8c0">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=62528f1d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9879,7 +9423,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dd63e36d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a11c55a3">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9889,7 +9433,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f64737e8">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=67b1c97e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9918,7 +9462,7 @@ ARIMA 0.962 41.4 52.0
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=462b4b41">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fbabbdad">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>

@@ -7803,7 +7803,7 @@ a.anchor-link {
 </style></head>
 <body class="jp-Notebook" data-jp-theme-light="true" data-jp-theme-name="JupyterLab Light"><div class="vol-bar"><a href="index.html"><b>Volume 2</b></a><span>Chapter 9. Recurrent Events, Frailty, and Restricted Mean Survival Time</span><span class="grow"></span><a href="#Part-A.-The-case">Part A. The case</a><a href="#Part-B.-Exercise-solutions">Part B. Exercise solutions</a></div>
 <main>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=443c9f92">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=358a6527">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7813,24 +7813,24 @@ a.anchor-link {
 <blockquote>
 <p><strong>This notebook accompanies the book chapter; it does not reproduce it.</strong> Definitions, derivations, and explanations are in the book. Here you run the calculations on the case and check the numbers. All data are <strong>synthetic</strong>.</p>
 </blockquote>
-<p><strong>Part A</strong> follows the chapter's case, recurrent admissions for heart failure in 800 outpatients randomized to telemonitoring or usual care, through the committee's questions. <strong>Part B</strong> gives the written solution and the code of each exercise.</p>
+<p><strong>Part A</strong> follows the chapter's case, recurrent admissions for heart failure in 800 outpatients randomized to telemonitoring or usual care, through the clinic's questions. <strong>Part B</strong> gives the written solution and the code of each exercise.</p>
 <h2 id="Part-A.-The-case">Part A. The case<a class="anchor-link" href="#Part-A.-The-case">¶</a></h2><p><strong>Data.</strong> <code>data/patients.csv</code> has <code>patient_id</code>, <code>program</code>, <code>age</code>, <code>nyha34</code>, <code>lvef_low</code>, <code>diabetes</code>, <code>end_day</code>, <code>died</code>, and <code>potential_followup</code>; <code>data/admissions.csv</code> has one row per admission (<code>patient_id</code>, <code>day</code>). <code>data/unpublished_by_construction.csv</code> holds the mean number of admissions and survival by arm that the generator implies, computed from 20,000 patients per arm with no censoring: it exists <strong>by construction</strong>; a real analyst never has it, and it is used here only to compare.</p>
 <p><strong>Methods.</strong> Counting-process data, count regression, the mean cumulative function with death as a terminal event, the Andersen-Gill model with a robust variance, the Prentice-Williams-Peterson and Wei-Lin-Weissfeld models, a gamma frailty model by expectation-maximization, a Cox model for death, and restricted mean survival time.</p>
 </div>
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e511fc14">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a499fec2">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
 <div class="jp-InputArea jp-Cell-inputArea"><div class="jp-InputPrompt jp-InputArea-prompt">
 </div><div class="jp-RenderedHTMLCommon jp-RenderedMarkdown jp-MarkdownOutput" data-mime-type="text/markdown">
-<h3 id="9.1-Introduction">9.1 Introduction<a class="anchor-link" href="#9.1-Introduction">¶</a></h3><p><em>The committee asks eight questions; the data are read below.</em></p>
+<h3 id="9.1-Introduction">9.1 Introduction<a class="anchor-link" href="#9.1-Introduction">¶</a></h3><p><em>The clinic asks eight questions; the data are read below.</em></p>
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f5691922">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3d82e3d6">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7943,7 +7943,7 @@ arm, patients, admissions, deaths, rate per 100 patient-years, mean count: 1 400
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4256f8da">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f34b5984">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -7953,7 +7953,7 @@ arm, patients, admissions, deaths, rate per 100 patient-years, mean count: 1 400
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=36fdb7bc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=27cb0187">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8011,7 +8011,7 @@ rows of the counting-process file; events: 1295 497
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f9a6bb2e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bb6c73ab">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8021,7 +8021,7 @@ rows of the counting-process file; events: 1295 497
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9ef513a6">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3277e94a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8094,7 +8094,7 @@ died by day 365; mean admissions among them and among the others: 74 0.64 0.41
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bfa1fa80">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=dbb633bb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8104,7 +8104,7 @@ died by day 365; mean admissions among them and among the others: 74 0.64 0.41
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=1578e126">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=ebc36024">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8148,7 +8148,7 @@ diabetes robust 95% interval: [1.13, 1.697]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f989cfbf">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c6834ce7">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8158,7 +8158,7 @@ diabetes robust 95% interval: [1.13, 1.697]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e814db46">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f64ebbe8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8217,7 +8217,7 @@ admission number, events, program hazard ratio, interval: 3 38 0.5 0.256 0.98
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fa8b7961">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4aabc215">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8227,7 +8227,7 @@ admission number, events, program hazard ratio, interval: 3 38 0.5 0.256 0.98
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a7cfeb47">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a46fde30">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8298,7 +8298,7 @@ variance at the maximum; log-likelihood difference to the generator value 0.7; t
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=79b3e092">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=79c86fbe">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8308,7 +8308,7 @@ variance at the maximum; log-likelihood difference to the generator value 0.7; t
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3a80154c">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e8b50699">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8356,7 +8356,7 @@ nadm 2.308 1.866 2.855
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ad4679db">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=43aa6399">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8366,7 +8366,7 @@ nadm 2.308 1.866 2.855
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2db6541e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=e6e86b41">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8432,7 +8432,7 @@ patients under observation at 545, 600, 700, 730 days: [361, 249, 56, 4]
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=fb7e78d2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=aa074775">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8442,7 +8442,7 @@ patients under observation at 545, 600, 700, 730 days: [361, 249, 56, 4]
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cbe60842">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2b59a697">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8474,7 +8474,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8596f6e9">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4b4365ca">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8485,7 +8485,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=9627336e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3abc216c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8496,7 +8496,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=98dcd64e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=83eb5c03">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8506,7 +8506,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=3bd2c6b0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=cdca55b0">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8535,7 +8535,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=1989b36a">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=19fb52f8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8546,7 +8546,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3247da18">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0bb4c48a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8556,7 +8556,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=26e05bcb">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=f388383d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8585,7 +8585,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=89095c7d">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a5f9ad3a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8596,7 +8596,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b101fec3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ba447778">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8606,7 +8606,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=eb987d0f">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2e6b1244">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8635,7 +8635,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ae283f02">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4ee31cf8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8646,7 +8646,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=445e266b">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4e266d92">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8656,7 +8656,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=30d81b96">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=78a04c9d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8685,7 +8685,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ab851b51">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=be566b50">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8696,7 +8696,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f2931cdc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c33b3890">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8706,7 +8706,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a9fc1324">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=5b3e3f79">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8738,7 +8738,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=389d9d0c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=86066aad">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8749,7 +8749,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=06180207">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f5b46b79">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8759,7 +8759,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=9d372aa0">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c27d1da5">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8788,7 +8788,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=4dacd0cf">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=93d680e8">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8799,7 +8799,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b5689c6f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=e4247458">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8809,7 +8809,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a1524ffc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=34528266">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8838,7 +8838,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=119d8e9f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5b9328f4">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8849,7 +8849,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=0ecf8e0c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=80b333db">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8859,7 +8859,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c81dff87">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c85b3e91">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8888,7 +8888,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6aaf4249">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a6b55252">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8899,7 +8899,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a4becfd5">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cdb86a8f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8909,7 +8909,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7329bf7e">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=809b89ab">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8938,7 +8938,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=8b920411">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=37955462">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8949,7 +8949,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=79a62c4f">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b2b64d35">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8959,7 +8959,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=59191ddc">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=8887a016">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8988,7 +8988,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cc6114b2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=6270eebb">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -8999,7 +8999,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=cea910bc">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=3aa92d9c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9009,7 +9009,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=47470d70">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=afb2eb7e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9047,7 +9047,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=f1b199ad">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=efb78010">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9058,7 +9058,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a290804c">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=35f4cc2c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9068,7 +9068,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=2c4d4ba5">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=c9bf779e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9097,7 +9097,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=84b08b97">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=215773bd">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9108,7 +9108,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=b5caffc2">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d3992488">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9118,7 +9118,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=20749a16">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=56466c8b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9147,7 +9147,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d5951aa3">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=69eb1f8c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9158,7 +9158,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=bee597e8">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=57ba3a9a">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9168,7 +9168,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=bfbddec1">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=69020940">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9197,7 +9197,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=79312942">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=a2ca4f8b">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9208,7 +9208,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=5201e623">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ffa41c9f">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9218,7 +9218,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=fdd68e63">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=154f8c0d">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9247,7 +9247,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=332bfbad">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=de0dba1e">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9258,7 +9258,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=74da0baa">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=d35b3970">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9268,7 +9268,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=a7e120db">
+</div><div class="jp-Cell jp-CodeCell jp-Notebook-cell" id="cell-id=7d85372c">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
@@ -9297,7 +9297,7 @@ patients with at least one admission by arm: {0: 0.465, 1: 0.358}
 </div>
 </div>
 </div>
-<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=ccc0ff2e">
+<div class="jp-Cell jp-MarkdownCell jp-Notebook-cell" id="cell-id=c0d755ba">
 <div class="jp-Cell-inputWrapper" tabindex="0">
 <div class="jp-Collapser jp-InputCollapser jp-Cell-inputCollapser">
 </div>
